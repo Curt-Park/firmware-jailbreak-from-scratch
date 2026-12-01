@@ -958,7 +958,8 @@ PARTS = [
 
 # Chapters with hand-written prose. build.py must not overwrite them.
 WRITTEN = {"ch00-01-what-is-jailbreak.md", "ch00-02-trust-chain.md",
-           "ch00-03-scope-law-ethics.md", "ch01-01-privilege.md"}
+           "ch00-03-scope-law-ethics.md", "ch01-01-privilege.md",
+           "ch01-02-os-internals.md", "ch01-03-binary-formats.md"}
 
 BYFILE = {c["file"]: c for c in CHAPTERS}
 SIDEBAR_ORDER = (
