@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3.3 — Finding a pointer in memory</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Lab 3.3 — Finding a pointer in memory</h1>
+<div class="sub">Chapter 3.3 · a pointer read as a double is a denormal, and denormals are rare</div>
+
+<p>This page holds two kinds of objects. Some fields are ordinary numbers.
+Some fields hold addresses. A double that is very small but not zero is a strong hint of an address.</p>
+
+<div class="panel">
+  <div class="row">
+    <button id="btnScan">Scan memory</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+  <div class="kv">
+    <span>objects</span><b id="kn">—</b>
+    <span>candidates</span><b id="khits">—</b>
+  </div>
+</div>
+
+<h2>Memory</h2>
+<table class="grid" id="mem">
+  <tr><th>address</th><th>bytes</th><th>as double</th><th>verdict</th></tr>
+</table>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Scan to find the addresses.</div>
+
+<div class="note">
+<b>What to notice.</b> A real pointer in the top half of the address space has no exponent bits set.
+Read as a double, it becomes a tiny number close to zero. Ordinary data almost never looks like that.
+</div>
+
+<script src="vm.js"></script>
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  var scratch = new Float64Array(1);
+  var bits = new Uint32Array(scratch.buffer);
+
+  /* Four objects. Two carry pointers. */
+  function buildObjects() {
+    return [
+      { base: 0x0000000000401000, fields: [1.5, 2.5, 0.0, 3.0] },
+      { base: 0x0000000000402000, fields: [0.0, 0.25, 0.0, 1.0] },
+      { base: 0x0000000000403000, fields: [0.0, 0.0, 0.0, 0.0] },
+      { base: 0x0000000000404000, fields: [0.0, 0.0, 0.0, 0.0] }
+    ];
+  }
+
+  /* Put a real 64-bit pointer into a field, as raw bits. */
+  function putPointer(fields, index, hi, lo) {
+    bits[0] = lo >>> 0;
+    bits[1] = hi >>> 0;
+    fields[index] = scratch[0];
+  }
+
+  function isDenormal(v) {
+    return typeof v === 'number' && isFinite(v) && v !== 0 && Math.abs(v) < 1e-300;
+  }
+
+  function hex64(v) {
+    scratch[0] = v;
+    return '0x' + bits[1].toString(16).padStart(8, '0') +
+                 bits[0].toString(16).padStart(8, '0');
+  }
+
+  var objects = buildObjects();
+  putPointer(objects[0].fields, 2, 0x00007f12, 0x34560000);
+  putPointer(objects[3].fields, 1, 0x00007f12, 0x9a880000);
+
+  function scan() {
+    var rows = ['<tr><th>address</th><th>bytes</th><th>as double</th><th>verdict</th></tr>'];
+    var hits = 0;
+    var hitRows = [];
+
+    objects.forEach(function (o) {
+      o.fields.forEach(function (v, i) {
+        var addr = o.base + i * 8;
+        var d = isDenormal(v);
+        if (d) { hits++; hitRows.push(hex64(v)); }
+        rows.push('<tr' + (d ? ' class="hit"' : '') + '>' +
+          '<td class="addr">' + VM.hex(addr) + '</td>' +
+          '<td class="val">' + (d ? hex64(v) : '0x00000000') + '</td>' +
+          '<td class="val">' + (v === 0 ? '0' : v.toExponential(3)) + '</td>' +
+          '<td>' + (d ? '<b>pointer candidate</b>' : 'data') + '</td></tr>');
+      });
+    });
+
+    el('mem').innerHTML = rows.join('');
+    el('kn').textContent = objects.length;
+    el('khits').textContent = hits;
+
+    el('gate').innerHTML = hits >= 2
+      ? '<b>Gate passed.</b> ' + hits + ' denormals found: <code>' + hitRows.join('</code>, <code>') + '</code>. Each one is a raw address read as a double.'
+      : '<b>Gate not passed.</b> Only ' + hits + ' candidate(s).';
+  }
+
+  el('btnScan').addEventListener('click', scan);
+  el('btnReset').addEventListener('click', function () {
+    el('mem').innerHTML = '<tr><th>address</th><th>bytes</th><th>as double</th><th>verdict</th></tr>';
+    el('gate').textContent = 'Scan to find the addresses.';
+    el('kn').textContent = '—';
+    el('khits').textContent = '—';
+  });
+})();
+</script>
+</body>
+</html>

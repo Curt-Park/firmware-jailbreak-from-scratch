@@ -84,6 +84,12 @@ When the chain fails, classify the failure before you change anything.
 
 Each row points at one stage, and one fix.
 
+## Lab
+
+Widen the gap between check and use until the use-after-free fires.
+
+[Open the lab](../labs/race.html ':ignore')
+
 ## Gate
 
 Complete this chapter when you can:

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 6.3 — The race window</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Lab 6.3 — The race window</h1>
+<div class="sub">Chapter 6.3 · two threads, one object, and the gap between check and use</div>
+
+<p>Two threads share one object. Thread A checks it, then uses it.
+Thread B frees it. The exploit lives in the gap between the check and the use.</p>
+
+<div class="panel">
+  <div class="row">
+    <label>steps between check and use
+      <input type="number" id="gap" value="1" min="1" max="6"></label>
+    <button id="btnRun">Run the schedule</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+  <div class="kv">
+    <span>use after free</span><b id="kuaf">—</b>
+    <span>object state</span><b id="kstate">alive</b>
+  </div>
+</div>
+
+<h2>Schedule</h2>
+<table class="grid" id="sched">
+  <tr><th>step</th><th>thread A</th><th>thread B</th><th>object</th></tr>
+</table>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Widen the gap until the use-after-free fires.</div>
+
+<div class="note">
+<b>What to notice.</b> A single-step gap rarely fails. A longer gap gives the other thread a chance
+to free the object. Widening the window is what makes a probabilistic bug reproducible.
+</div>
+
+<script src="vm.js"></script>
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  function run() {
+    var gap = Math.max(1, Math.min(6, parseInt(el('gap').value, 10) || 1));
+    var rows = ['<tr><th>step</th><th>thread A</th><th>thread B</th><th>object</th></tr>'];
+    var alive = true;
+    var fault = false;
+    var step = 0;
+
+    function add(a, b, note) {
+      step++;
+      rows.push('<tr' + (fault && a.indexOf('use') === 0 ? ' class="miss"' : '') + '>' +
+        '<td class="addr">' + step + '</td>' +
+        '<td>' + a + '</td><td>' + b + '</td><td>' + note + '</td></tr>');
+    }
+
+    add('check object', '', alive ? 'alive' : 'freed');
+
+    /* thread B frees the object during the gap, once the gap is long enough */
+    for (var i = 0; i < gap; i++) {
+      if (i === 0 && gap >= 2) {
+        add('(wait)', 'free object', 'freed');
+        alive = false;
+      } else {
+        add('(wait)', '', alive ? 'alive' : 'freed');
+      }
+    }
+
+    if (alive) {
+      add('use object', '', 'alive');
+      fault = false;
+    } else {
+      fault = true;
+      add('use object', '', '<b>use-after-free</b>');
+    }
+
+    el('sched').innerHTML = rows.join('');
+    el('kuaf').textContent = fault ? 'yes' : 'no';
+    el('kstate').textContent = alive ? 'alive' : 'freed';
+
+    el('gate').innerHTML = fault
+      ? '<b>Gate passed.</b> The gap was long enough for thread B to free the object before A used it.'
+      : '<b>No fault.</b> The gap was too short. Increase it and run again.';
+  }
+
+  el('btnRun').addEventListener('click', run);
+  el('btnReset').addEventListener('click', function () {
+    el('sched').innerHTML = '<tr><th>step</th><th>thread A</th><th>thread B</th><th>object</th></tr>';
+    el('kuaf').textContent = '—';
+    el('kstate').textContent = 'alive';
+    el('gate').textContent = 'Widen the gap until the use-after-free fires.';
+  });
+})();
+</script>
+</body>
+</html>

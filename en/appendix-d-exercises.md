@@ -13,7 +13,7 @@ This index lists every practical task in the book.
 | [1.1 Page walk](../labs/address.html ':ignore') | 1.1 | Four-level walk, then two routes to one frame |
 | [1.5 Breakpoints](../labs/debugger.html ':ignore') | 1.5 | Stop before an instruction, step, compare registers |
 | [3.1 Heap reuse](../labs/heap.html ':ignore') | 3.1, 3.2 | Free a slot, reclaim it, read through the stale handle |
-| [4.2 Escalation](../labs/credentials.html ':ignore') | 4.2 | Change three fields, confirm with a syscall |
+| [6.3 Race window](../labs/race.html ':ignore') | 6.3 | Widen the gap between check and use |
 
 ## Gates by chapter
 
@@ -34,7 +34,7 @@ This index lists every practical task in the book.
 | [2.5 Hardware and physical attack surface](ch02-05-hardware-physical-surface.md) |  | 4 |
 | [3.1 Heap layout and shaping](ch03-01-heap.md) | yes | 3 |
 | [3.2 From use-after-free to type confusion](ch03-02-uaf-alias.md) |  | 3 |
-| [3.3 Information leaks and ASLR defeat](ch03-03-info-leak.md) |  | 3 |
+| [3.3 Information leaks and ASLR defeat](ch03-03-info-leak.md) | yes | 3 |
 | [3.4 Control-flow hijack and its defenses](ch03-04-control-flow.md) |  | 3 |
 | [3.5 How to escape a sandbox](ch03-05-sandbox-escape.md) |  | 3 |
 | [4.1 Kernel exploitation basics](ch04-01-kernel-basics.md) |  | 3 |
@@ -46,6 +46,6 @@ This index lists every practical task in the book.
 | [5.3 Chain integration](ch05-03-chain-integration.md) |  | 3 |
 | [6.1 Bootloaders and secure boot bypass](ch06-01-bootloader.md) |  | 3 |
 | [6.2 Browser engine exploitation](ch06-02-browser.md) |  | 3 |
-| [6.3 From kernel use-after-free to root](ch06-03-kernel-uaf.md) |  | 3 |
+| [6.3 From kernel use-after-free to root](ch06-03-kernel-uaf.md) | yes | 3 |
 
 Each gate lists the tasks that the chapter expects. Open the chapter to read them.

@@ -82,6 +82,12 @@ Three options remain.
 
 If none fit, the project needs a different bug.
 
+## Lab
+
+Scan memory for denormals and recognise raw addresses.
+
+[Open the lab](../labs/leak.html ':ignore')
+
 ## Gate
 
 Complete this chapter when you can:
