@@ -1,33 +1,94 @@
 # 6.3 From kernel use-after-free to root
 
-> Status: outline. No prose yet.
+> Status: first draft.
 
 ## Purpose
 
-This chapter traces one kernel use-after-free from race to privilege escalation.
+This chapter runs one kernel use-after-free all the way to privilege.
 
-## What this chapter covers
+## The bug
 
-- A race lets two threads access the same kernel object.
-- Thread scheduling or memory pressure widens the race window.
-- Kernel heap shaping prepares adjacent slots around the free.
-- A controlled allocation reclaims the freed kernel slot.
-- The resulting primitive overwrites process credentials.
-- Stabilize the sequence, handle retries, and save failure logs.
+Two threads reach the same object. One frees it, and the other still holds a pointer.
 
-## Before you read
+The window between those events is the whole exploit.
 
-Read these chapters first:
+```
+  thread A                  thread B
+  --------                  --------
+  look up object
+                            free object
+  use object
+```
 
-- [3.1 Heap layout and shaping](ch03-01-heap.md)
-- [3.2 From use-after-free to type confusion](ch03-02-uaf-alias.md)
-- [4.1 Kernel exploitation basics](ch04-01-kernel-basics.md)
-- [4.2 How to escalate privilege](ch04-02-privilege-escalation.md)
+## Widen the window
+
+A small window is a coin flip. Three techniques widen it.
+
+| Technique | How it works |
+|---|---|
+| Scheduling pressure | Many runnable threads make the scheduler switch inside the window |
+| Memory pressure | Allocation stalls the thread that frees |
+| Deliberate delay | A slow operation on one path holds the window open |
+
+A widened window turns a rare crash into a reliable primitive.
+
+## Shape the kernel heap
+
+The freed object sits in a size class. To control what lands there, use the rules from chapter 3.1.
+
+1. Allocate fillers of the same class before the trigger.
+2. Trigger the free.
+3. Allocate the replacement object.
+4. Confirm that the replacement sits at the victim's address.
+
+The kernel limits allocations, so count them. A large spray panics the device.
+
+## Choose the replacement
+
+The replacement decides what the stale pointer can do.
+
+| Replacement | What the stale pointer gains |
+|---|---|
+| Same type | A readable field, usually with a stale value |
+| Different type, same class | A field at the wrong offset, possibly a pointer |
+| A structure with a length field | A forged length, which becomes an out-of-bounds read |
+
+The third row is the shortest path to a read primitive.
+
+## From primitive to privilege
+
+Once you hold a read and a write, chapter 4.2 applies. Four writes, one check each.
+
+The first write that matters is usually the credential block. Confirm it with a syscall before you continue.
+
+## Stabilize
+
+A working exploit is not a reliable one. Three steps.
+
+1. Repeat the whole chain twenty times, from a clean boot.
+2. Record the failure rate and the failure stage.
+3. Fix the weakest stage, then repeat.
+
+A chain that works once is a demonstration. A chain that works every time is a tool.
+
+## Failure analysis
+
+When the chain fails, classify the failure before you change anything.
+
+| Failure | Likely cause |
+|---|---|
+| The trigger does not fire | Timing, or a wrong offset |
+| The reclaim misses | Shape or class size |
+| The read returns zero | Wrong field, or the object moved |
+| The device panics | A write to the wrong address |
+
+Each row points at one stage, and one fix.
 
 ## Gate
 
 Complete this chapter when you can:
 
-- Draw one race window before and after widening.
-- Name the freed object and the reclaiming object in one case study.
-- State the recovery step when one race attempt misses.
+- Draw a race window before and after widening.
+- Name the object you place and the slot you aim at.
+- Turn a stale pointer into one read.
+- State the failure rate of your chain, and the stage that fails.

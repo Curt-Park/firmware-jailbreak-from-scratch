@@ -1,30 +1,86 @@
 # 5.3 Chain integration
 
-> Status: outline. No prose yet.
+> Status: first draft.
 
 ## Purpose
 
-This chapter joins separate stages into one maintainable exploit chain.
+This chapter joins the stages into one chain that you can maintain.
 
-## What this chapter covers
+## The stages
 
-- Define the exact interface between stages before you write code.
-- Tag every error with the stage name to locate failures fast.
-- Keep build-specific offsets in one configuration table.
-- A tethered jailbreak lowers risk. A persistent jailbreak removes the boot step.
-- Archive partial primitives because later bugs can reuse them.
+A chain has five stages. Chapter 0.1 named them, and the rest of the book filled them in.
 
-## Before you read
+| Stage | Output |
+|---|---|
+| Entry | Code execution in a sandboxed process |
+| Userland | Read and write inside that process |
+| Kernel | Read and write in kernel space |
+| Escape | A process outside the jail |
+| Payload | Your code, running with the new rights |
 
-Read these chapters first:
+## The interface
 
-- [4.3 Payload delivery and persistence](ch04-03-payload.md)
-- [5.2 Reproducibility and evidence](ch05-02-evidence.md)
+Each stage gives the next stage one thing. Write that thing down.
+
+A good interface contract states four items.
+
+1. The input that the stage expects.
+2. The output that it produces.
+3. The failure that it can return.
+4. The address or handle that the next stage needs.
+
+A contract that lives only in your head breaks when you revisit the project a month later.
+
+## Failures by stage
+
+A chain that fails is a chain with one broken stage. Find the stage first.
+
+| Symptom | Stage to check |
+|---|---|
+| The page loads and nothing runs | Entry |
+| The entry runs, then the process dies | Userland |
+| A read returns data and a write panics | Kernel |
+| The kernel works and the payload never starts | Escape or payload |
+| The payload starts and cannot reach the device | Transport |
+
+Log a stage tag on every error. A message with a tag turns a day of guessing into a minute of reading.
+
+## Version binding
+
+A chain binds to one build, and to one set of offsets.
+
+Three practices keep the binding visible.
+
+- Store the build identifier next to the offset table.
+- Refuse to run when the build does not match.
+- Print the build in the first log line.
+
+The second practice is the important one. A refusal is cheaper than a panic.
+
+## Tethered or persistent
+
+| Choice | You get | You pay |
+|---|---|---|
+| Tethered | A device that returns to stock after a reboot | A manual step at each boot |
+| Persistent | A device that keeps the change | Storage writes, and the risk in chapter 4.3 |
+
+Start tethered. Move to persistent only when the chain runs the same way ten times in a row.
+
+## Keep the partial work
+
+A stage that you finished has value, even when the chain never completes.
+
+- A userland primitive is reusable against a new kernel bug.
+- A kernel read primitive is reusable against a new entry.
+- An offset table is reusable for the next build.
+
+Record each stage as an artifact with its own test. A chain that stalls still leaves a toolbox.
 
 ## Gate
 
 Complete this chapter when you can:
 
-- Write one interface specification between two chain stages.
-- Identify the failing stage from one sample log line.
-- Explain why one chain binds to one firmware build.
+- Name the five stages and the output of each.
+- Write one interface contract with four items.
+- Map one failure symptom to one stage.
+- Explain why a build check is cheaper than a panic.
