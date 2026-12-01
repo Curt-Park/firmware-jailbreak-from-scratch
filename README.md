@@ -4,7 +4,7 @@
 
 Read the textbook in [English](en/README.md) or [한국어](ko/README.md).
 
-**Site**: https://curt-park.github.io/jailbreak-from-scratch/
+**Site**: https://curt-park.github.io/firmware-jailbreak-from-scratch/
 
 ## What this book covers
 
@@ -32,7 +32,7 @@ Read the [style guide](en/WRITING.md) before you write prose.
 
 ## Labs
 
-Four interactive labs run in the browser with no install: [labs/](https://curt-park.github.io/jailbreak-from-scratch/labs/).
+Four interactive labs run in the browser with no install: [labs/](https://curt-park.github.io/firmware-jailbreak-from-scratch/labs/).
 
 ## Repository layout
 

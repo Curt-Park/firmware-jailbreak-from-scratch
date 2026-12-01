@@ -1189,7 +1189,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 
   window.$docsify = {{
     name: 'Firmware Jailbreaking From Scratch',
-    repo: 'Curt-Park/jailbreak-from-scratch',
+    repo: 'Curt-Park/firmware-jailbreak-from-scratch',
     externalLinkTarget: '_self',
     externalLinkRel: '',
     loadSidebar: '_sidebar.md',
