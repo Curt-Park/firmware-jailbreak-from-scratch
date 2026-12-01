@@ -2,7 +2,7 @@
 
 > 부트 ROM에서 커널까지: 기기가 펌웨어를 신뢰하는 방식과, 그 신뢰가 깨지는 지점
 
-[English](../en/README.md)판도 함께 제공한다.
+[English](../en/ ':ignore')판도 함께 제공한다.
 
 ## 이 책이 다루는 것
 
@@ -38,7 +38,7 @@
 
 ## 실습
 
-설치 없이 브라우저에서 도는 실습 네 개가 있다: [labs/index.html](../labs/index.html).
+설치 없이 브라우저에서 도는 실습 네 개가 있다: [labs/index.html](../labs/index.html ':ignore').
 
 ## 이 저장소에 대해
 

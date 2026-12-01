@@ -2,7 +2,7 @@
 
 > From boot ROM to kernel: how a device trusts its firmware, and where that trust breaks
 
-[한국어](../ko/README.md) is also available.
+[한국어](../ko/ ':ignore') is also available.
 
 ## What this book covers
 
@@ -38,7 +38,7 @@ Read the [style guide](WRITING.md) before you contribute prose.
 
 ### Labs
 
-Four interactive labs run in the browser with no install: [labs/index.html](../labs/index.html).
+Four interactive labs run in the browser with no install: [labs/index.html](../labs/index.html ':ignore').
 
 ## About this repository
 

@@ -32,7 +32,7 @@ Read the [style guide](en/WRITING.md) before you write prose.
 
 ## Labs
 
-Four interactive labs run in the browser with no install: [labs/](labs/index.html).
+Four interactive labs run in the browser with no install: [labs/](https://curt-park.github.io/jailbreak-from-scratch/labs/).
 
 ## Repository layout
 
@@ -65,6 +65,6 @@ The most useful report states: "this explanation did not work for me."
 2. 이 책은 법률 자문을 제공하지 않는다. 0.3장이 일반 원칙을 다룬다.
 3. 이 책은 특정 제품의 익스플로잇 절차를 다루지 않는다.
 
-설치 없이 브라우저에서 도는 실습 네 개가 있다: [labs/](labs/index.html).
+설치 없이 브라우저에서 도는 실습 네 개가 있다: [labs/](https://curt-park.github.io/jailbreak-from-scratch/labs/).
 
 `python3 build.py --check`를 실행하면 영문과 한국어 트리를 함께 생성하고 문체 및 링크 검사를 수행한다.
