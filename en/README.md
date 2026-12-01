@@ -1,14 +1,14 @@
-# Jailbreak From Scratch
+# Firmware Jailbreaking From Scratch
 
-> A textbook on devices, operating systems, and the chain of trust
+> From boot ROM to kernel: how a device trusts its firmware, and where that trust breaks
 
 [한국어](../ko/README.md) is also available.
 
 ## What this book covers
 
-This book explains how a device blocks unsigned code and where that defense fails.
+This book explains how a device boots its firmware, verifies it, and how that verification fails.
 
-It targets no specific vendor. It teaches six layers: boot, kernel, isolation, application, offense, and defense.
+It targets no specific vendor. It follows one path: boot ROM, bootloader, kernel, isolation, and the code that reaches them.
 
 ## Scope
 

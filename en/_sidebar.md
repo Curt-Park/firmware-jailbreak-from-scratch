@@ -26,7 +26,7 @@
 - [2.4 From crash to primitive](ch02-04-crash-to-primitive.md)
 - [2.5 Hardware and physical attack surface](ch02-05-hardware-physical-surface.md)
 
-<span class="part">III · Exploitation</span>
+<span class="part">III · Reaching the kernel</span>
 
 - [3.1 Heap layout and shaping](ch03-01-heap.md)
 - [3.2 From use-after-free to type confusion](ch03-02-uaf-alias.md)

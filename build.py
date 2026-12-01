@@ -949,7 +949,7 @@ PARTS = [
  ("ch00-01-what-is-jailbreak.md",    "0 · Orientation",    "0 · 오리엔테이션"),
  ("ch01-01-privilege.md",            "I · Foundations",    "I · 기초"),
  ("ch02-01-vulnerability-classes.md","II · Finding bugs",  "II · 버그 찾기"),
- ("ch03-01-heap.md",                 "III · Exploitation", "III · 익스플로잇"),
+ ("ch03-01-heap.md",                 "III · Reaching the kernel", "III · 커널로 가는 길"),
  ("ch04-01-kernel-basics.md",        "IV · The kernel",    "IV · 커널"),
  ("ch05-01-lab.md",                  "V · Practice",       "V · 실전"),
  ("ch06-01-bootloader.md",           "VI · Case studies",  "VI · 사례 연구"),
@@ -968,7 +968,7 @@ ALL_TITLES = {
     **{a["file"]: {EN: a[EN]["title"], KO: a[KO]["title"]} for a in APPENDICES},
 }
 
-HEAD = {EN: "Jailbreak From Scratch", KO: "Jailbreak From Scratch"}
+HEAD = {EN: "Firmware Jailbreaking From Scratch", KO: "Firmware Jailbreaking From Scratch"}
 HOME = {EN: "Introduction", KO: "들어가며"}
 STYLE = {EN: "Style guide", KO: "집필 규칙"}
 
@@ -1146,7 +1146,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jailbreak From Scratch</title>
+<title>Firmware Jailbreaking From Scratch</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/themes/vue.css">
 <style>
   :root {{ --theme-color: #2c6a44; }}
@@ -1174,8 +1174,10 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
   var HERE = '{lang}';
 
   window.$docsify = {{
-    name: 'Jailbreak From Scratch',
+    name: 'Firmware Jailbreaking From Scratch',
     repo: 'Curt-Park/jailbreak-from-scratch',
+    externalLinkTarget: '_self',
+    externalLinkRel: '',
     loadSidebar: '_sidebar.md',
     subMaxLevel: 2,
     maxLevel: 3,
@@ -1215,7 +1217,7 @@ ROOT_INDEX = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Jailbreak From Scratch</title>
+<title>Firmware Jailbreaking From Scratch</title>
 <script>
 /* Pick a language, then hand over to that tree's own docsify instance. */
 (function () {{

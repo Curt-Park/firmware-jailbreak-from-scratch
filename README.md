@@ -1,6 +1,6 @@
-# Jailbreak From Scratch
+# Firmware Jailbreaking From Scratch
 
-> A textbook on devices, operating systems, and the chain of trust
+> From boot ROM to kernel: how a device trusts its firmware, and where that trust breaks
 
 Read the textbook in [English](en/README.md) or [한국어](ko/README.md).
 
@@ -8,9 +8,9 @@ Read the textbook in [English](en/README.md) or [한국어](ko/README.md).
 
 ## What this book covers
 
-This book explains how a device blocks unsigned code and where that defense fails.
+This book explains how a device boots its firmware, verifies it, and how that verification fails.
 
-It targets no specific vendor. It teaches six layers: boot, kernel, isolation, application, offense, and defense.
+It targets no specific vendor. It follows one path: boot ROM, bootloader, kernel, isolation, and the code that reaches them.
 
 ## Scope
 
@@ -55,11 +55,11 @@ The most useful report states: "this explanation did not work for me."
 
 ---
 
-# Jailbreak From Scratch (한국어)
+# Firmware Jailbreaking From Scratch (한국어)
 
-> 기기와 운영체제, 신뢰 사슬을 다루는 교과서
+> 부트 ROM에서 커널까지: 기기가 펌웨어를 신뢰하는 방식과, 그 신뢰가 깨지는 지점
 
-특정 벤더를 겨냥하지 않는다. 부팅, 커널, 격리, 응용, 공격, 방어 여섯 계층을 다룬다.
+특정 벤더를 겨냥하지 않는다. 부트 ROM, 부트로더, 커널, 격리, 그리고 그곳에 닿는 코드까지 한 경로를 따라간다.
 
 1. 모든 실습은 소유했거나 시험 허가를 받은 기기에서만 수행한다.
 2. 이 책은 법률 자문을 제공하지 않는다. 0.3장이 일반 원칙을 다룬다.

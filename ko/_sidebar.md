@@ -26,7 +26,7 @@
 - [2.4 크래시에서 프리미티브까지](ch02-04-crash-to-primitive.md)
 - [2.5 하드웨어·물리 공격 표면](ch02-05-hardware-physical-surface.md)
 
-<span class="part">III · 익스플로잇</span>
+<span class="part">III · 커널로 가는 길</span>
 
 - [3.1 힙 배치와 셰이핑](ch03-01-heap.md)
 - [3.2 use-after-free에서 타입 혼동까지](ch03-02-uaf-alias.md)
