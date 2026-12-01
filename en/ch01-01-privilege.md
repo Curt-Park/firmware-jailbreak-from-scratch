@@ -16,6 +16,10 @@ This chapter separates privilege from address and shows how the MMU translates a
 - The direct map exposes physical memory at a fixed kernel offset.
 - SMAP and SMEP block kernel access to user memory.
 
+## Lab
+
+Run this chapter's lab in the browser: [open the lab](labs/address.html)
+
 ## Before you read
 
 Read these chapters first:

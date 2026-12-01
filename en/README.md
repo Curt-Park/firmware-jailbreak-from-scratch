@@ -36,6 +36,10 @@ Every chapter outline uses five blocks:
 
 Read the [style guide](WRITING.md) before you contribute prose.
 
+### Labs
+
+Four interactive labs run in the browser with no install: [labs/index.html](../labs/index.html).
+
 ## About this repository
 
 GitHub Pages serves these Markdown files directly with no build step.

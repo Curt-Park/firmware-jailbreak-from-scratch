@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1.5 — Breakpoints and stepping</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Lab 1.5 — Breakpoints and stepping</h1>
+<div class="sub">Chapter 1.5 · stop a program, read the registers, then predict the next change</div>
+
+<p>A small program runs below. Set a breakpoint, step one instruction at a time, and read the
+registers. The trace records every change.</p>
+
+<div class="panel">
+  <div class="row">
+    <label>breakpoint at pc <input type="number" id="bp" value="4" min="0" max="7"></label>
+    <button id="btnBp" class="sec">Set breakpoint</button>
+    <button id="btnStep">Step</button>
+    <button id="btnRun">Run to breakpoint</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+  <div class="kv">
+    <span>pc</span><b id="kpc">0</b>
+    <span>r0</span><b id="kr0">0</b>
+    <span>r1</span><b id="kr1">0</b>
+    <span>zf</span><b id="kzf">false</b>
+    <span>status</span><b id="kstatus">ready</b>
+  </div>
+</div>
+
+<h2>Program</h2>
+<table class="grid" id="prog">
+  <tr><th>pc</th><th>instruction</th></tr>
+</table>
+
+<h2>Trace</h2>
+<div class="log" id="log"></div>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Set a breakpoint at pc 4 and run.</div>
+
+<div class="note">
+<b>What to notice.</b> The breakpoint stops the machine before the instruction executes.
+That distinction matters: at the stop, the instruction has not run yet, so the registers
+show the state before it.
+</div>
+
+<script src="vm.js"></script>
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  var PROGRAM = [
+    { op: 'mov', a: 0, b: 5 },      /* 0: r0 = 5   */
+    { op: 'mov', a: 1, b: 3 },      /* 1: r1 = 3   */
+    { op: 'add', a: 0, b: 1 },      /* 2: r0 += r1 */
+    { op: 'cmp', a: 0, b: 8 },      /* 3: zf = r0 == 8 */
+    { op: 'jnz', to: 6 },           /* 4: if !zf goto 6 */
+    { op: 'mov', a: 2, b: 0x99 },   /* 5: r2 = 0x99 */
+    { op: 'halt' },                 /* 6: halt     */
+    { op: 'mov', a: 3, b: 0x11 }    /* 7: unreachable */
+  ];
+
+  var cpu;
+
+  function text(ins) {
+    switch (ins.op) {
+      case 'mov': return 'mov r' + ins.a + ', ' + ins.b;
+      case 'add': return 'add r' + ins.a + ', r' + ins.b;
+      case 'sub': return 'sub r' + ins.a + ', r' + ins.b;
+      case 'cmp': return 'cmp r' + ins.a + ', ' + ins.b;
+      case 'jnz': return 'jnz ' + ins.to;
+      case 'jz':  return 'jz ' + ins.to;
+      case 'jmp': return 'jmp ' + ins.to;
+      case 'halt': return 'halt';
+      default: return ins.op;
+    }
+  }
+
+  function render() {
+    var rows = ['<tr><th>pc</th><th>instruction</th></tr>'];
+    PROGRAM.forEach(function (ins, i) {
+      var mark = (cpu.breakpoints[i] ? ' ◀ breakpoint' : '') +
+                 (cpu.pc === i && !cpu.halted ? ' ◀ here' : '');
+      rows.push('<tr' + (cpu.pc === i ? ' class="hit"' : '') + '><td class="addr">' + i +
+                '</td><td class="val">' + text(ins) + mark + '</td></tr>');
+    });
+    el('prog').innerHTML = rows.join('');
+    el('kpc').textContent = cpu.pc;
+    el('kr0').textContent = '0x' + cpu.r[0].toString(16);
+    el('kr1').textContent = '0x' + cpu.r[1].toString(16);
+    el('kzf').textContent = String(cpu.zf);
+  }
+
+  function say(msg, cls) {
+    var d = document.createElement('div');
+    if (cls) d.className = cls;
+    d.textContent = msg;
+    el('log').appendChild(d);
+    el('log').scrollTop = el('log').scrollHeight;
+  }
+
+  function reset() {
+    cpu = new VM.CPU();
+    cpu.load(PROGRAM);
+    el('log').innerHTML = '';
+    el('kstatus').textContent = 'ready';
+    el('gate').textContent = 'Set a breakpoint at pc 4 and run.';
+    render();
+  }
+
+  el('btnBp').addEventListener('click', function () {
+    var n = parseInt(el('bp').value, 10);
+    cpu.breakpoints[n] = true;
+    say('breakpoint set at pc ' + n, 'ok');
+    render();
+  });
+
+  el('btnStep').addEventListener('click', function () {
+    var r = cpu.step();
+    say('step → ' + r + ' at pc ' + cpu.pc + ' (r0=0x' + cpu.r[0].toString(16) + ')',
+        r === 'break' ? 'bad' : 'dim');
+    el('kstatus').textContent = r;
+    render();
+  });
+
+  el('btnRun').addEventListener('click', function () {
+    var r = cpu.run(50);
+    say('run → ' + r + ' at pc ' + cpu.pc, r === 'break' ? 'ok' : 'dim');
+    el('kstatus').textContent = r;
+    render();
+    if (r === 'break') {
+      var ins = PROGRAM[cpu.pc];
+      el('gate').innerHTML = '<b>Stopped before</b> <code>' + text(ins) +
+        '</code>. Read the registers now, then step once and read them again.';
+    }
+  });
+
+  el('btnReset').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

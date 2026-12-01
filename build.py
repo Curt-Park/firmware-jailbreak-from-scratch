@@ -113,7 +113,7 @@ dict(file="ch00-03-scope-law-ethics.md",
     "공개 전에 거쳐야 하는 조율 단계를 말한다."])),
 
 # --------------------------------------------------------------- part I -----
-dict(file="ch01-01-privilege.md",
+dict(file="ch01-01-privilege.md", lab="labs/address.html",
  en=dict(title="1.1 Privilege levels and address spaces",
   purpose="This chapter separates privilege from address and shows how the MMU translates addresses.",
   sections=[
@@ -235,6 +235,40 @@ dict(file="ch01-04-reverse-engineering.md",
     "대상 함수 하나를 호출하는 위치를 모두 찾는다.",
     "패치가 추가한 보안 검사를 식별한다."])),
 
+# -------------------------------------------------------------- part II -----
+dict(file="ch01-05-dynamic-debugging.md", lab="labs/debugger.html",
+ en=dict(title="1.5 Dynamic debugging and runtime observation",
+  purpose="This chapter shows how to observe a running target with a debugger instead of reading dead code.",
+  sections=[
+    "Attach gdb or lldb to a live process. The debugger stops the target.",
+    "A breakpoint halts execution at an address you choose.",
+    "Step one instruction at a time to see what the CPU actually does.",
+    "Read registers and memory at the stop point. This is ground truth.",
+    "Use a hardware watchpoint to catch writes to one address.",
+    "Record a reproducible failure inside the debugger. Do not guess.",
+    "Build a lab snapshot you can return to in one command."],
+  prereq=["ch01-04-reverse-engineering.md"],
+  gate=[
+    "Set a breakpoint at a chosen address and stop there.",
+    "Step through ten instructions and log register changes.",
+    "Set a watchpoint on one address and capture the write.",
+    "Restore a saved snapshot in one command."]),
+ ko=dict(title="1.5 동적 디버깅과 런타임 관찰",
+  purpose="이 장은 죽은 코드가 아니라 실행 중인 대상을 디버거로 관찰한다.",
+  sections=[
+    "실행 중인 프로세스에 gdb나 lldb를 붙인다. 디버거가 대상을 멈춘다.",
+    "브레이크포인트는 지정 주소에서 실행을 멈춘다.",
+    "명령 한 개씩 진행해 CPU가 실제로 하는 일을 본다.",
+    "멈춘 지점에서 레지스터와 메모리를 읽는다. 이것이 실측값이다.",
+    "하드웨어 워치포인트로 한 주소의 쓰기를 잡는다.",
+    "디버거 안에서 재현되는 실패를 기록한다. 추측하지 않는다.",
+    "한 명령으로 돌아갈 스냅숏을 만든다."],
+  prereq=["ch01-04-reverse-engineering.md"],
+  gate=[
+    "지정 주소에 브레이크포인트를 걸고 그 지점에 멈춘다.",
+    "명령 열 개를 진행하며 레지스터 변화를 기록한다.",
+    "주소 하나에 워치포인트를 걸어 쓰기를 포착한다.",
+    "저장한 스냅숏으로 한 명령에 복귀한다."])),
 # -------------------------------------------------------------- part II -----
 dict(file="ch02-01-vulnerability-classes.md",
  en=dict(title="2.1 Classes of vulnerability",
@@ -363,7 +397,41 @@ dict(file="ch02-04-crash-to-primitive.md",
     "프리미티브 사다리의 네 단계를 말한다."])),
 
 # ------------------------------------------------------------- part III -----
-dict(file="ch03-01-heap.md",
+dict(file="ch02-05-hardware-physical-surface.md",
+ en=dict(title="2.5 Hardware and physical attack surface",
+  purpose="This chapter opens the physical layer: debug ports, flash dumps, and fault injection.",
+  sections=[
+    "A debug header (UART, JTAG, SWD) exposes boot logs and sometimes a shell.",
+    "An external flash programmer reads the raw contents of a chip.",
+    "A bus sniffer decodes SPI, I2C, or NAND traffic between a chip and the host.",
+    "Power or clock glitching makes a target skip a check at one instruction.",
+    "Electromagnetic fault injection shifts the same result without contact.",
+    "Physical access often beats software defense, but misuse damages hardware.",
+    "Map the parts of a device that you can touch without opening the case."],
+  prereq=["ch02-02-attack-surface.md"],
+  gate=[
+    "Identify a debug header on a board and capture boot logs.",
+    "Dump one flash chip and list its partitions.",
+    "Name one fault-injection technique and what it skips.",
+    "State the hardware risk of each method."]),
+ ko=dict(title="2.5 하드웨어·물리 공격 표면",
+  purpose="이 장은 디버그 포트, 플래시 덤프, 결함 주입이라는 물리 계층을 다룬다.",
+  sections=[
+    "디버그 헤더(UART, JTAG, SWD)는 부트 로그와 셸을 노출한다.",
+    "외부 플래시 프로그래머는 칩의 원시 내용을 읽는다.",
+    "버스 스니퍼는 칩과 호스트 사이의 SPI, I2C, NAND 트래픽을 해석한다.",
+    "전원 또는 클럭 글리치는 한 명령에서 검사를 건너뛰게 만든다.",
+    "전자기 결함 주입은 접촉 없이 같은 결과를 낸다.",
+    "물리 접근은 소프트웨어 방어를 능가하지만 하드웨어를 손상시킨다.",
+    "케이스를 열지 않고 닿을 수 있는 부분을 먼저 지도로 그린다."],
+  prereq=["ch02-02-attack-surface.md"],
+  gate=[
+    "보드의 디버그 헤더를 찾아 부트 로그를 캡처한다.",
+    "플래시 칩 하나를 덤프해 파티션을 나열한다.",
+    "결함 주입 기법 하나와 그것이 건너뛰는 검사를 말한다.",
+    "각 방법의 하드웨어 위험을 말한다."])),
+# ------------------------------------------------------------- part III -----
+dict(file="ch03-01-heap.md", lab="labs/heap.html",
  en=dict(title="3.1 Heap layout and shaping",
   purpose="This chapter shows how an allocator places objects and how you arrange them.",
   sections=[
@@ -550,7 +618,7 @@ dict(file="ch04-01-kernel-basics.md",
     "유출된 커널 포인터 하나로 커널 베이스를 계산한다.",
     "커널 스프레이가 유저 공간 스프레이보다 작아야 하는 이유를 설명한다."])),
 
-dict(file="ch04-02-privilege-escalation.md",
+dict(file="ch04-02-privilege-escalation.md", lab="labs/credentials.html",
  en=dict(title="4.2 How to escalate privilege",
   purpose="This chapter shows how kernel writes raise a process to full privilege.",
   sections=[
@@ -861,9 +929,12 @@ dict(file="appendix-d-exercises.md",
  en=dict(title="D. Exercise index",
   purpose="This reference indexes the practical tasks across all chapters.",
   sections=[
+    "Interactive labs run in the browser: labs/index.html.",
+    "Lab 1.1 walks a page table. Lab 1.5 sets breakpoints and steps.",
+    "Lab 3.1 frees a slot, reclaims it, and reads through a stale handle.",
+    "Lab 4.2 changes credential fields and confirms with a syscall.",
     "Every chapter gate lists the practical tasks for that chapter.",
-    "When chapter prose completes, this appendix will tabulate chapter, task, and time.",
-    "Use each chapter gate as the task list until prose exists."]),
+    "When prose completes, this appendix will tabulate chapter, task, and time."]),
  ko=dict(title="D. 실습 색인",
   purpose="이 부록은 모든 장의 실습 과제를 한곳에 색인한다.",
   sections=[
@@ -910,12 +981,14 @@ LABEL = {
           ref_contents="## Contents",
           before="## Before you read",
           before_note="Read these chapters first:",
-          gate="## Gate", gate_note="Complete this chapter when you can:"),
+          gate="## Gate", gate_note="Complete this chapter when you can:",
+          lab="## Lab"),
  KO: dict(purpose="## 목적", covers="## 이 장에서 다루는 것",
           ref_contents="## 구성",
           before="## 먼저 읽을 것",
           before_note="다음 장을 먼저 읽는다:",
-          gate="## 검문소", gate_note="다음을 수행할 수 있으면 이 장을 통과한다:"),
+          gate="## 검문소", gate_note="다음을 수행할 수 있으면 이 장을 통과한다:",
+          lab="## 실습"),
 }
 
 # --------------------------------------------------------------- glossary ---
@@ -1085,6 +1158,13 @@ def chapter_stub(ch, lang):
         d["purpose"], "",
         L["covers"], "",
         *("- " + s for s in d["sections"]), "",
+    ]
+    if ch.get("lab"):
+        lines += [L["lab"], "",
+                  {EN: "Run this chapter's lab in the browser: [%s](%s)",
+                   KO: "이 장의 실습을 브라우저에서 실행한다: [%s](%s)"}[lang]
+                  % ({EN: "open the lab", KO: "실습 열기"}[lang], ch["lab"]), ""]
+    lines += [
         L["before"], "",
     ]
     if d["prereq"]:
@@ -1120,6 +1200,7 @@ def sidebar(lang):
         '<a id="lang-ko" href="#/ko/README.md">한국어</a></div>', "",
         "- [%s](README.md)" % HOME[lang],
         "- [%s](WRITING.md)" % STYLE[lang],
+        "- [%s](labs/index.html)" % {EN: "Labs", KO: "실습"}[lang],
     ]
     for f in SIDEBAR_ORDER:
         for pf, en_part, ko_part in PARTS:

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3.1 — Heap reuse and the dangling handle</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Lab 3.1 — Heap reuse and the dangling handle</h1>
+<div class="sub">Chapters 3.1 and 3.2 · allocate, free, reclaim, then read through a stale handle</div>
+
+<p>This allocator has four size classes. Each class keeps a free list.
+A free pushes the slot onto the list. The next allocation of the same class pops the newest slot.</p>
+
+<div class="panel">
+  <div class="row">
+    <button id="btnAlloc">Allocate victim (24 B)</button>
+    <button id="btnFree" class="sec">Free victim</button>
+    <button id="btnReclaim">Allocate filler (24 B)</button>
+    <button id="btnRead">Read through the old handle</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+  <div class="kv">
+    <span>victim handle</span><b id="kvictim">none</b>
+    <span>filler handle</span><b id="kfiller">none</b>
+  </div>
+</div>
+
+<h2>Size classes</h2>
+<div id="heap"></div>
+
+<h2>Log</h2>
+<div class="log" id="log"></div>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Allocate, free, reclaim, then read.</div>
+
+<div class="note">
+<b>What to notice.</b> The handle keeps the address after the free. The allocator hands the same
+address to the next request of that size class. A read through the old handle now returns the
+new object's data. The handle did not change. The memory under it did.
+</div>
+
+<script src="vm.js"></script>
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  var m, heap, victim, filler, aliasSeen = false;
+
+  function reset() {
+    m = new VM.Memory();
+    heap = new VM.Heap(m);
+    victim = null;
+    filler = null;
+    aliasSeen = false;
+    el('kvictim').textContent = 'none';
+    el('kfiller').textContent = 'none';
+    el('log').innerHTML = '';
+    el('gate').textContent = 'Allocate, free, reclaim, then read.';
+    render();
+  }
+
+  function say(msg, cls) {
+    var d = document.createElement('div');
+    if (cls) d.className = cls;
+    d.textContent = msg;
+    el('log').appendChild(d);
+    el('log').scrollTop = el('log').scrollHeight;
+  }
+
+  function render() {
+    var view = heap.view();
+    el('heap').innerHTML = view.map(function (c) {
+      var slots = c.slots.map(function (s) {
+        return '<div class="slot ' + (s.live ? 'live' : 'freed') + '">' +
+               '<span class="id">#' + s.id + '</span><span>' +
+               (s.live ? s.tag : 'free') + '</span></div>';
+      }).join('');
+      if (!slots) slots = '<span class="sub">empty</span>';
+      return '<div class="panel"><b>' + c.size + ' B class</b>' +
+             '<div class="slots">' + slots + '</div></div>';
+    }).join('');
+  }
+
+  el('btnAlloc').addEventListener('click', function () {
+    if (victim) { say('victim already allocated', 'dim'); return; }
+    victim = heap.alloc(24, 'victim');
+    m.u32(victim.addr, 0x11111111);
+    el('kvictim').textContent = '#' + victim.id + ' @ ' + VM.hex(victim.addr);
+    say('alloc victim #' + victim.id + ' at ' + VM.hex(victim.addr) +
+        ' (class ' + victim.classSize + ' B)', 'ok');
+    render();
+  });
+
+  el('btnFree').addEventListener('click', function () {
+    if (!victim) { say('no victim', 'dim'); return; }
+    if (!victim.slot.live) { say('victim is already freed', 'dim'); return; }
+    heap.free(victim);
+    say('free victim #' + victim.id + ' — the handle still holds ' + VM.hex(victim.addr), 'bad');
+    render();
+  });
+
+  el('btnReclaim').addEventListener('click', function () {
+    if (!victim) { say('allocate the victim first', 'dim'); return; }
+    if (victim.slot.live) { say('free the victim first', 'dim'); return; }
+    filler = heap.alloc(24, 'filler');
+    m.u32(filler.addr, 0x22222222);
+    el('kfiller').textContent = '#' + filler.id + ' @ ' + VM.hex(filler.addr);
+    say('alloc filler #' + filler.id + ' at ' + VM.hex(filler.addr), 'ok');
+    render();
+  });
+
+  el('btnRead').addEventListener('click', function () {
+    if (!victim) { say('no handle to read', 'dim'); return; }
+    var value = m.u32(victim.addr);
+    var viaFiller = filler && filler.addr === victim.addr;
+    say('read(' + VM.hex(victim.addr) + ') = ' + VM.hex(value) +
+        (viaFiller ? '  ← the filler owns this slot now' : ''),
+        viaFiller ? 'bad' : 'dim');
+    if (viaFiller && value === 0x22222222) {
+      aliasSeen = true;
+      el('gate').innerHTML = '<b>Gate passed.</b> The stale handle read the filler value. ' +
+        'That is a use-after-free alias.';
+    }
+  });
+
+  el('btnReset').addEventListener('click', reset);
+  reset();
+})();
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 
 - [들어가며](README.md)
 - [집필 규칙](WRITING.md)
+- [실습](labs/index.html)
 
 <span class="part">0 · 오리엔테이션</span>
 
@@ -15,6 +16,7 @@
 - [1.2 프로세스, 자격, 격리](ch01-02-os-internals.md)
 - [1.3 바이너리 형식과 코드 서명](ch01-03-binary-formats.md)
 - [1.4 어셈블리를 읽는 법](ch01-04-reverse-engineering.md)
+- [1.5 동적 디버깅과 런타임 관찰](ch01-05-dynamic-debugging.md)
 
 <span class="part">II · 버그 찾기</span>
 
@@ -22,6 +24,7 @@
 - [2.2 공격 표면을 그리는 법](ch02-02-attack-surface.md)
 - [2.3 퍼징과 패치 디핑](ch02-03-fuzzing-diffing.md)
 - [2.4 크래시에서 프리미티브까지](ch02-04-crash-to-primitive.md)
+- [2.5 하드웨어·물리 공격 표면](ch02-05-hardware-physical-surface.md)
 
 <span class="part">III · 익스플로잇</span>
 

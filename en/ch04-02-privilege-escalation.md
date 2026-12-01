@@ -16,6 +16,10 @@ This chapter shows how kernel writes raise a process to full privilege.
 - Patch only the fields that your goal requires.
 - Confirm escalation with a syscall instead of an assumption.
 
+## Lab
+
+Run this chapter's lab in the browser: [open the lab](labs/credentials.html)
+
 ## Before you read
 
 Read these chapters first:

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1.1 — The page walk</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Lab 1.1 — The page walk</h1>
+<div class="sub">Chapter 1.1 · walk a virtual address through four tables, then read the same byte two ways</div>
+
+<p>This page contains a simulated machine with 4 MiB of RAM and a real four-level page table.
+Your task: find where the value <code>0xdeadbeef</code> lives, and read it by two different routes.</p>
+
+<div class="panel">
+  <div class="row">
+    <button id="btnRun">Run all steps</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+  <div class="kv">
+    <span>virtual address</span><b id="kva">—</b>
+    <span>page table root</span><b id="kroot">—</b>
+    <span>direct map base</span><b id="kdmap">—</b>
+  </div>
+</div>
+
+<h2>1 · The four levels</h2>
+<p>Each row is one table lookup. The index is nine bits of the virtual address.</p>
+<table class="grid" id="walk">
+  <tr><th>level</th><th>index</th><th>table (physical)</th><th>entry</th><th>meaning</th></tr>
+</table>
+
+<h2>2 · Two routes to the same byte</h2>
+<p>The frame is found. Now read it directly, and again through the direct map.</p>
+<table class="grid" id="read">
+  <tr><th>route</th><th>address</th><th>value</th></tr>
+</table>
+
+<h2>3 · Gate</h2>
+<div id="gate" class="panel">Run the steps to check the gate.</div>
+
+<div class="note">
+<b>What to notice.</b> The direct map does not translate anything. It adds a constant to the
+physical address. That is why a kernel with a page-table read needs no special instruction
+to touch any frame: the frame is already visible at a fixed offset.
+</div>
+
+<script src="vm.js"></script>
+<script>
+(function () {
+  'use strict';
+  var VA = 0x10000000;
+
+  function el(id) { return document.getElementById(id); }
+  function log() {}
+
+  function build() {
+    var m = new VM.Memory();
+    var root = m.newTable();
+    var frame = m.allocPage();
+    m.map(root, VA, frame);
+    m.vwrite32(root, VA, 0xdeadbeef);
+    return { m: m, root: root, frame: frame };
+  }
+
+  var state = build();
+
+  el('kva').textContent = VM.hex(VA);
+  el('kroot').textContent = VM.hex(state.root);
+  el('kdmap').textContent = VM.hex64(state.m.dmap());
+
+  function run() {
+    var m = state.m, root = state.root;
+    var w = m.walk(root, VA);
+    var rows = ['<tr><th>level</th><th>index</th><th>table (physical)</th><th>entry</th><th>meaning</th></tr>'];
+    var names = { 39: 'PML4', 30: 'PDPT', 21: 'PD', 12: 'PT' };
+    w.steps.forEach(function (s) {
+      var meaning = (s.entry & 1)
+        ? ((s.level === 12) ? 'frame ' + VM.hex(s.entry & ~0xfff) : 'next table')
+        : 'not present (fault)';
+      rows.push('<tr' + ((s.entry & 1) ? ' class="hit"' : ' class="miss"') + '>' +
+        '<td>' + names[s.level] + '</td>' +
+        '<td class="val">' + s.index + '</td>' +
+        '<td class="addr">' + VM.hex(s.table) + '</td>' +
+        '<td class="val">' + VM.hex64(s.entry) + '</td>' +
+        '<td>' + meaning + '</td></tr>');
+    });
+    el('walk').innerHTML = rows.join('');
+
+    if (w.fault) {
+      el('read').innerHTML = '<tr class="miss"><td colspan="3">fault: the walk did not reach a frame</td></tr>';
+      el('gate').innerHTML = '<b>Gate not passed.</b> The walk faulted.';
+      return;
+    }
+
+    var direct = m.u32(w.pa);
+    var viaDmap = m.u32(m.dmap() + w.pa);
+    el('read').innerHTML = [
+      '<tr><th>route</th><th>address</th><th>value</th></tr>',
+      '<tr><td>physical, from the walk</td><td class="addr">' + VM.hex64(w.pa) +
+        '</td><td class="val">' + VM.hex(direct) + '</td></tr>',
+      '<tr><td>direct map</td><td class="addr">' + VM.hex64(m.dmap() + w.pa) +
+        '</td><td class="val">' + VM.hex(viaDmap) + '</td></tr>'
+    ].join('');
+
+    var ok = direct === 0xdeadbeef && viaDmap === direct;
+    el('gate').innerHTML = ok
+      ? '<b>Gate passed.</b> Both routes read <code>0xdeadbeef</code> from the same frame.'
+      : '<b>Gate not passed.</b> The two routes disagree.';
+  }
+
+  el('btnRun').addEventListener('click', run);
+  el('btnReset').addEventListener('click', function () {
+    state = build();
+    el('kroot').textContent = VM.hex(state.root);
+    el('walk').innerHTML = '<tr><th>level</th><th>index</th><th>table</th><th>entry</th><th>meaning</th></tr>';
+    el('read').innerHTML = '<tr><th>route</th><th>address</th><th>value</th></tr>';
+    el('gate').textContent = 'Run the steps to check the gate.';
+  });
+})();
+</script>
+</body>
+</html>

@@ -36,6 +36,10 @@
 
 본문을 작성하기 전에 [집필 규칙](WRITING.md)을 먼저 읽는다.
 
+## 실습
+
+설치 없이 브라우저에서 도는 실습 네 개가 있다: [labs/index.html](../labs/index.html).
+
 ## 이 저장소에 대해
 
 GitHub Pages가 빌드 단계 없이 이 Markdown 파일들을 직접 서빙한다.

@@ -2,6 +2,7 @@
 
 - [Introduction](README.md)
 - [Style guide](WRITING.md)
+- [Labs](labs/index.html)
 
 <span class="part">0 · Orientation</span>
 
@@ -15,6 +16,7 @@
 - [1.2 Processes, credentials, and isolation](ch01-02-os-internals.md)
 - [1.3 Binary formats and code signing](ch01-03-binary-formats.md)
 - [1.4 How to read assembly](ch01-04-reverse-engineering.md)
+- [1.5 Dynamic debugging and runtime observation](ch01-05-dynamic-debugging.md)
 
 <span class="part">II · Finding bugs</span>
 
@@ -22,6 +24,7 @@
 - [2.2 How to map the attack surface](ch02-02-attack-surface.md)
 - [2.3 Fuzzing and patch diffing](ch02-03-fuzzing-diffing.md)
 - [2.4 From crash to primitive](ch02-04-crash-to-primitive.md)
+- [2.5 Hardware and physical attack surface](ch02-05-hardware-physical-surface.md)
 
 <span class="part">III · Exploitation</span>
 

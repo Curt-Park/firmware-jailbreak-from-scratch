@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labs — Jailbreak From Scratch</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Labs</h1>
+<div class="sub">Run in the browser. No install, no console, no account.</div>
+
+<p>Each lab is a small simulated machine. It does not emulate a real processor. It models the
+structures that the chapters describe, so you can move them by hand and watch what changes.</p>
+
+<table class="grid">
+  <tr><th>lab</th><th>chapter</th><th>what you do</th></tr>
+  <tr>
+    <td><a href="address.html">1.1 Page walk</a></td>
+    <td>1.1</td>
+    <td>Walk a virtual address through four tables, then read the frame two ways.</td>
+  </tr>
+  <tr>
+    <td><a href="debugger.html">1.5 Breakpoints</a></td>
+    <td>1.5</td>
+    <td>Set a breakpoint, step one instruction, read registers before and after.</td>
+  </tr>
+  <tr>
+    <td><a href="heap.html">3.1 Heap reuse</a></td>
+    <td>3.1, 3.2</td>
+    <td>Free a slot, reclaim it, then read through the stale handle.</td>
+  </tr>
+  <tr>
+    <td><a href="credentials.html">4.2 Escalation</a></td>
+    <td>4.2</td>
+    <td>Change credential fields and confirm the change with a syscall.</td>
+  </tr>
+</table>
+
+<div class="note">
+<b>Why simulated.</b> A real device is the only place to prove runtime behavior, but it is a bad
+place to learn the structure: a mistake panics it. These labs let you be wrong cheaply. Move to
+real hardware in chapter 5.1.
+</div>
+
+<p><a href="../#/en/README.md">← back to the book</a></p>
+</body>
+</html>

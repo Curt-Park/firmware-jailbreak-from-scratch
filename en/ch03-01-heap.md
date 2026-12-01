@@ -16,6 +16,10 @@ This chapter shows how an allocator places objects and how you arrange them.
 - An isolated allocator separates types, so shaping stays inside one partition.
 - A failed shape produces stale values or a silent miss.
 
+## Lab
+
+Run this chapter's lab in the browser: [open the lab](labs/heap.html)
+
 ## Before you read
 
 Read these chapters first:
