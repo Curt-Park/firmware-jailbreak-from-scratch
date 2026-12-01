@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Structure of Jailbreaking</title>
+<title>Jailbreak From Scratch</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/themes/vue.css">
 <style>
   :root { --theme-color: #2c6a44; }
@@ -50,7 +50,7 @@
     return m ? m[1] : null;
   }
   function remembered() {
-    try { return localStorage.getItem('jailbreak-textbook-lang'); } catch (e) { return null; }
+    try { return localStorage.getItem('jfs-lang'); } catch (e) { return null; }
   }
   function preferred() {
     var l = (navigator.language || '').toLowerCase().slice(0, 2);
@@ -61,7 +61,7 @@
   var lang = explicit || fromQuery() || remembered() || preferred() || FALLBACK;
   if (LANGS.indexOf(lang) < 0) lang = FALLBACK;
 
-  try { localStorage.setItem('jailbreak-textbook-lang', lang); } catch (e) {}
+  try { localStorage.setItem('jfs-lang', lang); } catch (e) {}
   document.documentElement.lang = lang;
   window.__lang = lang;
 
@@ -71,8 +71,8 @@
   if (!explicit) location.hash = '#/' + lang + '/';
 
   window.$docsify = {
-    name: lang === 'ko' ? '탈옥의 구조' : 'The Structure of Jailbreaking',
-    repo: 'Curt-Park/jailbreak-textbook',
+    name: 'Jailbreak From Scratch',
+    repo: 'Curt-Park/jailbreak-from-scratch',
     loadSidebar: lang + '/_sidebar.md',
     homepage: lang + '/README.md',
     subMaxLevel: 2,

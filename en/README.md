@@ -1,4 +1,4 @@
-# The Structure of Jailbreaking
+# Jailbreak From Scratch
 
 > A textbook on devices, operating systems, and the chain of trust
 

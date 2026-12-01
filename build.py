@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build.py — regenerate the bilingual stubs and sidebars.
+build.py — regenerate the bilingual stubs and sidebars for Jailbreak From Scratch.
 
 The book has two parallel trees that must stay in lockstep:
     en/  ch00-01-what-is-jailbreak.md ...
@@ -581,7 +581,7 @@ GATE = {
         "- 주어진 실습을 재현하고, 실패했다면 <b>왜 실패했는지</b> 설명할 수 있다."),
 }
 
-HEAD = {"en": "The Structure of Jailbreaking", "ko": "탈옥의 구조"}
+HEAD = {"en": "Jailbreak From Scratch", "ko": "Jailbreak From Scratch"}
 HOME = {"en": "Introduction", "ko": "들어가며"}
 
 

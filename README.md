@@ -1,9 +1,10 @@
-# The Structure of Jailbreaking · 탈옥의 구조
+# Jailbreak From Scratch
 
 A vendor-neutral textbook on devices, operating systems, and the chain of trust.
+탈옥을 처음부터 — 기기와 운영체제, 신뢰 사슬을 계층별로.
 특정 기기를 겨냥하지 않는, 신뢰 사슬과 계층별 방어를 다루는 교과서입니다.
 
-**Read it: https://curt-park.github.io/jailbreak-textbook/**
+**Read it: https://curt-park.github.io/jailbreak-from-scratch/**
 
 | | |
 |---|---|
