@@ -959,7 +959,8 @@ PARTS = [
 # Chapters with hand-written prose. build.py must not overwrite them.
 WRITTEN = {"ch00-01-what-is-jailbreak.md", "ch00-02-trust-chain.md",
            "ch00-03-scope-law-ethics.md", "ch01-01-privilege.md",
-           "ch01-02-os-internals.md", "ch01-03-binary-formats.md"}
+           "ch01-02-os-internals.md", "ch01-03-binary-formats.md",
+           "ch01-04-reverse-engineering.md", "ch01-05-dynamic-debugging.md"}
 
 BYFILE = {c["file"]: c for c in CHAPTERS}
 SIDEBAR_ORDER = (
@@ -1434,7 +1435,13 @@ def lint():
             if line.strip().startswith("```"):
                 in_code = not in_code
                 continue
-            if in_code or line.startswith("|") or line.startswith("#"):
+            if in_code or line.startswith("|"):
+                continue
+            if line.startswith("#"):
+                if uk_re.search(line):
+                    errors.append(f"UK spelling in heading {f}:{lineno}: {line.strip()}")
+                if vendor_re.search(line):
+                    errors.append(f"vendor term in heading {f}:{lineno}: {line.strip()}")
                 continue
             if f.endswith("WRITING.md") and line.strip().startswith(">"):
                 continue
