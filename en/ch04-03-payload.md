@@ -69,6 +69,12 @@ Deliver in this order.
 
 Each step isolates a failure. A payload that fails at step three has a loader problem, not a payload problem.
 
+## Lab
+
+Pass four checks in order: loader, read, write and restore, apply.
+
+[Open the lab](../labs/payload.html ':ignore')
+
 ## Gate
 
 Complete this chapter when you can:

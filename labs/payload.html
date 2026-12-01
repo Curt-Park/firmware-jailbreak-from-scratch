@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4.3 — Payload delivery</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Lab 4.3 — Payload delivery</h1>
+<div class="sub">Chapter 4.3 · a loader, a transport, and four checks before the payload matters</div>
+
+<p>A payload never runs without a loader. A loader needs a transport.
+Four checks isolate a failure: loader, read, write, restore.</p>
+
+<div class="panel">
+  <div class="row">
+    <label>transport
+      <select id="tp">
+        <option>network socket</option>
+        <option>USB drive</option>
+        <option>save file</option>
+      </select></label>
+    <button id="btnLoad">1 · load harmless payload</button>
+    <button id="btnRead">2 · read memory</button>
+    <button id="btnWrite">3 · write and restore</button>
+    <button id="btnApply">4 · apply the change</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+</div>
+
+<h2>Checks</h2>
+<table class="grid" id="checks">
+  <tr><th>step</th><th>check</th><th>result</th></tr>
+</table>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Pass the four checks in order.</div>
+
+<div class="note">
+<b>What to notice.</b> A failure at step three is a loader problem, not a payload problem.
+Each step isolates one layer, so the log tells you where to look.
+</div>
+
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  var stage = 0;
+
+  var STEPS = [
+    { id: 'btnLoad',   name: 'loader',  text: 'a harmless payload runs' },
+    { id: 'btnRead',   name: 'read',    text: 'the payload reads a known address' },
+    { id: 'btnWrite',  name: 'write',   text: 'the payload writes and restores one value' },
+    { id: 'btnApply',  name: 'apply',   text: 'the payload changes the target' }
+  ];
+
+  function render(extra) {
+    var rows = ['<tr><th>step</th><th>check</th><th>result</th></tr>'];
+    STEPS.forEach(function (s, i) {
+      var done = stage > i;
+      rows.push('<tr' + (done ? ' class="hit"' : '') + '><td class="addr">' + (i + 1) + '</td>' +
+        '<td>' + s.name + '</td><td>' + (done ? s.text : 'pending') + '</td></tr>');
+    });
+    if (extra) rows.push(extra);
+    el('checks').innerHTML = rows.join('');
+  }
+
+  STEPS.forEach(function (s, i) {
+    el(s.id).addEventListener('click', function () {
+      if (stage !== i) {
+        render('<tr class="miss"><td colspan="3">step ' + (i + 1) +
+          ' requires step ' + i + ' first. That is the isolation.</td></tr>');
+        return;
+      }
+      stage = i + 1;
+      render();
+      if (stage === 4) {
+        el('gate').innerHTML = '<b>Gate passed.</b> Loader, read, write and restore, then apply. ' +
+          'Transport was <code>' + el('tp').value + '</code>.';
+      } else {
+        el('gate').textContent = 'Check ' + stage + ' of 4 passed.';
+      }
+    });
+  });
+
+  el('btnReset').addEventListener('click', function () {
+    stage = 0;
+    el('gate').textContent = 'Pass the four checks in order.';
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

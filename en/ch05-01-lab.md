@@ -70,6 +70,12 @@ Do not start a destructive step until the lab passes three checks.
 
 If any check fails, the lab is not ready.
 
+## Lab
+
+Restore a snapshot, reboot, and dump before a destructive step.
+
+[Open the lab](../labs/labsetup.html ':ignore')
+
 ## Gate
 
 Complete this chapter when you can:

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 5.1 — Lab readiness</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Lab 5.1 — Lab readiness</h1>
+<div class="sub">Chapter 5.1 · three checks before a destructive step: restore, reboot, dump</div>
+
+<p>A lab is not ready until three checks pass. Each one proves a different recovery path.
+If one fails, stop.</p>
+
+<div class="panel">
+  <div class="row">
+    <button id="btnRestore">1 · restore a snapshot</button>
+    <button id="btnReboot">2 · reboot the device</button>
+    <button id="btnDump">3 · dump the storage</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+</div>
+
+<h2>Checks</h2>
+<table class="grid" id="checks">
+  <tr><th>check</th><th>what it proves</th><th>state</th></tr>
+</table>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Pass all three before the destructive step.</div>
+
+<div class="note">
+<b>What to notice.</b> Restore proves you can go back. Reboot proves the chain survives a restart.
+Dump proves you can read what you changed. Without all three, a mistake is permanent.
+</div>
+
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  var done = {};
+
+  var CHECKS = [
+    { id: 'btnRestore', name: 'restore snapshot', proves: 'you can go back to a known state' },
+    { id: 'btnReboot',  name: 'reboot device',    proves: 'the chain runs again after a restart' },
+    { id: 'btnDump',    name: 'dump storage',     proves: 'you can read what you changed' }
+  ];
+
+  function render() {
+    var rows = ['<tr><th>check</th><th>what it proves</th><th>state</th></tr>'];
+    CHECKS.forEach(function (c) {
+      var ok = !!done[c.id];
+      rows.push('<tr' + (ok ? ' class="hit"' : '') + '><td>' + c.name + '</td>' +
+        '<td>' + c.proves + '</td><td>' + (ok ? 'passed' : 'not run') + '</td></tr>');
+    });
+    el('checks').innerHTML = rows.join('');
+  }
+
+  CHECKS.forEach(function (c) {
+    el(c.id).addEventListener('click', function () {
+      done[c.id] = true;
+      render();
+      if (Object.keys(done).length === 3) {
+        el('gate').innerHTML = '<b>Lab ready.</b> Restore, reboot, and dump all pass. ' +
+          'The next destructive step has a recovery path.';
+      } else {
+        el('gate').textContent = Object.keys(done).length + ' of 3 checks passed.';
+      }
+    });
+  });
+
+  el('btnReset').addEventListener('click', function () {
+    done = {};
+    el('gate').textContent = 'Pass all three before the destructive step.';
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

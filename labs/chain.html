@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 5.3 — Chain integration</title>
+<link rel="stylesheet" href="lab.css">
+<style>
+  .stages { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .st { flex: 1 1 150px; min-width: 130px; border: 1px solid #1e2530; border-radius: 8px;
+        padding: 10px 12px; background: #0a0e13; }
+  .st.ok { border-color: #2c6a44; background: #12281a; }
+  .st.bad { border-color: #5a2a2a; background: #221214; }
+  .st b { font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Lab 5.3 — Chain integration</h1>
+<div class="sub">Chapter 5.3 · five stages, one failure, and how a stage tag finds it</div>
+
+<p>A chain has five stages. One of them fails below.
+Watch the log, find the stage, then repair it.</p>
+
+<div class="stages" id="stages"></div>
+
+<div class="panel">
+  <div class="row">
+    <button id="btnRun">Run the chain</button>
+    <button id="btnFix">Repair the failing stage</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+</div>
+
+<h2>Log</h2>
+<div class="log" id="log"></div>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Run, find the failing stage, repair it, run again.</div>
+
+<div class="note">
+<b>What to notice.</b> A message with a stage tag turns a day of guessing into a minute of reading.
+The fix is in one stage, not in the whole chain.
+</div>
+
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  var STAGES = ['entry', 'userland', 'kernel', 'escape', 'payload'];
+  var FAIL_AT = 2;              /* the kernel stage fails the first time */
+  var fixed = false;
+
+  function say(msg, cls) {
+    var d = document.createElement('div');
+    if (cls) d.className = cls;
+    d.textContent = msg;
+    el('log').appendChild(d);
+    el('log').scrollTop = el('log').scrollHeight;
+  }
+
+  function render() {
+    el('stages').innerHTML = STAGES.map(function (s, i) {
+      var cls = (fixed || i < FAIL_AT) ? 'st ok' : (i === FAIL_AT ? 'st bad' : 'st');
+      return '<div class="' + cls + '"><b>' + s + '</b></div>';
+    }).join('');
+  }
+
+  el('btnRun').addEventListener('click', function () {
+    el('log').innerHTML = '';
+    STAGES.forEach(function (s, i) {
+      if (!fixed && i === FAIL_AT) {
+        say('[kernel] write to 0xffffffff81234560 panicked', 'bad');
+        say('[kernel] stage failed; later stages not attempted', 'bad');
+        return;
+      }
+      say('[' + s + '] ok', 'ok');
+    });
+    if (fixed) {
+      el('gate').innerHTML = '<b>Gate passed.</b> The repair touched one stage. The rest of the ' +
+        'chain was already correct.';
+    } else {
+      el('gate').innerHTML = 'The failing stage is <code>kernel</code>. The log says so. ' +
+        'Repair it, not the other stages.';
+    }
+  });
+
+  el('btnFix').addEventListener('click', function () {
+    fixed = true;
+    say('[kernel] offset verified and write restored', 'ok');
+    render();
+  });
+
+  el('btnReset').addEventListener('click', function () {
+    fixed = false;
+    el('log').innerHTML = '';
+    el('gate').textContent = 'Run, find the failing stage, repair it, run again.';
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

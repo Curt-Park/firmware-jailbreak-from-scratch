@@ -92,6 +92,12 @@ When a project stalls, check these in order.
 
 The fifth question ends more projects than the other four.
 
+## Lab
+
+Trigger read, write, and execute faults and compare what each buys.
+
+[Open the lab](../labs/crash.html ':ignore')
+
 ## Gate
 
 Complete this chapter when you can:

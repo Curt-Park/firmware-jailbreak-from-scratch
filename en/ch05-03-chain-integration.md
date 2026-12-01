@@ -77,6 +77,12 @@ A stage that you finished has value, even when the chain never completes.
 
 Record each stage as an artifact with its own test. A chain that stalls still leaves a toolbox.
 
+## Lab
+
+Find the failing stage from a tagged log, repair it, run again.
+
+[Open the lab](../labs/chain.html ':ignore')
+
 ## Gate
 
 Complete this chapter when you can:

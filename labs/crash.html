@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2.4 — Classifying a crash</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Lab 2.4 — Classifying a crash</h1>
+<div class="sub">Chapter 2.4 · read fault, write fault, execute fault, and what each one buys</div>
+
+<p>A crash is one of three events. The class limits what you can build.
+Choose an operation and see the fault it produces.</p>
+
+<div class="panel">
+  <div class="row">
+    <button data-op="read">read past the end</button>
+    <button data-op="write">write past the end</button>
+    <button data-op="exec">jump to a bad pointer</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+</div>
+
+<h2>Result</h2>
+<table class="grid" id="res">
+  <tr><th>operation</th><th>fault</th><th>what it gives</th><th>next primitive</th></tr>
+</table>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Trigger all three and compare.</div>
+
+<div class="note">
+<b>What to notice.</b> A write fault is worth more than a read fault, because it changes memory.
+An execute fault is worth more than either, because it redirects control. The crash is a lead,
+not a result.
+</div>
+
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  var OPS = {
+    read: {
+      fault: 'read fault',
+      gives: 'the value that sat next to the buffer',
+      next: 'an information leak, if the value is a pointer'
+    },
+    write: {
+      fault: 'write fault',
+      gives: 'a changed field in the next object',
+      next: 'an arbitrary write, if you can choose the address'
+    },
+    exec: {
+      fault: 'execute fault',
+      gives: 'control of the instruction pointer',
+      next: 'code execution, if you can point it at code you control'
+    }
+  };
+
+  var seen = {};
+
+  document.querySelectorAll('button[data-op]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var op = b.getAttribute('data-op');
+      seen[op] = true;
+      var o = OPS[op];
+      el('res').innerHTML = [
+        '<tr><th>operation</th><th>fault</th><th>what it gives</th><th>next primitive</th></tr>',
+        '<tr class="hit"><td>' + b.textContent + '</td><td class="val">' + o.fault + '</td>' +
+          '<td>' + o.gives + '</td><td>' + o.next + '</td></tr>'
+      ].join('');
+
+      if (Object.keys(seen).length === 3) {
+        el('gate').innerHTML = '<b>Gate passed.</b> Read gives a leak. Write gives control. ' +
+          'Execute gives control of the flow. The ladder is leak, read, write, control.';
+      } else {
+        el('gate').textContent = Object.keys(seen).length + ' of 3 faults triggered.';
+      }
+    });
+  });
+
+  el('btnReset').addEventListener('click', function () {
+    seen = {};
+    el('res').innerHTML = '<tr><th>operation</th><th>fault</th><th>what it gives</th><th>next primitive</th></tr>';
+    el('gate').textContent = 'Trigger all three and compare.';
+  });
+})();
+</script>
+</body>
+</html>
