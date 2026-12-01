@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1.2 — Processes, credentials, and the jail boundary</title>
+<link rel="stylesheet" href="lab.css">
+<style>
+  .proc { border: 1px solid #1e2530; border-radius: 8px; padding: 12px 14px;
+          background: #0a0e13; margin: 10px 0; max-width: 640px; }
+  .proc h4 { margin: 0 0 8px; font-size: 13px; color: #9ecbff; }
+  .fld { display: flex; justify-content: space-between; font: 12.5px/1.6 ui-monospace, monospace; }
+  .fld span { color: #6c7887; }
+  .fld b { color: #9ecbff; font-weight: normal; }
+  .fld.chg b { color: #7fe3a7; }
+</style>
+</head>
+<body>
+<h1>Lab 1.2 — Processes, credentials, and the jail boundary</h1>
+<div class="sub">Chapter 1.2 · the kernel reads a structure every time, so changing the structure changes the answer</div>
+
+<p>A process has a credential block and a jail. The kernel reads them on every check.
+Change one field and the next check changes. Change nothing else.</p>
+
+<div class="proc">
+  <h4>struct proc</h4>
+  <div class="fld"><span>pid</span><b>4127</b></div>
+  <div class="fld"><span>vmspace</span><b>0xffffffff81200000</b></div>
+  <div class="fld" id="f-uid"><span>credential.uid</span><b id="uid">1000</b></div>
+  <div class="fld" id="f-gid"><span>credential.gid</span><b id="gid">1000</b></div>
+  <div class="fld"><span>jail root</span><b id="jail">/data/sandbox</b></div>
+</div>
+
+<div class="panel">
+  <div class="row">
+    <button id="btnCheck">Call getuid()</button>
+    <button id="btnOpen">Open /etc/passwd</button>
+    <button id="btnUid">Write uid = 0</button>
+    <button id="btnJail">Walk the jail root up</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+</div>
+
+<h2>Log</h2>
+<div class="log" id="log"></div>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Change the credential, then the jail root, and check both.</div>
+
+<div class="note">
+<b>What to notice.</b> The kernel does not remember that the process was trusted. It reads the
+block each time. A write to the block changes every later decision, with no restart.
+</div>
+
+<script src="vm.js"></script>
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  var uid = 1000, gid = 1000, jailRoot = '/data/sandbox';
+
+  function say(msg, cls) {
+    var d = document.createElement('div');
+    if (cls) d.className = cls;
+    d.textContent = msg;
+    el('log').appendChild(d);
+    el('log').scrollTop = el('log').scrollHeight;
+  }
+
+  el('btnCheck').addEventListener('click', function () {
+    say('getuid() = ' + uid, uid === 0 ? 'ok' : 'dim');
+  });
+
+  el('btnOpen').addEventListener('click', function () {
+    var ok = uid === 0;
+    say('open("/etc/passwd") ' + (ok ? 'succeeded' : 'refused: uid ' + uid), ok ? 'ok' : 'bad');
+  });
+
+  el('btnUid').addEventListener('click', function () {
+    uid = 0; gid = 0;
+    el('uid').textContent = '0';
+    el('gid').textContent = '0';
+    el('f-uid').className = 'fld chg';
+    el('f-gid').className = 'fld chg';
+    say('wrote 0 to credential.uid and credential.gid', 'ok');
+  });
+
+  el('btnJail').addEventListener('click', function () {
+    jailRoot = '/';
+    el('jail').textContent = '/';
+    say('walked the root vnode up to the real root', 'ok');
+    say('a path outside the old jail now resolves', 'ok');
+  });
+
+  el('btnReset').addEventListener('click', function () {
+    uid = 1000; gid = 1000; jailRoot = '/data/sandbox';
+    el('uid').textContent = '1000';
+    el('gid').textContent = '1000';
+    el('jail').textContent = jailRoot;
+    el('f-uid').className = 'fld';
+    el('f-gid').className = 'fld';
+    el('log').innerHTML = '';
+    el('gate').textContent = 'Change the credential, then the jail root, and check both.';
+  });
+
+  /* the gate is evaluated from the log, not from a counter */
+  var obs = new MutationObserver(function () {
+    if (uid === 0 && jailRoot === '/') {
+      el('gate').innerHTML = '<b>Gate passed.</b> The credential changed, and the jail root changed. ' +
+        'Two different checks, two different writes.';
+    }
+  });
+  obs.observe(el('log'), { childList: true });
+})();
+</script>
+</body>
+</html>

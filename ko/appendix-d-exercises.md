@@ -13,7 +13,7 @@
 | [1.1 페이지 워크](../labs/address.html ':ignore') | 1.1 | 4단계 워크, 그리고 한 프레임으로 가는 두 경로 |
 | [1.5 브레이크포인트](../labs/debugger.html ':ignore') | 1.5 | 명령 앞에서 멈추고, 스텝하고, 레지스터 비교 |
 | [3.1 힙 재사용](../labs/heap.html ':ignore') | 3.1, 3.2 | 슬롯 해제, 재할당, 낡은 핸들로 읽기 |
-| [2.2 표면 순위](../labs/surface.html ':ignore') | 2.2 | 권한과 도달성으로 정렬한다 |
+| [1.2 프로세스와 감옥](../labs/process.html ':ignore') | 1.2 | 자격과 감옥 루트를 바꾼다 |
 
 ## 장별 검문소
 
@@ -23,7 +23,7 @@
 | [0.2 신뢰 사슬과 방어 계층](ch00-02-trust-chain.md) |  | 3 |
 | [0.3 범위, 법, 윤리](ch00-03-scope-law-ethics.md) |  | 3 |
 | [1.1 권한 수준과 주소 공간](ch01-01-privilege.md) | 있음 | 3 |
-| [1.2 프로세스, 자격, 격리](ch01-02-os-internals.md) |  | 3 |
+| [1.2 프로세스, 자격, 격리](ch01-02-os-internals.md) | 있음 | 3 |
 | [1.3 바이너리 형식과 코드 서명](ch01-03-binary-formats.md) | 있음 | 3 |
 | [1.4 어셈블리를 읽는 법](ch01-04-reverse-engineering.md) |  | 3 |
 | [1.5 동적 디버깅과 런타임 관찰](ch01-05-dynamic-debugging.md) | 있음 | 4 |

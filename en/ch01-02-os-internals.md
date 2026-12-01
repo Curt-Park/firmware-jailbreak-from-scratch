@@ -121,6 +121,12 @@ Second, isolation is a set of pointers and lists. To leave a jail, code changes 
 
 Third, lifetime bugs are the common route. Most kernel exploits start with a reference that outlives its object.
 
+## Lab
+
+Change the credential block and the jail root, and check both.
+
+[Open the lab](../labs/process.html ':ignore')
+
 ## Gate
 
 Complete this chapter when you can:

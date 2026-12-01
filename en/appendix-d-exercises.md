@@ -13,7 +13,7 @@ This index lists every practical task in the book.
 | [1.1 Page walk](../labs/address.html ':ignore') | 1.1 | Four-level walk, then two routes to one frame |
 | [1.5 Breakpoints](../labs/debugger.html ':ignore') | 1.5 | Stop before an instruction, step, compare registers |
 | [3.1 Heap reuse](../labs/heap.html ':ignore') | 3.1, 3.2 | Free a slot, reclaim it, read through the stale handle |
-| [2.2 Rank the surface](../labs/surface.html ':ignore') | 2.2 | Sort by privilege and reachability |
+| [1.2 Process and jail](../labs/process.html ':ignore') | 1.2 | Change credentials and the jail root |
 
 ## Gates by chapter
 
@@ -23,7 +23,7 @@ This index lists every practical task in the book.
 | [0.2 The trust chain and defense layers](ch00-02-trust-chain.md) |  | 3 |
 | [0.3 Scope, law, and ethics](ch00-03-scope-law-ethics.md) |  | 3 |
 | [1.1 Privilege levels and address spaces](ch01-01-privilege.md) | yes | 3 |
-| [1.2 Processes, credentials, and isolation](ch01-02-os-internals.md) |  | 3 |
+| [1.2 Processes, credentials, and isolation](ch01-02-os-internals.md) | yes | 3 |
 | [1.3 Binary formats and code signing](ch01-03-binary-formats.md) | yes | 3 |
 | [1.4 How to read assembly](ch01-04-reverse-engineering.md) |  | 3 |
 | [1.5 Dynamic debugging and runtime observation](ch01-05-dynamic-debugging.md) | yes | 4 |
