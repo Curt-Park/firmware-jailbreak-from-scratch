@@ -1,4 +1,7 @@
+<div class="lang"><a id="lang-en" href="#/en/README.md">English</a><a id="lang-ko" href="#/ko/README.md">한국어</a></div>
+
 - [들어가며](README.md)
+
 
 <span class="part">0 · 오리엔테이션</span>
 

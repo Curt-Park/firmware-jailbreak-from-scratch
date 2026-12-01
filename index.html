@@ -1,44 +1,110 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>탈옥의 구조 — 교과서</title>
+<title>The Structure of Jailbreaking</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/themes/vue.css">
 <style>
   :root { --theme-color: #2c6a44; }
   .sidebar { font-size: 14px; }
-  .sidebar ul li { margin: 2px 0; }
   .sidebar .part { color: #8899aa; font-size: 11px; letter-spacing: .08em;
                    text-transform: uppercase; margin: 18px 0 6px; display: block; }
+  .sidebar .lang { display: flex; gap: 8px; margin: 0 0 18px; font-size: 12px; }
+  .sidebar .lang a { padding: 2px 8px; border-radius: 4px; border: 1px solid #d8dde3;
+                     text-decoration: none; color: #56606b; }
+  .sidebar .lang a.on { background: #2c6a44; border-color: #2c6a44; color: #fff; }
   .markdown-section { max-width: 860px; }
   .markdown-section table { display: table; width: 100%; }
-  .markdown-section code { background: #f3f4f6; }
   .markdown-section .note { border-left: 3px solid #2c6a44; padding: 8px 14px;
                             background: #f7f9f7; color: #33413a; }
-  .markdown-section .todo { color: #996600; font-size: 13px; }
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
+/* ------------------------------------------------------------------
+ * Language bootstrap.
+ *
+ * The site is two parallel trees, /en/ and /ko/, with identical file
+ * names. Pick a language before Docsify initialises:
+ *   1. an explicit /en/ or /ko/ segment in the URL
+ *   2. ?lang=...
+ *   3. a remembered choice
+ *   4. the browser's preferred language
+ *   5. English
+ * ------------------------------------------------------------------ */
+(function () {
+  var LANGS = ['en', 'ko'], FALLBACK = 'en';
+
+  function fromHash() {
+    var m = location.hash.match(/^#\/(en|ko)(\/|$)/);
+    return m ? m[1] : null;
+  }
+  function fromPath() {
+    var m = location.pathname.match(/\/(en|ko)(\/|$)/);
+    return m ? m[1] : null;
+  }
+  function fromQuery() {
+    var m = location.search.match(/[?&]lang=(en|ko)\b/);
+    return m ? m[1] : null;
+  }
+  function remembered() {
+    try { return localStorage.getItem('jailbreak-textbook-lang'); } catch (e) { return null; }
+  }
+  function preferred() {
+    var l = (navigator.language || '').toLowerCase().slice(0, 2);
+    return LANGS.indexOf(l) >= 0 ? l : null;
+  }
+
+  var explicit = fromHash() || fromPath();
+  var lang = explicit || fromQuery() || remembered() || preferred() || FALLBACK;
+  if (LANGS.indexOf(lang) < 0) lang = FALLBACK;
+
+  try { localStorage.setItem('jailbreak-textbook-lang', lang); } catch (e) {}
+  document.documentElement.lang = lang;
+  window.__lang = lang;
+
+  /* Docsify uses hash routing, so a bare visit lands on "#/". Point it at the
+     chosen tree before Docsify initialises and reads the route. A hash change
+     does not reload the page, so the assignment below is enough. */
+  if (!explicit) location.hash = '#/' + lang + '/';
+
   window.$docsify = {
-    name: '탈옥의 구조',
+    name: lang === 'ko' ? '탈옥의 구조' : 'The Structure of Jailbreaking',
     repo: 'Curt-Park/jailbreak-textbook',
-    coverpage: true,
-    loadSidebar: true,
+    loadSidebar: lang + '/_sidebar.md',
+    homepage: lang + '/README.md',
     subMaxLevel: 2,
     maxLevel: 3,
     auto2top: true,
-    search: {
-      placeholder: '검색',
-      noData: '결과 없음',
-      depth: 3
-    },
+    search: { placeholder: lang === 'ko' ? '검색' : 'Search',
+              noData: lang === 'ko' ? '결과 없음' : 'No results',
+              depth: 3 },
     pagination: { crossChapter: true },
-    copyCode: { buttonText: '복사' },
-    themeable: { readyTransition: true }
+    copyCode: { buttonText: lang === 'ko' ? '복사' : 'Copy' },
+    plugins: [
+      function (hook) {
+        hook.doneEach(function () {
+          /* Rewrite the language switcher so both links point at *this*
+             chapter in the other language, and mark the current one. */
+          var bar = document.querySelector('.sidebar .lang');
+          if (!bar) return;
+
+          var other = lang === 'en' ? 'ko' : 'en';
+          var page = location.hash.replace(/^#\/?/, '');      /* e.g. ch03-02-... */
+          page = page.replace(/^[a-z]{2}\//, '');              /* drop a lang prefix */
+          if (!/\.md$/.test(page)) page = 'README.md';         /* directory route */
+
+          var a = document.getElementById('lang-en');
+          var b = document.getElementById('lang-ko');
+          if (a) { a.href = '#/en/' + page; a.className = lang === 'en' ? 'on' : ''; }
+          if (b) { b.href = '#/ko/' + page; b.className = lang === 'ko' ? 'on' : ''; }
+        });
+      }
+    ]
   };
+})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/docsify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/search.min.js"></script>
