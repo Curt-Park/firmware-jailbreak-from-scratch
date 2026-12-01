@@ -118,6 +118,12 @@ Second, naming is cumulative. Every renamed function makes the next hour cheaper
 
 Third, the diff is evidence. A vendor's fix tells you what the vendor thought was wrong.
 
+## Lab
+
+Trace both branches of a small function and name the deciding instruction.
+
+[Open the lab](../labs/assembly.html ':ignore')
+
 ## Gate
 
 Complete this chapter when you can:

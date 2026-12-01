@@ -11,9 +11,26 @@
 | 실습 | 장 | 보여주는 것 |
 |---|---|---|
 | [1.1 페이지 워크](../labs/address.html ':ignore') | 1.1 | 4단계 워크, 그리고 한 프레임으로 가는 두 경로 |
+| [1.2 프로세스와 감옥](../labs/process.html ':ignore') | 1.2 | 자격과 감옥 루트를 바꾸고 둘 다 확인한다 |
+| [1.3 오프셋에서 주소로](../labs/rva.html ':ignore') | 1.3 | 베이스 더하기 RVA, 그리고 베이스 변경 |
+| [1.4 함수 읽기](../labs/assembly.html ':ignore') | 1.4 | 두 분기를 추적하고 결정 명령을 말한다 |
 | [1.5 브레이크포인트](../labs/debugger.html ':ignore') | 1.5 | 명령 앞에서 멈추고, 스텝하고, 레지스터 비교 |
+| [2.2 표면 순위](../labs/surface.html ':ignore') | 2.2 | 권한과 도달성으로 정렬한다 |
+| [2.3 커버리지 퍼징](../labs/fuzzing.html ':ignore') | 2.3 | 경로가 발견되며 코퍼스가 커지는 과정 |
+| [2.4 크래시 분류](../labs/crash.html ':ignore') | 2.4 | 읽기, 쓰기, 실행 오류를 비교한다 |
+| [2.5 디버그 포트](../labs/hardware.html ':ignore') | 2.5 | 부트 로그를 캡처하고 플래시를 덤프한다 |
 | [3.1 힙 재사용](../labs/heap.html ':ignore') | 3.1, 3.2 | 슬롯 해제, 재할당, 낡은 핸들로 읽기 |
-| [1.2 프로세스와 감옥](../labs/process.html ':ignore') | 1.2 | 자격과 감옥 루트를 바꾼다 |
+| [3.3 포인터 찾기](../labs/leak.html ':ignore') | 3.3 | denormal을 찾아 원시 주소를 알아낸다 |
+| [3.4 ROP 체인](../labs/rop.html ':ignore') | 3.4 | 가젯 세 개를 하나의 메모리 쓰기로 엮는다 |
+| [4.1 커널 오프셋](../labs/offsets.html ':ignore') | 4.1 | 오프셋을 찾고 각각을 검증한다 |
+| [4.2 권한 상승](../labs/credentials.html ':ignore') | 4.2 | 필드 세 개 변경, syscall로 확인 |
+| [4.3 페이로드 전달](../labs/payload.html ':ignore') | 4.3 | 네 검사를 순서대로 통과한다 |
+| [4.4 패치와 롤백](../labs/rollback.html ':ignore') | 4.4 | 점프보다 케이브, 역순으로 복원 |
+| [5.1 실험실 준비](../labs/labsetup.html ':ignore') | 5.1 | 복원, 재부팅, 덤프를 파괴 단계 전에 확인한다 |
+| [5.2 오프셋 기록](../labs/evidence.html ':ignore') | 5.2 | 다섯 열이 오프셋을 측정으로 만든다 |
+| [5.3 체인 통합](../labs/chain.html ':ignore') | 5.3 | 태그 로그로 실패 단계를 찾는다 |
+| [6.2 프로세스 경계](../labs/browser.html ':ignore') | 6.2 | 렌더러, 브로커, 커널과 각 단계의 조건 |
+| [6.3 레이스 창](../labs/race.html ':ignore') | 6.3 | 검사와 사용 사이의 틈을 넓힌다 |
 
 ## 장별 검문소
 
@@ -25,7 +42,7 @@
 | [1.1 권한 수준과 주소 공간](ch01-01-privilege.md) | 있음 | 3 |
 | [1.2 프로세스, 자격, 격리](ch01-02-os-internals.md) | 있음 | 3 |
 | [1.3 바이너리 형식과 코드 서명](ch01-03-binary-formats.md) | 있음 | 3 |
-| [1.4 어셈블리를 읽는 법](ch01-04-reverse-engineering.md) |  | 3 |
+| [1.4 어셈블리를 읽는 법](ch01-04-reverse-engineering.md) | 있음 | 3 |
 | [1.5 동적 디버깅과 런타임 관찰](ch01-05-dynamic-debugging.md) | 있음 | 4 |
 | [2.1 취약점의 분류](ch02-01-vulnerability-classes.md) |  | 3 |
 | [2.2 공격 표면을 그리는 법](ch02-02-attack-surface.md) | 있음 | 3 |

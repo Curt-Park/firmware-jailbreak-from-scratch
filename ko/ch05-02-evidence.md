@@ -74,6 +74,8 @@
 
 [실습 열기](../labs/evidence.html ':ignore')
 
+실행마다 [기록 템플릿](appendix-e-record-template.md)을 복사한다. 그 틀을 따른 기록은 다른 사람이 검증할 수 있다.
+
 ## 검문소
 
 다음을 할 수 있으면 이 장을 통과한다.

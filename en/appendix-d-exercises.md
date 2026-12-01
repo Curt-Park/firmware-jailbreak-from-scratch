@@ -11,9 +11,26 @@ This index lists every practical task in the book.
 | Lab | Chapter | What it demonstrates |
 |---|---|---|
 | [1.1 Page walk](../labs/address.html ':ignore') | 1.1 | Four-level walk, then two routes to one frame |
+| [1.2 Process and jail](../labs/process.html ':ignore') | 1.2 | Change credentials and the jail root, then check both |
+| [1.3 Offset to address](../labs/rva.html ':ignore') | 1.3 | Base plus RVA, then change the base |
+| [1.4 Read a function](../labs/assembly.html ':ignore') | 1.4 | Trace both branches and name the deciding instruction |
 | [1.5 Breakpoints](../labs/debugger.html ':ignore') | 1.5 | Stop before an instruction, step, compare registers |
+| [2.2 Rank the surface](../labs/surface.html ':ignore') | 2.2 | Sort by privilege and reachability |
+| [2.3 Coverage fuzzing](../labs/fuzzing.html ':ignore') | 2.3 | Watch the corpus grow as paths are found |
+| [2.4 Classify a crash](../labs/crash.html ':ignore') | 2.4 | Read, write, and execute faults compared |
+| [2.5 Debug ports](../labs/hardware.html ':ignore') | 2.5 | Capture a boot log and dump the flash |
 | [3.1 Heap reuse](../labs/heap.html ':ignore') | 3.1, 3.2 | Free a slot, reclaim it, read through the stale handle |
-| [1.2 Process and jail](../labs/process.html ':ignore') | 1.2 | Change credentials and the jail root |
+| [3.3 Finding a pointer](../labs/leak.html ':ignore') | 3.3 | Scan for denormals and recognise raw addresses |
+| [3.4 ROP chain](../labs/rop.html ':ignore') | 3.4 | Chain three gadgets into one memory write |
+| [4.1 Kernel offsets](../labs/offsets.html ':ignore') | 4.1 | Find offsets, then verify each one |
+| [4.2 Escalation](../labs/credentials.html ':ignore') | 4.2 | Change three fields, confirm with a syscall |
+| [4.3 Payload delivery](../labs/payload.html ':ignore') | 4.3 | Four checks in order before the payload matters |
+| [4.4 Patch and rollback](../labs/rollback.html ':ignore') | 4.4 | Cave before jump, restore in reverse |
+| [5.1 Lab readiness](../labs/labsetup.html ':ignore') | 5.1 | Restore, reboot, dump before a destructive step |
+| [5.2 Record an offset](../labs/evidence.html ':ignore') | 5.2 | Five columns make an offset a measurement |
+| [5.3 Chain integration](../labs/chain.html ':ignore') | 5.3 | Find the failing stage from a tagged log |
+| [6.2 Process boundaries](../labs/browser.html ':ignore') | 6.2 | Renderer, broker, kernel, and what each hop needs |
+| [6.3 Race window](../labs/race.html ':ignore') | 6.3 | Widen the gap between check and use |
 
 ## Gates by chapter
 
@@ -25,7 +42,7 @@ This index lists every practical task in the book.
 | [1.1 Privilege levels and address spaces](ch01-01-privilege.md) | yes | 3 |
 | [1.2 Processes, credentials, and isolation](ch01-02-os-internals.md) | yes | 3 |
 | [1.3 Binary formats and code signing](ch01-03-binary-formats.md) | yes | 3 |
-| [1.4 How to read assembly](ch01-04-reverse-engineering.md) |  | 3 |
+| [1.4 How to read assembly](ch01-04-reverse-engineering.md) | yes | 3 |
 | [1.5 Dynamic debugging and runtime observation](ch01-05-dynamic-debugging.md) | yes | 4 |
 | [2.1 Classes of vulnerability](ch02-01-vulnerability-classes.md) |  | 3 |
 | [2.2 How to map the attack surface](ch02-02-attack-surface.md) | yes | 3 |

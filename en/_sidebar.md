@@ -59,3 +59,4 @@
 - [B. Tools and environment](appendix-b-toolchain.md)
 - [C. Further reading](appendix-c-reading.md)
 - [D. Exercise index](appendix-d-exercises.md)
+- [E. Evidence record template](appendix-e-record-template.md)

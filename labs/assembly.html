@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1.4 — Reading a small function</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Lab 1.4 — Reading a small function</h1>
+<div class="sub">Chapter 1.4 · find the argument, the return value, and the branch that decides</div>
+
+<p>A small function is below. Read it the way you would read a larger one:
+arguments in, result out, and the branch that is the policy.</p>
+
+<h2>Disassembly</h2>
+<pre>  cmp   rdi, 0        ; compare the first argument with zero
+  je    .fail         ; if equal, go to the reject path
+  mov   eax, 1        ; return 1 (accept)
+  ret
+
+.fail:
+  xor   eax, eax      ; return 0 (reject)
+  ret</pre>
+
+<div class="panel">
+  <div class="row">
+    <label>argument value <input type="number" id="arg" value="0" min="0" max="3"></label>
+    <button id="btnTrace">Trace the function</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+</div>
+
+<h2>Trace</h2>
+<table class="grid" id="trace">
+  <tr><th>instruction</th><th>effect</th><th>register</th></tr>
+</table>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Trace both paths and name the deciding instruction.</div>
+
+<div class="note">
+<b>What to notice.</b> The branch at <code>je .fail</code> is the policy. Everything else is setup.
+An exploit targets that instruction, not the function's name.
+</div>
+
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  function trace() {
+    var arg = parseInt(el('arg').value, 10) || 0;
+    var rows = ['<tr><th>instruction</th><th>effect</th><th>register</th></tr>'];
+
+    rows.push('<tr><td class="val">cmp rdi, 0</td>' +
+      '<td>compare the argument with zero</td><td>rdi = ' + arg + '</td></tr>');
+
+    if (arg === 0) {
+      rows.push('<tr class="miss"><td class="val">je .fail</td>' +
+        '<td>equal: jump to the reject path</td><td>branch taken</td></tr>');
+      rows.push('<tr><td class="val">xor eax, eax</td>' +
+        '<td>clear the return register</td><td>eax = 0</td></tr>');
+      rows.push('<tr><td class="val">ret</td><td>return 0</td><td>result = reject</td></tr>');
+    } else {
+      rows.push('<tr><td class="val">je .fail</td>' +
+        '<td>not equal: fall through</td><td>branch not taken</td></tr>');
+      rows.push('<tr class="hit"><td class="val">mov eax, 1</td>' +
+        '<td>set the return register</td><td>eax = 1</td></tr>');
+      rows.push('<tr><td class="val">ret</td><td>return 1</td><td>result = accept</td></tr>');
+    }
+
+    el('trace').innerHTML = rows.join('');
+    el('gate').innerHTML = '<b>Decision:</b> <code>je .fail</code> at argument ' + arg +
+      '. That branch is the policy. Everything else is setup.';
+  }
+
+  el('btnTrace').addEventListener('click', trace);
+  el('btnReset').addEventListener('click', function () {
+    el('arg').value = 0;
+    el('trace').innerHTML = '<tr><th>instruction</th><th>effect</th><th>register</th></tr>';
+    el('gate').textContent = 'Trace both paths and name the deciding instruction.';
+  });
+})();
+</script>
+</body>
+</html>

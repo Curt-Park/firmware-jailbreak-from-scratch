@@ -205,7 +205,7 @@ dict(file="ch01-03-binary-formats.md", lab="labs/rva.html",
     "로더가 검증을 건너뛰는 바이너리 영역 하나를 말한다.",
     "파일 오프셋 하나를 로드된 가상 주소로 변환한다."])),
 
-dict(file="ch01-04-reverse-engineering.md",
+dict(file="ch01-04-reverse-engineering.md", lab="labs/assembly.html",
  en=dict(title="1.4 How to read assembly",
   purpose="This chapter gives a step-by-step method for reading disassembly.",
   sections=[
@@ -941,6 +941,22 @@ dict(file="appendix-d-exercises.md",
     "각 장의 검문소가 그 장의 실습 과제를 나열한다.",
     "본문 집필이 끝나면 이 부록에 장, 과제, 소요 시간 표를 채운다.",
     "본문이 완성되기 전에는 각 장의 검문소를 과제 목록으로 사용한다."])),
+
+dict(file="appendix-e-record-template.md",
+ en=dict(title="E. Evidence record template",
+  purpose="This template turns an experiment into a checkable record.",
+  sections=[
+    "Offset record: name, offset, build, source, verified.",
+    "Run record: action, observation, conclusion.",
+    "Outcome: failed, inconclusive, or supported.",
+    "Regression test: the build it fails on and the build it passes."]),
+ ko=dict(title="E. 증거 기록 템플릿",
+  purpose="이 템플릿은 실험을 검증 가능한 기록으로 바꾼다.",
+  sections=[
+    "오프셋 기록: 이름, 오프셋, 빌드, 출처, 검증.",
+    "실행 기록: 수행, 관찰, 결론.",
+    "결과: 실패, 판별 불가, 지지.",
+    "회귀 테스트: 실패하는 빌드와 통과하는 빌드."])),
 ]
 
 GLOSSARY_TITLE = {EN: "A. Glossary", KO: "A. 용어집"}
@@ -958,7 +974,14 @@ PARTS = [
 
 # A chapter that declares a draft keeps its prose. The generator skips it,
 # so writing a chapter never needs an edit to this file.
-DRAFT_MARKERS = ("> Status: first draft.", "> 상태: 초안 1판.")
+DRAFT_MARKERS = (
+    "> Status: first draft.",
+    "> 상태: 초안 1판.",
+    # A template is finished content too. Without these, the generator
+    # replaces a filled template with an outline stub on the next run.
+    "> Status: template.",
+    "> 상태: 템플릿.",
+)
 
 
 def is_written(path):
@@ -1312,66 +1335,107 @@ def appendix_stub(app, lang):
     return "\n".join(lines)
 
 def exercise_index(lang):
-    """Generated from CHAPTERS so the index cannot drift from the book."""
-    lines = [
-        "# %s" % (APPENDICES[2][lang]["title"]), "",
-        {EN: "> Status: generated from the chapter table.", KO: "> 상태: 장 표에서 생성됨."}[lang], "",
-        {EN: "## Purpose", KO: "## 목적"}[lang], "",
-        {EN: "This index lists every practical task in the book.", KO: "이 색인은 책의 모든 실습 과제를 나열한다."}[lang], "",
-        {EN: "## Labs", KO: "## 실습"}[lang], "",
-        {EN: "| Lab | Chapter | What it demonstrates |", KO: "| 실습 | 장 | 보여주는 것 |"}[lang],
-        "|---|---|---|",
-        {EN: "| [1.1 Page walk](../labs/address.html ':ignore') | 1.1 | Four-level walk, then two routes to one frame |",
-         KO: "| [1.1 페이지 워크](../labs/address.html ':ignore') | 1.1 | 4단계 워크, 그리고 한 프레임으로 가는 두 경로 |"}[lang],
-        {EN: "| [1.5 Breakpoints](../labs/debugger.html ':ignore') | 1.5 | Stop before an instruction, step, compare registers |",
-         KO: "| [1.5 브레이크포인트](../labs/debugger.html ':ignore') | 1.5 | 명령 앞에서 멈추고, 스텝하고, 레지스터 비교 |"}[lang],
-        {EN: "| [3.1 Heap reuse](../labs/heap.html ':ignore') | 3.1, 3.2 | Free a slot, reclaim it, read through the stale handle |",
-         KO: "| [3.1 힙 재사용](../labs/heap.html ':ignore') | 3.1, 3.2 | 슬롯 해제, 재할당, 낡은 핸들로 읽기 |"}[lang],
-        {EN: "| [4.2 Escalation](../labs/credentials.html ':ignore') | 4.2 | Change three fields, confirm with a syscall |",
-         EN: "| [3.3 Finding a pointer](../labs/leak.html ':ignore') | 3.3 | Scan for denormals and recognise raw addresses |",
-         EN: "| [6.3 Race window](../labs/race.html ':ignore') | 6.3 | Widen the gap between check and use |",
-         EN: "| [4.1 Kernel offsets](../labs/offsets.html ':ignore') | 4.1 | Find offsets, then verify each one |",
-         EN: "| [4.4 Patch and rollback](../labs/rollback.html ':ignore') | 4.4 | Cave before jump, restore in reverse |",
-         EN: "| [6.2 Process boundaries](../labs/browser.html ':ignore') | 6.2 | Renderer, broker, kernel, and what each hop needs |",
-         EN: "| [3.4 ROP chain](../labs/rop.html ':ignore') | 3.4 | Chain three gadgets into one memory write |",
-         EN: "| [5.2 Record an offset](../labs/evidence.html ':ignore') | 5.2 | Five columns make an offset a measurement |",
-         EN: "| [2.3 Coverage fuzzing](../labs/fuzzing.html ':ignore') | 2.3 | Watch the corpus grow as paths are found |",
-         EN: "| [2.4 Classify a crash](../labs/crash.html ':ignore') | 2.4 | Read, write, and execute faults compared |",
-         EN: "| [4.3 Payload delivery](../labs/payload.html ':ignore') | 4.3 | Four checks in order before the payload matters |",
-         EN: "| [5.1 Lab readiness](../labs/labsetup.html ':ignore') | 5.1 | Restore, reboot, dump before a destructive step |",
-         EN: "| [5.3 Chain integration](../labs/chain.html ':ignore') | 5.3 | Find the failing stage from a tagged log |",
-         EN: "| [2.5 Debug ports](../labs/hardware.html ':ignore') | 2.5 | Capture a boot log and dump the flash |",
-         EN: "| [1.3 Offset to address](../labs/rva.html ':ignore') | 1.3 | Base plus RVA, then change the base |",
-         EN: "| [2.2 Rank the surface](../labs/surface.html ':ignore') | 2.2 | Sort by privilege and reachability |",
-         EN: "| [1.2 Process and jail](../labs/process.html ':ignore') | 1.2 | Change credentials and the jail root |",
-         KO: "| [4.2 권한 상승](../labs/credentials.html ':ignore') | 4.2 | 필드 세 개 변경, syscall로 확인 |",
-         KO: "| [3.3 포인터 찾기](../labs/leak.html ':ignore') | 3.3 | denormal을 찾아 원시 주소를 알아낸다 |",
-         KO: "| [6.3 레이스 창](../labs/race.html ':ignore') | 6.3 | 검사와 사용 사이의 틈을 넓힌다 |",
-         KO: "| [4.1 커널 오프셋](../labs/offsets.html ':ignore') | 4.1 | 오프셋을 찾고 각각을 검증한다 |",
-         KO: "| [4.4 패치와 롤백](../labs/rollback.html ':ignore') | 4.4 | 점프보다 케이브, 역순으로 복원 |",
-         KO: "| [6.2 프로세스 경계](../labs/browser.html ':ignore') | 6.2 | 렌더러, 브로커, 커널과 각 단계의 조건 |",
-         KO: "| [3.4 ROP 체인](../labs/rop.html ':ignore') | 3.4 | 가젯 세 개를 하나의 메모리 쓰기로 엮는다 |",
-         KO: "| [5.2 오프셋 기록](../labs/evidence.html ':ignore') | 5.2 | 다섯 열이 오프셋을 측정으로 만든다 |",
-         KO: "| [2.3 커버리지 퍼징](../labs/fuzzing.html ':ignore') | 2.3 | 경로가 발견되며 코퍼스가 커지는 과정 |",
-         KO: "| [2.4 크래시 분류](../labs/crash.html ':ignore') | 2.4 | 읽기, 쓰기, 실행 오류를 비교한다 |",
-         KO: "| [4.3 페이로드 전달](../labs/payload.html ':ignore') | 4.3 | 네 검사를 순서대로 통과한다 |",
-         KO: "| [5.1 실험실 준비](../labs/labsetup.html ':ignore') | 5.1 | 복원, 재부팅, 덤프를 파괴 단계 전에 확인한다 |",
-         KO: "| [5.3 체인 통합](../labs/chain.html ':ignore') | 5.3 | 태그 로그로 실패 단계를 찾는다 |",
-         KO: "| [2.5 디버그 포트](../labs/hardware.html ':ignore') | 2.5 | 부트 로그를 캡처하고 플래시를 덤프한다 |",
-         KO: "| [1.3 오프셋에서 주소로](../labs/rva.html ':ignore') | 1.3 | 베이스 더하기 RVA, 그리고 베이스 변경 |",
-         KO: "| [2.2 표면 순위](../labs/surface.html ':ignore') | 2.2 | 권한과 도달성으로 정렬한다 |",
-         KO: "| [1.2 프로세스와 감옥](../labs/process.html ':ignore') | 1.2 | 자격과 감옥 루트를 바꾼다 |"}[lang],
-        "",
-        {EN: "## Gates by chapter", KO: "## 장별 검문소"}[lang], "",
-        {EN: "| Chapter | Lab | Gate items |", KO: "| 장 | 실습 | 검문 항목 |"}[lang],
-        "|---|---|---|",
+    """Generated from the chapter table so the index cannot drift from the book."""
+    table = [
+        ("1.1 Page walk", "1.1 페이지 워크", "address.html", "1.1",
+         "Four-level walk, then two routes to one frame",
+         "4단계 워크, 그리고 한 프레임으로 가는 두 경로"),
+        ("1.2 Process and jail", "1.2 프로세스와 감옥", "process.html", "1.2",
+         "Change credentials and the jail root, then check both",
+         "자격과 감옥 루트를 바꾸고 둘 다 확인한다"),
+        ("1.3 Offset to address", "1.3 오프셋에서 주소로", "rva.html", "1.3",
+         "Base plus RVA, then change the base",
+         "베이스 더하기 RVA, 그리고 베이스 변경"),
+        ("1.4 Read a function", "1.4 함수 읽기", "assembly.html", "1.4",
+         "Trace both branches and name the deciding instruction",
+         "두 분기를 추적하고 결정 명령을 말한다"),
+        ("1.5 Breakpoints", "1.5 브레이크포인트", "debugger.html", "1.5",
+         "Stop before an instruction, step, compare registers",
+         "명령 앞에서 멈추고, 스텝하고, 레지스터 비교"),
+        ("2.2 Rank the surface", "2.2 표면 순위", "surface.html", "2.2",
+         "Sort by privilege and reachability",
+         "권한과 도달성으로 정렬한다"),
+        ("2.3 Coverage fuzzing", "2.3 커버리지 퍼징", "fuzzing.html", "2.3",
+         "Watch the corpus grow as paths are found",
+         "경로가 발견되며 코퍼스가 커지는 과정"),
+        ("2.4 Classify a crash", "2.4 크래시 분류", "crash.html", "2.4",
+         "Read, write, and execute faults compared",
+         "읽기, 쓰기, 실행 오류를 비교한다"),
+        ("2.5 Debug ports", "2.5 디버그 포트", "hardware.html", "2.5",
+         "Capture a boot log and dump the flash",
+         "부트 로그를 캡처하고 플래시를 덤프한다"),
+        ("3.1 Heap reuse", "3.1 힙 재사용", "heap.html", "3.1, 3.2",
+         "Free a slot, reclaim it, read through the stale handle",
+         "슬롯 해제, 재할당, 낡은 핸들로 읽기"),
+        ("3.3 Finding a pointer", "3.3 포인터 찾기", "leak.html", "3.3",
+         "Scan for denormals and recognise raw addresses",
+         "denormal을 찾아 원시 주소를 알아낸다"),
+        ("3.4 ROP chain", "3.4 ROP 체인", "rop.html", "3.4",
+         "Chain three gadgets into one memory write",
+         "가젯 세 개를 하나의 메모리 쓰기로 엮는다"),
+        ("4.1 Kernel offsets", "4.1 커널 오프셋", "offsets.html", "4.1",
+         "Find offsets, then verify each one",
+         "오프셋을 찾고 각각을 검증한다"),
+        ("4.2 Escalation", "4.2 권한 상승", "credentials.html", "4.2",
+         "Change three fields, confirm with a syscall",
+         "필드 세 개 변경, syscall로 확인"),
+        ("4.3 Payload delivery", "4.3 페이로드 전달", "payload.html", "4.3",
+         "Four checks in order before the payload matters",
+         "네 검사를 순서대로 통과한다"),
+        ("4.4 Patch and rollback", "4.4 패치와 롤백", "rollback.html", "4.4",
+         "Cave before jump, restore in reverse",
+         "점프보다 케이브, 역순으로 복원"),
+        ("5.1 Lab readiness", "5.1 실험실 준비", "labsetup.html", "5.1",
+         "Restore, reboot, dump before a destructive step",
+         "복원, 재부팅, 덤프를 파괴 단계 전에 확인한다"),
+        ("5.2 Record an offset", "5.2 오프셋 기록", "evidence.html", "5.2",
+         "Five columns make an offset a measurement",
+         "다섯 열이 오프셋을 측정으로 만든다"),
+        ("5.3 Chain integration", "5.3 체인 통합", "chain.html", "5.3",
+         "Find the failing stage from a tagged log",
+         "태그 로그로 실패 단계를 찾는다"),
+        ("6.2 Process boundaries", "6.2 프로세스 경계", "browser.html", "6.2",
+         "Renderer, broker, kernel, and what each hop needs",
+         "렌더러, 브로커, 커널과 각 단계의 조건"),
+        ("6.3 Race window", "6.3 레이스 창", "race.html", "6.3",
+         "Widen the gap between check and use",
+         "검사와 사용 사이의 틈을 넓힌다"),
     ]
-    for ch in CHAPTERS:
-        lab = {EN: "yes", KO: "있음"}[lang] if ch.get("lab") else ""
-        lines.append("| [%s](%s) | %s | %d |" % (ch[lang]["title"], ch["file"], lab, len(ch[lang]["gate"])))
-    lines += ["", {EN: "Each gate lists the tasks that the chapter expects. Open the chapter to read them.",
-                   KO: "각 검문소가 그 장이 요구하는 과제를 나열한다. 장을 열어 읽는다."}[lang], ""]
+
+    if lang == EN:
+        lines = ["# %s" % APPENDICES[2][lang]["title"], "",
+                 "> Status: generated from the chapter table.", "",
+                 "## Purpose", "",
+                 "This index lists every practical task in the book.", "",
+                 "## Labs", "",
+                 "| Lab | Chapter | What it demonstrates |", "|---|---|---|"]
+        for en, ko, f, ch, desc, kdesc in table:
+            lines.append("| [%s](../labs/%s ':ignore') | %s | %s |" % (en, f, ch, desc))
+        lines += ["", "## Gates by chapter", "",
+                  "| Chapter | Lab | Gate items |", "|---|---|---|"]
+        for c in CHAPTERS:
+            lab = "yes" if c.get("lab") else ""
+            lines.append("| [%s](%s) | %s | %d |" % (c[lang]["title"], c["file"], lab, len(c[lang]["gate"])))
+        lines += ["", "Each gate lists the tasks that the chapter expects. Open the chapter to read them.", ""]
+    else:
+        lines = ["# %s" % APPENDICES[2][lang]["title"], "",
+                 "> 상태: 장 표에서 생성됨.", "",
+                 "## 목적", "",
+                 "이 색인은 책의 모든 실습 과제를 나열한다.", "",
+                 "## 실습", "",
+                 "| 실습 | 장 | 보여주는 것 |", "|---|---|---|"]
+        for en, ko, f, ch, desc, kdesc in table:
+            lines.append("| [%s](../labs/%s ':ignore') | %s | %s |" % (ko, f, ch, kdesc))
+        lines += ["", "## 장별 검문소", "",
+                  "| 장 | 실습 | 검문 항목 |", "|---|---|---|"]
+        for c in CHAPTERS:
+            lab = "있음" if c.get("lab") else ""
+            lines.append("| [%s](%s) | %s | %d |" % (c[lang]["title"], c["file"], lab, len(c[lang]["gate"])))
+        lines += ["", "각 검문소가 그 장이 요구하는 과제를 나열한다. 장을 열어 읽는다.", ""]
+
     return "\n".join(lines)
+
+
 def sidebar(lang):
     out = [
         '<div class="lang"><a id="lang-en" href="../en/">English</a>'
@@ -1544,6 +1608,21 @@ def lint():
             errors.append(f"duplicate gate: {ch['file']} and {seen[key]}")
         seen[key] = ch["file"]
 
+    # 4b. Appendix D must list every lab that a chapter points at.
+    # A duplicated dict key once collapsed 21 rows into 4, silently.
+    want = sorted({ch["lab"] for ch in CHAPTERS if ch.get("lab")})
+    for lang in (EN, KO):
+        idx = open(os.path.join(lang, "appendix-d-exercises.md"), encoding="utf-8").read()
+        got = sorted(set(re.findall(r'\]\(\.\./(labs/[a-z0-9-]+\.html)', idx)))
+        for lab in want:
+            if lab not in got:
+                errors.append(f"appendix D missing lab row: {lang} {lab}")
+            elif not os.path.exists(lab):
+                errors.append(f"appendix D points at a missing file: {lab}")
+        for lab in got:
+            if lab not in want:
+                errors.append(f"appendix D lists a lab no chapter claims: {lang} {lab}")
+
     # 5. Korean typo guard and leftover terms in reference material
     for f in sorted(glob.glob("en/*.md")):
         if f.endswith("_sidebar.md"):
@@ -1583,10 +1662,13 @@ def main():
                 fh.write(chapter_stub(ch, lang))
         for app in APPENDICES:
             path = os.path.join(lang, app["file"])
-            if is_written(path):
+            # Appendix D is an index, not prose. It must track the chapter
+            # table on every run, so it is never treated as written.
+            generated = app["file"] == "appendix-d-exercises.md"
+            if not generated and is_written(path):
                 continue
             with open(path, "w", encoding="utf-8") as fh:
-                if app["file"] == "appendix-d-exercises.md":
+                if generated:
                     fh.write(exercise_index(lang))
                 else:
                     fh.write(appendix_stub(app, lang))

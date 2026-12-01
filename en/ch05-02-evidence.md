@@ -74,6 +74,8 @@ Fill five columns and see what makes an offset a measurement.
 
 [Open the lab](../labs/evidence.html ':ignore')
 
+Copy the [record template](appendix-e-record-template.md) for each run. Another researcher can check a record that follows it.
+
 ## Gate
 
 Complete this chapter when you can:

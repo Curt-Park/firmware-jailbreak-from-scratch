@@ -59,3 +59,4 @@
 - [B. 도구와 환경](appendix-b-toolchain.md)
 - [C. 더 읽을거리](appendix-c-reading.md)
 - [D. 실습 색인](appendix-d-exercises.md)
+- [E. 증거 기록 템플릿](appendix-e-record-template.md)
