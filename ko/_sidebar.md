@@ -1,8 +1,8 @@
-<div class="lang"><a id="lang-en" href="#/en/README.md">English</a><a id="lang-ko" href="#/ko/README.md">한국어</a></div>
+<div class="lang"><a id="lang-en" href="../en/">English</a><a id="lang-ko" href="../ko/">한국어</a></div>
 
 - [들어가며](README.md)
 - [집필 규칙](WRITING.md)
-- [실습](labs/index.html ':ignore')
+- [실습](../labs/index.html ':ignore')
 
 <span class="part">0 · 오리엔테이션</span>
 

@@ -1,8 +1,8 @@
-<div class="lang"><a id="lang-en" href="#/en/README.md">English</a><a id="lang-ko" href="#/ko/README.md">한국어</a></div>
+<div class="lang"><a id="lang-en" href="../en/">English</a><a id="lang-ko" href="../ko/">한국어</a></div>
 
 - [Introduction](README.md)
 - [Style guide](WRITING.md)
-- [Labs](labs/index.html ':ignore')
+- [Labs](../labs/index.html ':ignore')
 
 <span class="part">0 · Orientation</span>
 

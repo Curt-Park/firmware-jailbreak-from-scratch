@@ -1141,6 +1141,100 @@ RULES_KO = [
   None, None),
 ]
 
+INDEX_TEMPLATE = """<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jailbreak From Scratch</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/themes/vue.css">
+<style>
+  :root {{ --theme-color: #2c6a44; }}
+  .sidebar {{ font-size: 14px; }}
+  .sidebar .part {{ color: #8899aa; font-size: 11px; letter-spacing: .08em;
+                    text-transform: uppercase; display: block;
+                    margin: 24px 0 8px; padding: 0 15px; }}
+  .sidebar .lang {{ display: flex; gap: 8px; margin: 0 0 18px; padding-left: 17px;
+                    font-size: 12px; }}
+  .sidebar .lang a {{ padding: 2px 8px; border-radius: 4px; border: 1px solid #d8dde3;
+                      text-decoration: none; color: #56606b; }}
+  .sidebar .lang a.on {{ background: #2c6a44; border-color: #2c6a44; color: #fff; }}
+  .markdown-section {{ max-width: 860px; }}
+  .markdown-section table {{ display: table; width: 100%; }}
+  .markdown-section .note {{ border-left: 3px solid #2c6a44; padding: 8px 14px;
+                             background: #f7f9f7; color: #33413a; }}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* One docsify instance per language directory. basePath is this directory,
+   so a sidebar link "ch01-01-privilege.md" resolves to this tree only. */
+(function () {{
+  var HERE = '{lang}';
+
+  window.$docsify = {{
+    name: 'Jailbreak From Scratch',
+    repo: 'Curt-Park/jailbreak-from-scratch',
+    loadSidebar: '_sidebar.md',
+    subMaxLevel: 2,
+    maxLevel: 3,
+    auto2top: true,
+    search: {{
+      placeholder: '{search}',
+      noData: '{nodata}',
+      depth: 3
+    }},
+    pagination: {{ crossChapter: true }},
+    copyCode: {{ buttonText: '{copy}' }},
+    plugins: [
+      function (hook) {{
+        hook.doneEach(function () {{
+          /* both trees use identical filenames, so the hash IS the page name */
+          var hash = location.hash || '#/README.md';
+          var en = document.getElementById('lang-en');
+          var ko = document.getElementById('lang-ko');
+          if (en) {{ en.href = '../en/' + hash; en.className = HERE === 'en' ? 'on' : ''; }}
+          if (ko) {{ ko.href = '../ko/' + hash; ko.className = HERE === 'ko' ? 'on' : ''; }}
+          try {{ localStorage.setItem('jfs-lang', HERE); }} catch (e) {{}}
+        }});
+      }}
+    ]
+  }};
+}})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/docsify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/search.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/pagination.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/copy-code.min.js"></script>
+</body>
+</html>
+"""
+
+ROOT_INDEX = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jailbreak From Scratch</title>
+<script>
+/* Pick a language, then hand over to that tree's own docsify instance. */
+(function () {{
+  var LANGS = ['en', 'ko'], DEFAULT_LANG = 'en';
+  var m = location.search.match(/[?&]lang=(en|ko)\b/);
+  var lang = (m && m[1]) || (function () {{
+    try {{ return localStorage.getItem('jfs-lang'); }} catch (e) {{ return null; }}
+  }})() || DEFAULT_LANG;
+  if (LANGS.indexOf(lang) < 0) lang = DEFAULT_LANG;
+  location.replace(lang + '/' + (location.hash || ''));
+}})();
+</script>
+</head>
+<body>
+<p>Redirecting to <a href="en/">the English edition</a>.</p>
+</body>
+</html>
+"""
+
 # ----------------------------------------------------------------- output ---
 def render_prereq(ch, lang):
     out = []
@@ -1163,7 +1257,7 @@ def chapter_stub(ch, lang):
         lines += [L["lab"], "",
                   {EN: "Run this chapter's lab in the browser: [%s](%s ':ignore')",
                    KO: "이 장의 실습을 브라우저에서 실행한다: [%s](%s ':ignore')"}[lang]
-                  % ({EN: "open the lab", KO: "실습 열기"}[lang], ch["lab"]), ""]
+                  % ({EN: "open the lab", KO: "실습 열기"}[lang], "../" + ch["lab"]), ""]
     lines += [
         L["before"], "",
     ]
@@ -1196,11 +1290,11 @@ def appendix_stub(app, lang):
 
 def sidebar(lang):
     out = [
-        '<div class="lang"><a id="lang-en" href="#/en/README.md">English</a>'
-        '<a id="lang-ko" href="#/ko/README.md">한국어</a></div>', "",
+        '<div class="lang"><a id="lang-en" href="../en/">English</a>'
+        '<a id="lang-ko" href="../ko/">한국어</a></div>', "",
         "- [%s](README.md)" % HOME[lang],
         "- [%s](WRITING.md)" % STYLE[lang],
-        "- [%s](labs/index.html ':ignore')" % {EN: "Labs", KO: "실습"}[lang],
+        "- [%s](../labs/index.html ':ignore')" % {EN: "Labs", KO: "실습"}[lang],
     ]
     for f in SIDEBAR_ORDER:
         for pf, en_part, ko_part in PARTS:
@@ -1279,7 +1373,7 @@ def lint():
     for lang in (EN, KO):
         sb_path = os.path.join(lang, "_sidebar.md")
         sb = open(sb_path, encoding="utf-8").read()
-        sb_links = re.findall(r'\]\(([^)#]+\.md)\)', sb)
+        sb_links = re.findall(r'\]\(([^)\s]+\.md)[^)]*\)', sb)
         files = sorted(f for f in os.listdir(lang) if f.endswith(".md") and f != "_sidebar.md")
         for f in files:
             if f not in sb_links:
@@ -1393,7 +1487,17 @@ def main():
             fh.write(writing(lang))
         with open(os.path.join(lang, "_sidebar.md"), "w", encoding="utf-8") as fh:
             fh.write(sidebar(lang))
+        with open(os.path.join(lang, "index.html"), "w", encoding="utf-8") as fh:
+            fh.write(INDEX_TEMPLATE.format(
+                lang=lang,
+                search="검색" if lang == KO else "Search",
+                nodata="결과 없음" if lang == KO else "No results",
+                copy="복사" if lang == KO else "Copy"))
         print("%s: %d chapters + %d appendices + style guide" % (lang, len(CHAPTERS), len(APPENDICES) + 1))
+
+    with open("index.html", "w", encoding="utf-8") as fh:
+        fh.write(ROOT_INDEX)
+    print("root: redirect to the default language")
 
     if "--check" in sys.argv:
         return lint()

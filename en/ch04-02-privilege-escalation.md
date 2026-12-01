@@ -18,7 +18,7 @@ This chapter shows how kernel writes raise a process to full privilege.
 
 ## Lab
 
-Run this chapter's lab in the browser: [open the lab](labs/credentials.html ':ignore')
+Run this chapter's lab in the browser: [open the lab](../labs/credentials.html ':ignore')
 
 ## Before you read
 

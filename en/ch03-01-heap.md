@@ -18,7 +18,7 @@ This chapter shows how an allocator places objects and how you arrange them.
 
 ## Lab
 
-Run this chapter's lab in the browser: [open the lab](labs/heap.html ':ignore')
+Run this chapter's lab in the browser: [open the lab](../labs/heap.html ':ignore')
 
 ## Before you read
 

@@ -2,120 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jailbreak From Scratch</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/themes/vue.css">
-<style>
-  :root { --theme-color: #2c6a44; }
-  .sidebar { font-size: 14px; }
-  .sidebar .part { color: #8899aa; font-size: 11px; letter-spacing: .08em;
-                   text-transform: uppercase; margin: 18px 0 6px; display: block; }
-  .sidebar .lang { display: flex; gap: 8px; margin: 0 0 18px; font-size: 12px; }
-  .sidebar .lang a { padding: 2px 8px; border-radius: 4px; border: 1px solid #d8dde3;
-                     text-decoration: none; color: #56606b; }
-  .sidebar .lang a.on { background: #2c6a44; border-color: #2c6a44; color: #fff; }
-  .markdown-section { max-width: 860px; }
-  .markdown-section table { display: table; width: 100%; }
-  .markdown-section .note { border-left: 3px solid #2c6a44; padding: 8px 14px;
-                            background: #f7f9f7; color: #33413a; }
-</style>
+<script>
+/* Pick a language, then hand over to that tree's own docsify instance. */
+(function () {{
+  var LANGS = ['en', 'ko'], DEFAULT_LANG = 'en';
+  var m = location.search.match(/[?&]lang=(en|ko)/);
+  var lang = (m && m[1]) || (function () {{
+    try {{ return localStorage.getItem('jfs-lang'); }} catch (e) {{ return null; }}
+  }})() || DEFAULT_LANG;
+  if (LANGS.indexOf(lang) < 0) lang = DEFAULT_LANG;
+  location.replace(lang + '/' + (location.hash || ''));
+}})();
+</script>
 </head>
 <body>
-<div id="app"></div>
-<script>
-/* ------------------------------------------------------------------
- * Language bootstrap.
- *
- * The site has two parallel trees, /en/ and /ko/, with identical file
- * names. English is the default language:
- *   1. explicit /en/ or /ko/ in the URL hash or path
- *   2. ?lang=en or ?lang=ko
- *   3. remembered choice in localStorage
- *   4. English (default)
- *
- * Crossing between /en/ and /ko/ reloads the page so Docsify resets
- * its sidebar, search index, and UI labels cleanly.
- * ------------------------------------------------------------------ */
-(function () {
-  var LANGS = ['en', 'ko'], DEFAULT_LANG = 'en';
-
-  function fromHash() {
-    var m = location.hash.match(/^#\/(en|ko)(\/|$)/);
-    return m ? m[1] : null;
-  }
-  function fromPath() {
-    var m = location.pathname.match(/\/(en|ko)(\/|$)/);
-    return m ? m[1] : null;
-  }
-  function fromQuery() {
-    var m = location.search.match(/[?&]lang=(en|ko)\b/);
-    return m ? m[1] : null;
-  }
-  function remembered() {
-    try { return localStorage.getItem('jfs-lang'); } catch (e) { return null; }
-  }
-
-  var explicit = fromHash() || fromPath();
-  var lang = explicit || fromQuery() || remembered() || DEFAULT_LANG;
-  if (LANGS.indexOf(lang) < 0) lang = DEFAULT_LANG;
-
-  try { localStorage.setItem('jfs-lang', lang); } catch (e) {}
-  document.documentElement.lang = lang;
-  window.__lang = lang;
-
-  if (!explicit) location.hash = '#/' + lang + '/';
-
-  window.addEventListener('hashchange', function () {
-    var next = fromHash();
-    if (next && next !== window.__lang) {
-      try { localStorage.setItem('jfs-lang', next); } catch (e) {}
-      location.reload();
-    }
-  });
-
-  window.$docsify = {
-    name: 'Jailbreak From Scratch',
-    repo: 'Curt-Park/jailbreak-from-scratch',
-    loadSidebar: true,
-    alias: {
-      '/en/.*/_sidebar.md': '/en/_sidebar.md',
-      '/ko/.*/_sidebar.md': '/ko/_sidebar.md',
-      '/_sidebar.md': '/' + lang + '/_sidebar.md'
-    },
-    homepage: lang + '/README.md',
-    subMaxLevel: 2,
-    maxLevel: 3,
-    auto2top: true,
-    search: {
-      placeholder: lang === 'ko' ? '검색' : 'Search',
-      noData: lang === 'ko' ? '결과 없음' : 'No results',
-      depth: 3
-    },
-    pagination: { crossChapter: true },
-    copyCode: { buttonText: lang === 'ko' ? '복사' : 'Copy' },
-    plugins: [
-      function (hook) {
-        hook.doneEach(function () {
-          var bar = document.querySelector('.sidebar .lang');
-          if (!bar) return;
-
-          var page = location.hash.replace(/^#\/?/, '').split('?')[0];
-          page = page.replace(/^(en|ko)\//, '');
-          if (!/\.md$/.test(page)) page = 'README.md';
-
-          var a = document.getElementById('lang-en');
-          var b = document.getElementById('lang-ko');
-          if (a) { a.href = '#/en/' + page; a.className = lang === 'en' ? 'on' : ''; }
-          if (b) { b.href = '#/ko/' + page; b.className = lang === 'ko' ? 'on' : ''; }
-        });
-      }
-    ]
-  };
-})();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/docsify.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/search.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/pagination.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/copy-code.min.js"></script>
+<p>Redirecting to <a href="en/">the English edition</a>.</p>
 </body>
 </html>
