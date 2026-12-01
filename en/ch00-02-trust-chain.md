@@ -1,6 +1,6 @@
-# 0.2 The trust chain and the defence layers
+# 0.2 The trust chain and defense layers
 
-> Status: outline. The prose is not written.
+> Status: outline. No prose yet.
 
 ## Purpose
 
@@ -8,22 +8,22 @@ This chapter maps what a device trusts and what each layer defends.
 
 ## What this chapter covers
 
-- Boot starts in immutable ROM. Boot ends in userland.
-- Each stage verifies the signature of the next stage.
-- Rollback protection stops an old, signed image from returning.
-- W^X, ASLR, and stack canaries defend at run time.
-- A hypervisor adds one boundary below the kernel.
+- Boot starts in immutable ROM and ends in user space.
+- Each boot stage verifies the signature of the next stage.
+- Rollback protection stops an old, signed image from loading.
+- W^X, ASLR, and stack canaries defend code at run time.
+- A hypervisor adds one privilege boundary below the kernel.
 - Processes, jails, and sandboxes isolate programs from each other.
-- No layer closes perfectly. Defence costs performance.
+- Defense costs performance, so no layer closes every path.
 
 ## Before you read
 
-None. This is an entry point.
+None. Start here.
 
 ## Gate
 
-Close the chapter when you can:
+Complete this chapter when you can:
 
-- Draw the boot chain of a device you own.
-- Name one thing that W^X stops and one thing that it does not.
-- Say why a layer is never closed perfectly.
+- Draw the boot chain of a device that you own.
+- Name one attack that W^X stops and one attack that W^X does not stop.
+- Explain why performance limits defense design.

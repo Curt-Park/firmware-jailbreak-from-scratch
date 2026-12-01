@@ -1,31 +1,31 @@
 # 3.1 Heap layout and shaping
 
-> Status: outline. The prose is not written.
+> Status: outline. No prose yet.
 
 ## Purpose
 
-This chapter shows how an allocator places objects and how you place yours.
+This chapter shows how an allocator places objects and how you arrange them.
 
 ## What this chapter covers
 
-- An allocator splits memory into size classes.
-- A free list links the free blocks of one class.
-- A spray allocates many objects of one class.
-- Freed memory goes to the next allocation of the same class.
-- A shaping plan places victim and filler objects in a known order.
-- An isolated allocator splits classes. You can still shape within a class.
-- A failed shape shows as a stale value or a silent miss.
+- An allocator groups allocations into size classes.
+- A free list links the free slots inside one size class.
+- A spray allocates many objects of the same size class.
+- The next same-class allocation reuses the most recent freed slot.
+- Heap shaping places victim and filler objects in a predictable order.
+- An isolated allocator separates types, so shaping stays inside one partition.
+- A failed shape produces stale values or a silent miss.
 
 ## Before you read
 
 Read these chapters first:
 
-- 2.1 Classes of vulnerability
+- [2.1 Classes of vulnerability](ch02-01-vulnerability-classes.md)
 
 ## Gate
 
-Close the chapter when you can:
+Complete this chapter when you can:
 
-- Say what a size class is.
-- Place one victim between two fillers, on paper.
-- Name the two symptoms of a failed shape.
+- Define a size class in one sentence.
+- Diagram a heap shape that places one victim between two fillers.
+- Name two symptoms of a failed heap shape.

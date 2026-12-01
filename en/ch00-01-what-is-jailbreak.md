@@ -1,28 +1,28 @@
 # 0.1 What jailbreaking is
 
-> Status: outline. The prose is not written.
+> Status: outline. No prose yet.
 
 ## Purpose
 
-This chapter defines jailbreaking and separates it from related ideas.
+This chapter defines jailbreaking and separates it from related terms.
 
 ## What this chapter covers
 
 - Jailbreaking removes the restrictions that stop unsigned code.
-- Rooting, custom firmware, and homebrew are related ideas. They are not the same.
-- Jailbreaking is not a settings change. It is not an attack on an account.
-- Owners, researchers, and archivists jailbreak for different reasons.
-- A tethered break needs a computer at each boot.
-- A persistent break survives a reboot without help.
+- Rooting, custom firmware, and homebrew differ from jailbreaking.
+- Jailbreaking is not a settings change and not an account attack.
+- Owners, researchers, and archivists jailbreak devices for different reasons.
+- A tethered jailbreak requires a computer at each boot.
+- A persistent jailbreak survives a reboot without a computer.
 
 ## Before you read
 
-None. This is an entry point.
+None. Start here.
 
 ## Gate
 
-Close the chapter when you can:
+Complete this chapter when you can:
 
 - Define jailbreaking in one sentence.
-- Name two ideas that people confuse with jailbreaking.
-- Tell a tethered break from a persistent one.
+- Name two terms that people confuse with jailbreaking.
+- State the difference between a tethered jailbreak and a persistent jailbreak.

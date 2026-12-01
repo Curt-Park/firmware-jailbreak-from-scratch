@@ -1,26 +1,15 @@
 # C. Further reading
 
-> Status: outline. The prose is not written.
+> Status: outline. No prose yet.
 
 ## Purpose
 
-This appendix points to the material the book draws on.
+This reference lists the books, papers, and blogs behind this textbook.
 
-## What this chapter covers
+## Contents
 
-- Books: OS internals, compilers, exploitation.
-- Papers: heap shaping, JIT attacks, CFI.
-- Blogs: Project Zero and research-team write-ups.
-- Public corpora: regression tests and fuzzing corpora.
-- Courses and conference talks.
-
-## Before you read
-
-None. This is an entry point.
-
-## Gate
-
-Close the chapter when you can:
-
-- Read one item per line above.
-- Cite one of them from your own notes.
+- Books on operating system internals, compilers, and software security.
+- Papers on heap shaping, JIT compilation, and control-flow integrity.
+- Research blogs from Project Zero and independent security teams.
+- Public regression test suites and fuzzing corpora.
+- Open university courses and security conference talks.

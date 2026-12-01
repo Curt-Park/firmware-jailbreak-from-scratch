@@ -1,30 +1,30 @@
 # 1.3 Binary formats and code signing
 
-> Status: outline. The prose is not written.
+> Status: outline. No prose yet.
 
 ## Purpose
 
-This chapter shows how a loader decides what to run and what it checks.
+This chapter shows how a loader validates an executable and maps it into memory.
 
 ## What this chapter covers
 
-- ELF, Mach-O, and PE describe segments in a header.
-- Dynamic linking resolves symbols at load time.
-- A signature covers a hash of the signed content.
-- An encrypted update file adds one more key.
-- The loader checks the signature. It checks nothing else.
-- A file offset becomes an address at load time.
+- ELF, Mach-O, and PE headers describe memory segments.
+- Dynamic linking resolves external symbols at load time.
+- A code signature protects a hash of the binary content.
+- An encrypted update package adds a decryption key layer.
+- The loader checks the signature and skips unchecked metadata.
+- A file offset maps to a virtual address at load time.
 
 ## Before you read
 
 Read these chapters first:
 
-- 1.1 Privilege levels and address spaces
+- [1.1 Privilege levels and address spaces](ch01-01-privilege.md)
 
 ## Gate
 
-Close the chapter when you can:
+Complete this chapter when you can:
 
-- Say what a signature proves and what it does not.
-- Name one thing a loader does not verify.
-- Turn a file offset into a loaded address once.
+- State what a code signature verifies and what it ignores.
+- Name one part of a binary that a loader skips.
+- Convert one file offset to a loaded virtual address.

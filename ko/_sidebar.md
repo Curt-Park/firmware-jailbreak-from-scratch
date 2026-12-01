@@ -3,7 +3,6 @@
 - [들어가며](README.md)
 - [집필 규칙](WRITING.md)
 
-
 <span class="part">0 · 오리엔테이션</span>
 
 - [0.1 탈옥이란 무엇인가](ch00-01-what-is-jailbreak.md)
@@ -50,6 +49,10 @@
 - [6.1 부트로더와 안전 부팅 우회](ch06-01-bootloader.md)
 - [6.2 브라우저 엔진 익스플로잇](ch06-02-browser.md)
 - [6.3 커널 use-after-free에서 루트까지](ch06-03-kernel-uaf.md)
+
+<span class="part">부록</span>
+
+- [A. 용어집](appendix-a-glossary.md)
 - [B. 도구와 환경](appendix-b-toolchain.md)
 - [C. 더 읽을거리](appendix-c-reading.md)
 - [D. 실습 색인](appendix-d-exercises.md)

@@ -1,30 +1,30 @@
 # 3.3 Information leaks and ASLR defeat
 
-> Status: outline. The prose is not written.
+> Status: outline. No prose yet.
 
 ## Purpose
 
-This chapter shows how to learn an address that the process will not tell you.
+This chapter shows how to recover addresses that ASLR hides.
 
 ## What this chapter covers
 
-- Read a pointer as an integer, or as a double.
-- A pointer read as a double lands near zero. It is a denormal.
-- The leak gives one base. Compute the rest from known offsets.
-- A partial overwrite changes only some bytes of an address.
-- Timing, error messages, and string residue are leak channels.
-- When the direct leak is closed, use a side channel.
+- Read a leaked pointer as an integer or as a floating-point double.
+- A 48-bit pointer read as a double appears as a denormal near zero.
+- Compute module and heap bases from one leaked address and a known offset.
+- A partial overwrite changes only the low bytes of a stored pointer.
+- Timing, error strings, and uninitialized buffers act as leak channels.
+- When a direct leak does not exist, use a side channel.
 
 ## Before you read
 
 Read these chapters first:
 
-- 3.2 From use-after-free to type confusion
+- [3.2 From use-after-free to type confusion](ch03-02-uaf-alias.md)
 
 ## Gate
 
-Close the chapter when you can:
+Complete this chapter when you can:
 
-- Say why a pointer looks like a denormal.
-- Turn one leaked pointer into a base and an offset.
-- List three leak channels.
+- Explain why a pointer read as a double looks like a denormal.
+- Derive a module base from one leaked pointer and one offset.
+- List three distinct leak channels.

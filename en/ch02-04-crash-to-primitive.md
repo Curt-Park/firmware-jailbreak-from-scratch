@@ -1,31 +1,31 @@
 # 2.4 From crash to primitive
 
-> Status: outline. The prose is not written.
+> Status: outline. No prose yet.
 
 ## Purpose
 
-This chapter grades a crash and shows the ladder from a fault to control.
+This chapter classifies a crash and defines the ladder from fault to control.
 
 ## What this chapter covers
 
-- Grade a crash: read, write, or execute.
-- Ask which values you control.
-- A reproducible bug is a tool. A probabilistic bug needs statistics.
+- Classify each crash as a read fault, write fault, or execute fault.
+- Identify which registers and memory bytes your input controls.
+- A deterministic bug runs reliably. A probabilistic bug requires statistics.
 - A crash proves a missing patch. It does not prove exploitability.
-- A silent run proves nothing when the oracle cannot see the bug.
-- The ladder runs: leak, read, write, control.
-- Keep a diagnostic order for the case where you are stuck.
+- A clean run proves nothing if the oracle cannot detect the bug.
+- The primitive ladder runs leak, read, write, and control.
+- Follow a fixed diagnostic order when an exploit stalls.
 
 ## Before you read
 
 Read these chapters first:
 
-- 2.3 Fuzzing and patch diffing
+- [2.3 Fuzzing and patch diffing](ch02-03-fuzzing-diffing.md)
 
 ## Gate
 
-Close the chapter when you can:
+Complete this chapter when you can:
 
-- Grade one crash you found.
-- Say which values in it you control.
-- Name the four rungs of the ladder.
+- Classify one crash by fault type and controlled values.
+- Explain why a clean run can still hide a bug.
+- Name the four stages of the primitive ladder.

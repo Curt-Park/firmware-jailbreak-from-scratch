@@ -1,29 +1,29 @@
 # 4.3 Payload delivery and persistence
 
-> Status: outline. The prose is not written.
+> Status: outline. No prose yet.
 
 ## Purpose
 
-This chapter moves code onto the device and decides what stays.
+This chapter explains how a payload enters the device and whether it stays.
 
 ## What this chapter covers
 
-- Run from memory when you can. Writing to disk is more visible.
-- A loader gives you execution. The loader needs a hole.
-- Persistence costs recovery time, detection risk, and brick risk.
-- A tethered chain re-runs at each boot.
-- Transport is a network socket, a USB drive, or a save file.
+- Run payloads in memory when possible. Disk writes increase risk.
+- A loader maps and starts the payload after escalation.
+- Persistence trades convenience against recovery, detection, and brick risk.
+- A tethered chain runs again after every reboot.
+- Common transports use a network socket, a USB drive, or a save file.
 
 ## Before you read
 
 Read these chapters first:
 
-- 4.2 How to escalate privilege
+- [4.2 How to escalate privilege](ch04-02-privilege-escalation.md)
 
 ## Gate
 
-Close the chapter when you can:
+Complete this chapter when you can:
 
-- Name three transports and their requirements.
-- List the three prices of persistence.
-- Say when you would choose memory over disk.
+- Name three payload transports and one requirement for each.
+- List three risks of persistent storage changes.
+- State when to prefer in-memory execution over disk writes.

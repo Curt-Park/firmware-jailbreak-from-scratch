@@ -1,6 +1,6 @@
 # 1.1 Privilege levels and address spaces
 
-> Status: outline. The prose is not written.
+> Status: outline. No prose yet.
 
 ## Purpose
 
@@ -9,23 +9,23 @@ This chapter separates privilege from address and shows how the MMU translates a
 ## What this chapter covers
 
 - Kernel code runs in ring 0. User code runs in ring 3.
-- ARM calls the same levels EL1 and EL0.
+- ARM names the same levels EL1 and EL0.
 - The page table translates a virtual address to a physical address.
-- The walk reads four levels: PML4, PDPT, PD, and PT.
-- A large page maps megabytes in one entry.
-- The direct map shows physical memory at a fixed offset.
-- SMAP and SMEP keep user memory out of kernel access.
+- A page walk reads four levels: PML4, PDPT, PD, and PT.
+- A large page maps megabytes in one table entry.
+- The direct map exposes physical memory at a fixed kernel offset.
+- SMAP and SMEP block kernel access to user memory.
 
 ## Before you read
 
 Read these chapters first:
 
-- 0.2 The trust chain and the defence layers
+- [0.2 The trust chain and defense layers](ch00-02-trust-chain.md)
 
 ## Gate
 
-Close the chapter when you can:
+Complete this chapter when you can:
 
-- Walk one virtual address through four levels by hand.
-- Say what the direct map is for.
+- Complete one four-level page walk by hand.
+- State the purpose of the direct map.
 - Explain why a user process cannot read kernel memory.

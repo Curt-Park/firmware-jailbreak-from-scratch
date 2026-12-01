@@ -1,30 +1,30 @@
 # 1.2 Processes, credentials, and isolation
 
-> Status: outline. The prose is not written.
+> Status: outline. No prose yet.
 
 ## Purpose
 
-This chapter shows what the kernel records about a process and where the boundaries sit.
+This chapter shows what the kernel stores for a process and where isolation boundaries sit.
 
 ## What this chapter covers
 
-- A process is one task with its own address space.
-- The kernel keeps credentials: uid, gid, and capability bits.
-- chroot, jails, and sandbox profiles are isolation units.
-- A syscall is the door from user code to kernel code.
+- A process holds one execution context and its own address space.
+- The kernel stores credentials: uid, gid, and capability bits.
+- chroot, jails, and sandbox profiles define isolation boundaries.
+- A syscall transfers control from user space to kernel space.
 - The kernel validates syscall arguments at entry.
-- A kernel object dies when its last reference dies.
+- The kernel frees an object when its reference count reaches zero.
 
 ## Before you read
 
 Read these chapters first:
 
-- 1.1 Privilege levels and address spaces
+- [1.1 Privilege levels and address spaces](ch01-01-privilege.md)
 
 ## Gate
 
-Close the chapter when you can:
+Complete this chapter when you can:
 
-- Name the credential fields that decide what a process may do.
-- Say where a syscall argument is checked.
-- Tell a jail from a sandbox in one sentence each.
+- Name the credential fields that control process permissions.
+- Name the point where the kernel validates a syscall argument.
+- State the difference between a jail and a sandbox in two sentences.

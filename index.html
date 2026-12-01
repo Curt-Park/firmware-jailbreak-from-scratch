@@ -26,16 +26,18 @@
 /* ------------------------------------------------------------------
  * Language bootstrap.
  *
- * The site is two parallel trees, /en/ and /ko/, with identical file
- * names. Pick a language before Docsify initialises:
- *   1. an explicit /en/ or /ko/ segment in the URL
- *   2. ?lang=...
- *   3. a remembered choice
- *   4. the browser's preferred language
- *   5. English
+ * The site has two parallel trees, /en/ and /ko/, with identical file
+ * names. English is the default language:
+ *   1. explicit /en/ or /ko/ in the URL hash or path
+ *   2. ?lang=en or ?lang=ko
+ *   3. remembered choice in localStorage
+ *   4. English (default)
+ *
+ * Crossing between /en/ and /ko/ reloads the page so Docsify resets
+ * its sidebar, search index, and UI labels cleanly.
  * ------------------------------------------------------------------ */
 (function () {
-  var LANGS = ['en', 'ko'], FALLBACK = 'en';
+  var LANGS = ['en', 'ko'], DEFAULT_LANG = 'en';
 
   function fromHash() {
     var m = location.hash.match(/^#\/(en|ko)(\/|$)/);
@@ -52,49 +54,54 @@
   function remembered() {
     try { return localStorage.getItem('jfs-lang'); } catch (e) { return null; }
   }
-  function preferred() {
-    var l = (navigator.language || '').toLowerCase().slice(0, 2);
-    return LANGS.indexOf(l) >= 0 ? l : null;
-  }
 
   var explicit = fromHash() || fromPath();
-  var lang = explicit || fromQuery() || remembered() || preferred() || FALLBACK;
-  if (LANGS.indexOf(lang) < 0) lang = FALLBACK;
+  var lang = explicit || fromQuery() || remembered() || DEFAULT_LANG;
+  if (LANGS.indexOf(lang) < 0) lang = DEFAULT_LANG;
 
   try { localStorage.setItem('jfs-lang', lang); } catch (e) {}
   document.documentElement.lang = lang;
   window.__lang = lang;
 
-  /* Docsify uses hash routing, so a bare visit lands on "#/". Point it at the
-     chosen tree before Docsify initialises and reads the route. A hash change
-     does not reload the page, so the assignment below is enough. */
   if (!explicit) location.hash = '#/' + lang + '/';
+
+  window.addEventListener('hashchange', function () {
+    var next = fromHash();
+    if (next && next !== window.__lang) {
+      try { localStorage.setItem('jfs-lang', next); } catch (e) {}
+      location.reload();
+    }
+  });
 
   window.$docsify = {
     name: 'Jailbreak From Scratch',
     repo: 'Curt-Park/jailbreak-from-scratch',
-    loadSidebar: lang + '/_sidebar.md',
+    loadSidebar: true,
+    alias: {
+      '/en/.*/_sidebar.md': '/en/_sidebar.md',
+      '/ko/.*/_sidebar.md': '/ko/_sidebar.md',
+      '/_sidebar.md': '/' + lang + '/_sidebar.md'
+    },
     homepage: lang + '/README.md',
     subMaxLevel: 2,
     maxLevel: 3,
     auto2top: true,
-    search: { placeholder: lang === 'ko' ? '검색' : 'Search',
-              noData: lang === 'ko' ? '결과 없음' : 'No results',
-              depth: 3 },
+    search: {
+      placeholder: lang === 'ko' ? '검색' : 'Search',
+      noData: lang === 'ko' ? '결과 없음' : 'No results',
+      depth: 3
+    },
     pagination: { crossChapter: true },
     copyCode: { buttonText: lang === 'ko' ? '복사' : 'Copy' },
     plugins: [
       function (hook) {
         hook.doneEach(function () {
-          /* Rewrite the language switcher so both links point at *this*
-             chapter in the other language, and mark the current one. */
           var bar = document.querySelector('.sidebar .lang');
           if (!bar) return;
 
-          var other = lang === 'en' ? 'ko' : 'en';
-          var page = location.hash.replace(/^#\/?/, '');      /* e.g. ch03-02-... */
-          page = page.replace(/^[a-z]{2}\//, '');              /* drop a lang prefix */
-          if (!/\.md$/.test(page)) page = 'README.md';         /* directory route */
+          var page = location.hash.replace(/^#\/?/, '').split('?')[0];
+          page = page.replace(/^(en|ko)\//, '');
+          if (!/\.md$/.test(page)) page = 'README.md';
 
           var a = document.getElementById('lang-en');
           var b = document.getElementById('lang-ko');

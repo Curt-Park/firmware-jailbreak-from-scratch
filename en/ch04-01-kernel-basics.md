@@ -1,31 +1,31 @@
 # 4.1 Kernel exploitation basics
 
-> Status: outline. The prose is not written.
+> Status: outline. No prose yet.
 
 ## Purpose
 
-This chapter moves the fight into kernel space and shows what changes.
+This chapter moves execution into kernel space and lists the new constraints.
 
 ## What this chapter covers
 
-- The kernel address space holds the direct map.
-- KASLR randomises the kernel base at each boot.
-- A kernel read needs a leak, then a walk.
-- Structure offsets differ per build. Measure them. Record them.
-- The kernel heap is small. A large spray can panic the system.
-- A mistake can panic the console. Keep one attempt per boot.
+- Kernel space maps physical memory through the direct map.
+- KASLR randomizes the kernel load base at each boot.
+- Kernel memory access requires a base leak and a valid address walk.
+- Kernel structure offsets change between builds. Measure and record each one.
+- The kernel heap has tight limits. An oversized spray panics the device.
+- A bad kernel write panics the device. Plan for one attempt per boot.
 
 ## Before you read
 
 Read these chapters first:
 
-- 3.3 Information leaks and ASLR defeat
-- 1.1 Privilege levels and address spaces
+- [1.1 Privilege levels and address spaces](ch01-01-privilege.md)
+- [3.3 Information leaks and ASLR defeat](ch03-03-info-leak.md)
 
 ## Gate
 
-Close the chapter when you can:
+Complete this chapter when you can:
 
-- Say what changes when you move into kernel space.
-- Recover one kernel base from one leak.
-- Explain why a kernel spray is smaller than a user spray.
+- List three constraints that change when you enter kernel space.
+- Compute a kernel base from one leaked kernel pointer.
+- Explain why kernel sprays stay smaller than user space sprays.

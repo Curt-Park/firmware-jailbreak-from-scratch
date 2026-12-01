@@ -1,30 +1,31 @@
 # 3.5 How to escape a sandbox
 
-> Status: outline. The prose is not written.
+> Status: outline. No prose yet.
 
 ## Purpose
 
-This chapter crosses from a sandboxed process to the rest of the system.
+This chapter shows how code leaves a restricted process.
 
 ## What this chapter covers
 
-- A broker checks each request from the sandbox.
-- The broker runs with more privilege than the sandbox.
-- Attack the broker, or attack what the broker trusts.
-- The kernel is reachable through syscalls, ioctls, and shared memory.
-- The filesystem and system services are also routes.
-- An escape gives you a process outside the sandbox. It does not give you the kernel.
+- A broker validates every privileged request from a sandboxed process.
+- The broker runs with more privilege than the sandboxed process.
+- Target either the broker code or a resource that the broker trusts.
+- Syscalls, ioctls, and shared memory expose kernel interfaces from a sandbox.
+- Filesystems and system services also form escape paths.
+- A sandbox escape grants an unsandboxed user process, not kernel privilege.
 
 ## Before you read
 
 Read these chapters first:
 
-- 2.2 How to map the attack surface
+- [1.2 Processes, credentials, and isolation](ch01-02-os-internals.md)
+- [2.2 How to map the attack surface](ch02-02-attack-surface.md)
 
 ## Gate
 
-Close the chapter when you can:
+Complete this chapter when you can:
 
-- Name the two targets of an escape.
-- Say which routes reach the kernel from a sandbox.
-- State what an escape does and does not buy you.
+- Name the two main targets of a sandbox escape.
+- List three interfaces that reach the kernel from a sandbox.
+- State what a sandbox escape grants and what it does not grant.

@@ -1,34 +1,34 @@
 # Style guide
 
-This book is written in a controlled style. The rules keep the text short, clear, and consistent.
+This book uses a controlled technical style based on ASD-STE100. These rules keep every chapter short, direct, and consistent.
 
 ## 1. Write short sentences.
 
-One sentence gives one fact. Do not go over twenty words.
+Keep one fact per sentence. Stay under 20 words.
 
 Bad:
 
-> The allocator frees the object when the last reference dies, and a dangling reference still points at the freed slot.
+> The allocator frees the object when the last reference ends, and a dangling reference still points at the freed slot.
 
 Good:
 
-> The last reference dies. The allocator frees the object. A dangling reference still points at the slot.
+> The reference count reaches zero. The allocator frees the object. A dangling reference still points to the slot.
 
-## 2. Use the active voice.
+## 2. Use active voice.
 
-Say who does the thing.
+Name the actor that performs the action.
 
 Bad:
 
-> The page table is read by the walk.
+> The page table is read by the page walk.
 
 Good:
 
-> The walk reads the page table.
+> The page walk reads the page table.
 
-## 3. Use the present tense and the imperative.
+## 3. Use present tense for behavior and imperative for steps.
 
-Write what code does in the present. Write steps as commands.
+State facts in present tense. Write instructions as direct commands.
 
 Bad:
 
@@ -40,31 +40,43 @@ Good:
 
 ## 4. Use one word for one meaning.
 
-The glossary fixes each word. Do not swap in a synonym.
+Follow the glossary. Do not substitute synonyms or metaphors.
 
 Bad:
 
-> The heap spray, also called a heap flood or mass allocation,
+> A mistake can kill the console during the fight in kernel space.
 
 Good:
 
-> The spray allocates many objects of one size class.
+> A bad write can panic the device in kernel space.
 
-## 5. Write steps that a reader can verify.
+## 5. Use American English spelling.
 
-Each step ends in a check.
+Write defense, optimization, uninitialized, randomize, stabilize, and behavior.
 
 Bad:
 
-> Familiarise yourself with the allocator.
+> Compiler optimisation randomises the layout.
 
 Good:
 
-> Allocate two objects. Free the first. Read the second.
+> Compiler optimization randomizes the layout.
 
-## 6. Keep symbols out of prose.
+## 6. Write verifiable steps.
 
-Use words where words work. Symbols stay in code and in addresses.
+Every instruction ends in a checkable result.
+
+Bad:
+
+> Familiarize yourself with the allocator.
+
+Good:
+
+> Allocate two objects. Free the first. Check whether the next allocation reuses the slot.
+
+## 7. Keep symbols out of prose.
+
+Use words in prose. Keep arrows and math symbols inside code blocks.
 
 Bad:
 
@@ -72,11 +84,11 @@ Bad:
 
 Good:
 
-> The ladder runs leak, read, write, control.
+> The ladder runs leak, read, write, and control.
 
-## 7. Put the topic first.
+## 8. Put the topic first.
 
-Start with the thing you describe.
+Start each sentence with its subject.
 
 Bad:
 
@@ -86,16 +98,23 @@ Good:
 
 > The boot chain completes. The kernel starts.
 
-## 8. Keep paragraphs short.
+## 9. Keep paragraphs short.
 
-Stop at five sentences.
-
-## 9. Start each chapter with a purpose sentence.
-
-One sentence. What the chapter does.
+Limit each paragraph to five sentences.
 
 ## 10. State what is missing.
 
-A stub says it is a stub. An open question says it is open.
+Mark outlines as outlines. Mark open questions as open.
 
-The [glossary](appendix-a-glossary.md) fixes the words. Change the glossary before you change your wording.
+## Chapter template
+
+Every chapter follows one structure:
+
+1. **Status**: outline, draft, or complete.
+2. **Purpose**: one sentence stating the goal.
+3. **Before you read**: clickable links to prerequisite chapters.
+4. **Concepts**: short sections with diagrams and code.
+5. **Exercise**: reproducible steps on a lab device.
+6. **Gate**: verifiable checklist items.
+
+The [glossary](appendix-a-glossary.md) fixes every technical term. Update the glossary before you introduce a new term.

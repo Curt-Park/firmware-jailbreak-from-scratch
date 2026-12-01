@@ -3,11 +3,10 @@
 - [Introduction](README.md)
 - [Style guide](WRITING.md)
 
-
 <span class="part">0 · Orientation</span>
 
 - [0.1 What jailbreaking is](ch00-01-what-is-jailbreak.md)
-- [0.2 The trust chain and the defence layers](ch00-02-trust-chain.md)
+- [0.2 The trust chain and defense layers](ch00-02-trust-chain.md)
 - [0.3 Scope, law, and ethics](ch00-03-scope-law-ethics.md)
 
 <span class="part">I · Foundations</span>
@@ -29,7 +28,7 @@
 - [3.1 Heap layout and shaping](ch03-01-heap.md)
 - [3.2 From use-after-free to type confusion](ch03-02-uaf-alias.md)
 - [3.3 Information leaks and ASLR defeat](ch03-03-info-leak.md)
-- [3.4 Control-flow hijack and its defences](ch03-04-control-flow.md)
+- [3.4 Control-flow hijack and its defenses](ch03-04-control-flow.md)
 - [3.5 How to escape a sandbox](ch03-05-sandbox-escape.md)
 
 <span class="part">IV · The kernel</span>
@@ -37,7 +36,7 @@
 - [4.1 Kernel exploitation basics](ch04-01-kernel-basics.md)
 - [4.2 How to escalate privilege](ch04-02-privilege-escalation.md)
 - [4.3 Payload delivery and persistence](ch04-03-payload.md)
-- [4.4 Tools after the break](ch04-04-post-exploitation.md)
+- [4.4 Tools after exploitation](ch04-04-post-exploitation.md)
 
 <span class="part">V · Practice</span>
 
@@ -50,6 +49,10 @@
 - [6.1 Bootloaders and secure boot bypass](ch06-01-bootloader.md)
 - [6.2 Browser engine exploitation](ch06-02-browser.md)
 - [6.3 From kernel use-after-free to root](ch06-03-kernel-uaf.md)
+
+<span class="part">Appendices</span>
+
+- [A. Glossary](appendix-a-glossary.md)
 - [B. Tools and environment](appendix-b-toolchain.md)
 - [C. Further reading](appendix-c-reading.md)
 - [D. Exercise index](appendix-d-exercises.md)

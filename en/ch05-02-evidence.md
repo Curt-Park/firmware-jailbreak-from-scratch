@@ -1,29 +1,29 @@
 # 5.2 Reproducibility and evidence
 
-> Status: outline. The prose is not written.
+> Status: outline. No prose yet.
 
 ## Purpose
 
-This chapter makes results that other people can check.
+This chapter sets rules so another researcher can verify your findings.
 
 ## What this chapter covers
 
-- Record each offset with its source and a verification flag.
-- Write each run as: what you did, what happened, what you conclude.
-- Keep inconclusive and failed apart.
-- A regression test guards a fixed bug.
-- Keep the raw output. Summarise later.
+- Store every offset with its target build, source, and verified flag.
+- Log every run in three parts: action, observation, and conclusion.
+- Separate an inconclusive run from a failed hypothesis.
+- Keep a regression test for every confirmed bug.
+- Archive raw logs before you write summaries.
 
 ## Before you read
 
 Read these chapters first:
 
-- 5.1 How to build a lab
+- [5.1 How to build a lab](ch05-01-lab.md)
 
 ## Gate
 
-Close the chapter when you can:
+Complete this chapter when you can:
 
-- Record one offset with its source.
-- Write one run in the three-part format.
-- Name one experiment that can never conclude, and say why.
+- Record one offset with its build, source, and verified status.
+- Write one experiment log in the three-part format.
+- Give one example of an inconclusive experiment and explain why.

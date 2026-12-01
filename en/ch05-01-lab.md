@@ -1,30 +1,30 @@
 # 5.1 How to build a lab
 
-> Status: outline. The prose is not written.
+> Status: outline. No prose yet.
 
 ## Purpose
 
-This chapter sets up a safe place to be wrong.
+This chapter sets up an isolated environment where failures stay safe.
 
 ## What this chapter covers
 
-- Choose hardware you can break without loss.
-- Keep the lab device off any account you value.
-- An emulator teaches structure. It does not teach behaviour.
-- Snapshot before each run.
-- Isolate the network. Serve the pages yourself.
-- Collect logs and evidence from the first day.
+- Use dedicated hardware that you can reset without data loss.
+- Keep the lab device disconnected from personal accounts.
+- An emulator teaches data structures. Real hardware proves runtime behavior.
+- Save a clean snapshot before every experiment.
+- Isolate the lab network and host test files locally.
+- Capture logs and crash artifacts from the first run.
 
 ## Before you read
 
 Read these chapters first:
 
-- 0.3 Scope, law, and ethics
+- [0.3 Scope, law, and ethics](ch00-03-scope-law-ethics.md)
 
 ## Gate
 
-Close the chapter when you can:
+Complete this chapter when you can:
 
-- List what the lab device must never touch.
-- State one thing an emulator cannot teach you.
-- Write one recovery procedure for one mistake.
+- List three things that a lab device must never access.
+- State one limit of an emulator.
+- Write a reset procedure for one failed experiment.

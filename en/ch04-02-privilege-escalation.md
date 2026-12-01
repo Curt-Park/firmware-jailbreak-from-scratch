@@ -1,31 +1,31 @@
 # 4.2 How to escalate privilege
 
-> Status: outline. The prose is not written.
+> Status: outline. No prose yet.
 
 ## Purpose
 
-This chapter changes what the kernel believes about your process.
+This chapter shows how kernel writes raise a process to full privilege.
 
 ## What this chapter covers
 
-- Credentials live in kernel structures.
-- Set the uid to zero in the structure that the checks read.
-- A jail exit walks the root vnode up to the real root.
-- Security flags gate the operations that the flags name.
-- A signature check dies at its verifier, not at its file.
-- Change the least that achieves the goal.
-- Verify with a syscall. Do not verify with an assumption.
+- Process credentials live inside kernel structures.
+- Set uid and gid to zero in the structure that kernel checks read.
+- Leave a jail by updating the root vnode to the real root.
+- Clear security flags that block mount or debug operations.
+- Disable signature verification at the verifier function, not on disk.
+- Patch only the fields that your goal requires.
+- Confirm escalation with a syscall instead of an assumption.
 
 ## Before you read
 
 Read these chapters first:
 
-- 4.1 Kernel exploitation basics
+- [4.1 Kernel exploitation basics](ch04-01-kernel-basics.md)
 
 ## Gate
 
-Close the chapter when you can:
+Complete this chapter when you can:
 
-- Name the four classic patches of a jailbreak.
-- Say which check each patch defeats.
-- Verify one escalation with one syscall.
+- Name the four standard kernel patches for privilege escalation.
+- State which check each patch removes.
+- Verify an escalation with one syscall check.
