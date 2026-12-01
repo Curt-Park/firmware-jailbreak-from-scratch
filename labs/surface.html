@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2.2 — Ranking the attack surface</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Lab 2.2 — Ranking the attack surface</h1>
+<div class="sub">Chapter 2.2 · reachability, privilege, and input control decide the order</div>
+
+<p>A surface has three properties. Rank them, and the first target falls out.
+A parser that runs as root and takes network files beats a local, unprivileged one.</p>
+
+<div class="panel">
+  <div class="row">
+    <button id="btnRank">Rank by privilege, then reachability</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+</div>
+
+<h2>Surfaces</h2>
+<table class="grid" id="tbl">
+  <tr><th>surface</th><th>reachability</th><th>privilege</th><th>input control</th><th>rank</th></tr>
+</table>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Rank the surfaces and name the first target.</div>
+
+<div class="note">
+<b>What to notice.</b> Reachability alone is not enough. A surface that everyone can reach but
+nobody trusts is worth less than one that few can reach and the system trusts completely.
+</div>
+
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  var SURFACES = [
+    { name: 'update image parser', reach: 3, priv: 3, ctrl: 3, note: 'root, accepts a file from outside' },
+    { name: 'IPC broker request',  reach: 2, priv: 3, ctrl: 2, note: 'reachable from a sandbox, high privilege' },
+    { name: 'browser engine',      reach: 3, priv: 1, ctrl: 3, note: 'anyone can send a page, but sandboxed' },
+    { name: 'local config parser', reach: 1, priv: 1, ctrl: 2, note: 'local file, unprivileged user' }
+  ];
+
+  function score(s) { return s.priv * 100 + s.reach * 10 + s.ctrl; }
+
+  el('btnRank').addEventListener('click', function () {
+    var sorted = SURFACES.slice().sort(function (a, b) { return score(b) - score(a); });
+    var rows = ['<tr><th>surface</th><th>reachability</th><th>privilege</th><th>input control</th><th>rank</th></tr>'];
+    sorted.forEach(function (s, i) {
+      rows.push('<tr' + (i === 0 ? ' class="hit"' : '') + '><td>' + s.name + '</td>' +
+        '<td class="val">' + s.reach + '</td><td class="val">' + s.priv + '</td>' +
+        '<td class="val">' + s.ctrl + '</td><td>' + (i + 1) + '</td></tr>');
+    });
+    el('tbl').innerHTML = rows.join('');
+    el('gate').innerHTML = '<b>First target:</b> <code>' + sorted[0].name + '</code> — ' + sorted[0].note +
+      '.<br><b>Fallback:</b> ' + sorted[1].name + '.';
+  });
+
+  el('btnReset').addEventListener('click', function () {
+    el('tbl').innerHTML = '<tr><th>surface</th><th>reachability</th><th>privilege</th><th>input control</th><th>rank</th></tr>';
+    el('gate').textContent = 'Rank the surfaces and name the first target.';
+  });
+})();
+</script>
+</body>
+</html>

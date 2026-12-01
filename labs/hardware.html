@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2.5 — Debug ports and a flash dump</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Lab 2.5 — Debug ports and a flash dump</h1>
+<div class="sub">Chapter 2.5 · a UART log tells you the boot order, and a dump tells you what is inside</div>
+
+<p>Two artifacts decide what you can do next. A boot log names the stages.
+A flash dump shows the partitions. Read both.</p>
+
+<div class="panel">
+  <div class="row">
+    <button id="btnLog">Capture the boot log</button>
+    <button id="btnDump">Dump the flash</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+</div>
+
+<h2>Boot log</h2>
+<div class="log" id="bootlog"></div>
+
+<h2>Partitions</h2>
+<table class="grid" id="parts">
+  <tr><th>partition</th><th>offset</th><th>size</th><th>what it holds</th></tr>
+</table>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Capture the log, then dump the flash.</div>
+
+<div class="note">
+<b>What to notice.</b> The log gives the order of trust: ROM, bootloader, kernel, system.
+The dump gives the bytes that each stage checks. Together they tell you where to look first.
+</div>
+
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  var LOG = [
+    'ROM: secure boot init',
+    'ROM: public key loaded from immutable storage',
+    'BL1:  image header parsed',
+    'BL1:  signature verified (RSA-2048)',
+    'BL1:  anti-rollback counter = 14',
+    'BL2:  loading kernel at 0x40080000',
+    'KRN:  page tables built',
+    'KRN:  direct map at 0xffff888000000000',
+    'SYS:  services started',
+    'SYS:  shell on ttyS0'
+  ];
+
+  var PARTS = [
+    { name: 'boot0',    off: '0x00000000', size: '64 KiB',   what: 'the first stage and the key' },
+    { name: 'boot1',    off: '0x00010000', size: '512 KiB',  what: 'the bootloader and its config' },
+    { name: 'kernel',   off: '0x00090000', size: '8 MiB',    what: 'the signed kernel image' },
+    { name: 'rootfs',   off: '0x00890000', size: '48 MiB',   what: 'the system partition' },
+    { name: 'userdata', off: '0x03890000', size: '16 MiB',   what: 'writable state, saves, logs' }
+  ];
+
+  var gotLog = false, gotDump = false;
+
+  el('btnLog').addEventListener('click', function () {
+    el('bootlog').innerHTML = LOG.map(function (l) { return '<div>' + l + '</div>'; }).join('');
+    gotLog = true;
+    el('gate').textContent = 'Boot order captured. Now dump the flash to see the bytes.';
+  });
+
+  el('btnDump').addEventListener('click', function () {
+    var rows = ['<tr><th>partition</th><th>offset</th><th>size</th><th>what it holds</th></tr>'];
+    PARTS.forEach(function (p) {
+      rows.push('<tr><td class="val">' + p.name + '</td><td class="addr">' + p.off + '</td>' +
+        '<td>' + p.size + '</td><td>' + p.what + '</td></tr>');
+    });
+    el('parts').innerHTML = rows.join('');
+    gotDump = true;
+    if (gotLog && gotDump) {
+      el('gate').innerHTML = '<b>Gate passed.</b> The log gives the order. The dump gives the bytes. ' +
+        'boot0 holds the root of trust, so that is where you look first.';
+    } else {
+      el('gate').textContent = 'Dump captured. Also capture the boot log.';
+    }
+  });
+
+  el('btnReset').addEventListener('click', function () {
+    gotLog = false; gotDump = false;
+    el('bootlog').innerHTML = '';
+    el('parts').innerHTML = '<tr><th>partition</th><th>offset</th><th>size</th><th>what it holds</th></tr>';
+    el('gate').textContent = 'Capture the log, then dump the flash.';
+  });
+})();
+</script>
+</body>
+</html>

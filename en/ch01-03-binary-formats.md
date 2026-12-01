@@ -120,6 +120,12 @@ Second, the signature protects the file, not the process. A jailbreak changes me
 
 Third, permissions come from the segment table. A writable and executable segment is a gift to an attacker, and a well-built image avoids it.
 
+## Lab
+
+Compute base plus RVA, then change the base and see the patch still works.
+
+[Open the lab](../labs/rva.html ':ignore')
+
 ## Gate
 
 Complete this chapter when you can:

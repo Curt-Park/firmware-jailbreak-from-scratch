@@ -175,7 +175,7 @@ dict(file="ch01-02-os-internals.md",
     "커널이 syscall 인자를 검증하는 지점을 말한다.",
     "감옥과 샌드박스의 차이를 두 문장으로 설명한다."])),
 
-dict(file="ch01-03-binary-formats.md",
+dict(file="ch01-03-binary-formats.md", lab="labs/rva.html",
  en=dict(title="1.3 Binary formats and code signing",
   purpose="This chapter shows how a loader validates an executable and maps it into memory.",
   sections=[
@@ -302,7 +302,7 @@ dict(file="ch02-01-vulnerability-classes.md",
     "use-after-free와 이중 해제의 차이를 말한다.",
     "댕글링 참조가 일으키는 취약점 분류를 식별한다."])),
 
-dict(file="ch02-02-attack-surface.md",
+dict(file="ch02-02-attack-surface.md", lab="labs/surface.html",
  en=dict(title="2.2 How to map the attack surface",
   purpose="This chapter builds a map of every input a device accepts and who can reach it.",
   sections=[
@@ -397,7 +397,7 @@ dict(file="ch02-04-crash-to-primitive.md", lab="labs/crash.html",
     "프리미티브 사다리의 네 단계를 말한다."])),
 
 # ------------------------------------------------------------- part III -----
-dict(file="ch02-05-hardware-physical-surface.md",
+dict(file="ch02-05-hardware-physical-surface.md", lab="labs/hardware.html",
  en=dict(title="2.5 Hardware and physical attack surface",
   purpose="This chapter opens the physical layer: debug ports, flash dumps, and fault injection.",
   sections=[
@@ -1333,6 +1333,9 @@ def exercise_index(lang):
          EN: "| [4.3 Payload delivery](../labs/payload.html ':ignore') | 4.3 | Four checks in order before the payload matters |",
          EN: "| [5.1 Lab readiness](../labs/labsetup.html ':ignore') | 5.1 | Restore, reboot, dump before a destructive step |",
          EN: "| [5.3 Chain integration](../labs/chain.html ':ignore') | 5.3 | Find the failing stage from a tagged log |",
+         EN: "| [2.5 Debug ports](../labs/hardware.html ':ignore') | 2.5 | Capture a boot log and dump the flash |",
+         EN: "| [1.3 Offset to address](../labs/rva.html ':ignore') | 1.3 | Base plus RVA, then change the base |",
+         EN: "| [2.2 Rank the surface](../labs/surface.html ':ignore') | 2.2 | Sort by privilege and reachability |",
          KO: "| [4.2 권한 상승](../labs/credentials.html ':ignore') | 4.2 | 필드 세 개 변경, syscall로 확인 |",
          KO: "| [3.3 포인터 찾기](../labs/leak.html ':ignore') | 3.3 | denormal을 찾아 원시 주소를 알아낸다 |",
          KO: "| [6.3 레이스 창](../labs/race.html ':ignore') | 6.3 | 검사와 사용 사이의 틈을 넓힌다 |",
@@ -1345,7 +1348,10 @@ def exercise_index(lang):
          KO: "| [2.4 크래시 분류](../labs/crash.html ':ignore') | 2.4 | 읽기, 쓰기, 실행 오류를 비교한다 |",
          KO: "| [4.3 페이로드 전달](../labs/payload.html ':ignore') | 4.3 | 네 검사를 순서대로 통과한다 |",
          KO: "| [5.1 실험실 준비](../labs/labsetup.html ':ignore') | 5.1 | 복원, 재부팅, 덤프를 파괴 단계 전에 확인한다 |",
-         KO: "| [5.3 체인 통합](../labs/chain.html ':ignore') | 5.3 | 태그 로그로 실패 단계를 찾는다 |"}[lang],
+         KO: "| [5.3 체인 통합](../labs/chain.html ':ignore') | 5.3 | 태그 로그로 실패 단계를 찾는다 |",
+         KO: "| [2.5 디버그 포트](../labs/hardware.html ':ignore') | 2.5 | 부트 로그를 캡처하고 플래시를 덤프한다 |",
+         KO: "| [1.3 오프셋에서 주소로](../labs/rva.html ':ignore') | 1.3 | 베이스 더하기 RVA, 그리고 베이스 변경 |",
+         KO: "| [2.2 표면 순위](../labs/surface.html ':ignore') | 2.2 | 권한과 도달성으로 정렬한다 |"}[lang],
         "",
         {EN: "## Gates by chapter", KO: "## 장별 검문소"}[lang], "",
         {EN: "| Chapter | Lab | Gate items |", KO: "| 장 | 실습 | 검문 항목 |"}[lang],

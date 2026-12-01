@@ -87,6 +87,12 @@ Start with the outside.
 
 Half of the physical map comes from documents, not from a soldering iron.
 
+## Lab
+
+Capture a boot log and dump the flash to see the partitions.
+
+[Open the lab](../labs/hardware.html ':ignore')
+
 ## Gate
 
 Complete this chapter when you can:

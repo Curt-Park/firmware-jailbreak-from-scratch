@@ -74,6 +74,12 @@ A map is a table, not a list.
 
 The top row is your first target. The second row is the fallback.
 
+## Lab
+
+Sort by privilege and reachability to find the first target.
+
+[Open the lab](../labs/surface.html ':ignore')
+
 ## Gate
 
 Complete this chapter when you can:
