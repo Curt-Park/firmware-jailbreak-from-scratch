@@ -55,6 +55,25 @@ The replacement decides what the stale pointer can do.
 
 The third row is the shortest path to a read primitive.
 
+## A syscall sequence
+
+The trigger is usually a small set of calls, repeated.
+
+```c
+/* thread A: keep the object alive and look it up */
+for (;;) {
+    fd = open("/dev/target", O_RDWR);
+    lookup(fd);                    /* the kernel returns the object */
+}
+
+/* thread B: free it at the same time */
+for (;;) {
+    release(fd);                   /* the object goes away */
+}
+```
+
+Thread A looks up the object. Thread B frees it. The window is the gap between those two calls.
+
 ## From primitive to privilege
 
 Once you hold a read and a write, chapter 4.2 applies. Four writes, one check each.

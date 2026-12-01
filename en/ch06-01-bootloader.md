@@ -32,6 +32,24 @@ Most bypasses are implementation mistakes, not weak cryptography.
 
 The third row is common and subtle. A signature over a list of hashes is only as strong as the check that the hashes match the content.
 
+## A check in disassembly
+
+A signature check usually looks like this.
+
+```
+  bl    verify_hash          ; compute and compare
+  cbz   w0, .fail            ; w0 = 0 means failure
+  mov   w0, #1
+  b     .done
+
+.fail:
+  mov   w0, #0
+.done:
+  ret
+```
+
+The branch is the decision. A glitch that skips `bl verify_hash` returns success without comparing anything.
+
 ## Recovery modes
 
 A recovery mode exists to repair a device. It often loads with fewer checks, because the device may be in an unknown state.

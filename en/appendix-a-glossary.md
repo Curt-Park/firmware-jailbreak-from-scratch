@@ -66,5 +66,12 @@ One term, one meaning. This table fixes the terms that this book uses.
 | **virtual address** | an address that a process uses before MMU translation |
 | **vnode** | the kernel representation of an open file or directory |
 | **W^X** | a memory policy that forbids writable and executable permissions together |
+| **copy-on-write** | a mapping where a write creates a private copy for one process |
+| **code cave** | free bytes in a code page where a patch places new instructions |
+| **watchpoint** | a debug trigger that stops on a read or a write to an address |
+| **rollback** | restoring the original bytes of a patch |
+| **restore** | putting a value back to what it was |
+| **offset table** | the record of offsets, with build and source |
+| **jailbreak chain** | the ordered stages that turn a bug into owner code |
 
 Vendor code can use different names. For example, `prison` in code maps to `jail` here.

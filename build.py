@@ -1070,6 +1070,13 @@ TERMS = [
  ("virtual address", "an address that a process uses before MMU translation", "MMU 번역 전에 프로세스가 사용하는 주소"),
  ("vnode", "the kernel representation of an open file or directory", "열린 파일이나 디렉터리를 나타내는 커널 객체"),
  ("W^X", "a memory policy that forbids writable and executable permissions together", "쓰기 권한과 실행 권한을 동시에 금지하는 메모리 정책"),
+ ("copy-on-write", "a mapping where a write creates a private copy for one process", "쓰기가 한 프로세스의 사적 복사본을 만드는 매핑"),
+ ("code cave", "free bytes in a code page where a patch places new instructions", "패치가 새 명령을 두는 코드 페이지의 빈 바이트"),
+ ("watchpoint", "a debug trigger that stops on a read or a write to an address", "한 주소의 읽기나 쓰기에서 멈추는 디버그 트리거"),
+ ("rollback", "restoring the original bytes of a patch", "패치의 원본 바이트를 복원하는 일"),
+ ("restore", "putting a value back to what it was", "값을 원래대로 되돌리는 일"),
+ ("offset table", "the record of offsets, with build and source", "빌드와 출처를 함께 기록한 오프셋 표"),
+ ("jailbreak chain", "the ordered stages that turn a bug into owner code", "버그를 소유자 코드로 바꾸는 순서 있는 단계"),
 ]
 
 # ---------------------------------------------------------- writing rules ---
@@ -1584,9 +1591,9 @@ def main():
                 else:
                     fh.write(appendix_stub(app, lang))
         gloss_path = os.path.join(lang, "appendix-a-glossary.md")
-        if not is_written(gloss_path):
-            with open(gloss_path, "w", encoding="utf-8") as fh:
-                fh.write(glossary(lang))
+        # The glossary is generated from TERMS. Do not skip it.
+        with open(gloss_path, "w", encoding="utf-8") as fh:
+            fh.write(glossary(lang))
         with open(os.path.join(lang, "WRITING.md"), "w", encoding="utf-8") as fh:
             fh.write(writing(lang))
         with open(os.path.join(lang, "_sidebar.md"), "w", encoding="utf-8") as fh:
