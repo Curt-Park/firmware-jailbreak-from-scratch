@@ -70,6 +70,12 @@ Without a JIT, the gift is gone. The page table keeps every page either writable
 
 So the plan changes. Use existing code, and find a gadget. Plan for ROP, not for shellcode.
 
+## Lab
+
+Chain three gadgets into one memory write.
+
+[Open the lab](../labs/rop.html ':ignore')
+
 ## Gate
 
 Complete this chapter when you can:

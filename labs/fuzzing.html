@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2.3 — Coverage-guided fuzzing</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Lab 2.3 — Coverage-guided fuzzing</h1>
+<div class="sub">Chapter 2.3 · mutate inputs, keep the ones that reach new code, and watch the corpus grow</div>
+
+<p>A fuzzer mutates an input, runs the target, and keeps the input if it reaches new code.
+Coverage is the signal. Without it, the fuzzer repeats work.</p>
+
+<div class="panel">
+  <div class="row">
+    <button id="btnRun">Run 200 iterations</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+  <div class="kv">
+    <span>iterations</span><b id="kit">0</b>
+    <span>corpus</span><b id="kcorpus">0</b>
+    <span>coverage</span><b id="kcov">0 / 8 paths</b>
+  </div>
+</div>
+
+<h2>Coverage by iteration</h2>
+<table class="grid" id="cov">
+  <tr><th>iteration</th><th>new path?</th><th>kept?</th><th>corpus size</th></tr>
+</table>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Run until every path is covered.</div>
+
+<div class="note">
+<b>What to notice.</b> Early iterations find new paths quickly. Later iterations mostly repeat
+old ones. That is why the corpus grows fast at first and then slows.
+</div>
+
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  /* A deterministic model: eight paths, discovered at different rates. */
+  var PATH_COST = [1, 2, 4, 8, 16, 24, 40, 60];
+  var seed = 12345;
+  function rand() {
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+    return seed / 0x7fffffff;
+  }
+
+  function run() {
+    var covered = {}, corpus = 1, iter = 0;
+    var rows = ['<tr><th>iteration</th><th>new path?</th><th>kept?</th><th>corpus size</th></tr>'];
+    seed = 12345;
+
+    while (iter < 200) {
+      iter++;
+      /* pick a path weighted by how easy it is to reach */
+      var roll = rand() * PATH_COST.reduce(function (a, b) { return a + b; }, 0);
+      var acc = 0, path = 0;
+      for (var i = 0; i < PATH_COST.length; i++) {
+        acc += PATH_COST[i];
+        if (roll < acc) { path = i; break; }
+      }
+      /* harder paths need more attempts: repeat a few times per iteration */
+      var found = false;
+      for (var t = 0; t < 1 + PATH_COST[path]; t++) {
+        if (rand() < 0.5) { found = true; break; }
+      }
+      if (found && !covered[path]) {
+        covered[path] = true;
+        corpus++;
+        rows.push('<tr class="hit"><td class="addr">' + iter + '</td>' +
+          '<td>path ' + path + '</td><td>kept</td><td>' + corpus + '</td></tr>');
+      } else {
+        rows.push('<tr><td class="addr">' + iter + '</td><td>—</td><td>discarded</td><td>' +
+          corpus + '</td></tr>');
+      }
+    }
+
+    el('cov').innerHTML = rows.join('');
+    el('kit').textContent = iter;
+    el('kcorpus').textContent = corpus;
+    el('kcov').textContent = Object.keys(covered).length + ' / 8 paths';
+
+    el('gate').innerHTML = Object.keys(covered).length === 8
+      ? '<b>Gate passed.</b> All eight paths covered in ' + iter + ' iterations.'
+      : '<b>Partial coverage.</b> ' + Object.keys(covered).length +
+        ' of 8. Harder paths need a better corpus, not more time.';
+  }
+
+  el('btnRun').addEventListener('click', run);
+  el('btnReset').addEventListener('click', function () {
+    el('cov').innerHTML = '<tr><th>iteration</th><th>new path?</th><th>kept?</th><th>corpus size</th></tr>';
+    el('kit').textContent = '0';
+    el('kcorpus').textContent = '0';
+    el('kcov').textContent = '0 / 8 paths';
+    el('gate').textContent = 'Run until every path is covered.';
+  });
+})();
+</script>
+</body>
+</html>

@@ -86,6 +86,12 @@ Four limits matter.
 - A diff needs two builds. A vendor may not publish the older one.
 - A diff shows the fix, not the exploit. Between them sits real work.
 
+## Lab
+
+Run iterations and watch the corpus grow as new paths are found.
+
+[Open the lab](../labs/fuzzing.html ':ignore')
+
 ## Gate
 
 Complete this chapter when you can:

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 5.2 — Recording an offset</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Lab 5.2 — Recording an offset</h1>
+<div class="sub">Chapter 5.2 · five columns, and the difference between a guess and a measurement</div>
+
+<p>An offset is a claim about one build. A record without a build, a source, or a verification
+is a guess, not a measurement. Fill the record and see what is missing.</p>
+
+<div class="panel">
+  <div class="row"><label>name <input type="text" id="fname" value="prison0" size="14"></label></div>
+  <div class="row"><label>value <input type="text" id="fvalue" value="0xffffffff81234560" size="20"></label></div>
+  <div class="row"><label>build <input type="text" id="fbuild" value="14.23" size="10"></label></div>
+  <div class="row"><label>source
+    <select id="fsource">
+      <option value="">choose</option>
+      <option>symbol table</option>
+      <option>decompiler</option>
+      <option>experiment</option>
+      <option>guess</option>
+    </select></label></div>
+  <div class="row"><label><input type="checkbox" id="fverified"> verified on the device</label></div>
+  <div class="row">
+    <button id="btnCheck">Check the record</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+</div>
+
+<h2>Verdict</h2>
+<div id="verdict" class="panel">Fill the fields, then check.</div>
+
+<div class="note">
+<b>What to notice.</b> A record with every column is evidence. A record that is missing the build
+or the source is a lead. A record without verification is a guess.
+</div>
+
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  el('btnCheck').addEventListener('click', function () {
+    var missing = [];
+    if (!el('fname').value.trim()) missing.push('name');
+    if (!el('fvalue').value.trim()) missing.push('value');
+    if (!el('fbuild').value.trim()) missing.push('build');
+    if (!el('fsource').value) missing.push('source');
+    if (!el('fverified').checked) missing.push('verification');
+
+    if (missing.length === 0) {
+      el('verdict').innerHTML = '<b>Complete record.</b> Another researcher can check this offset ' +
+        'against the same build. That is the difference between a lead and evidence.';
+    } else {
+      el('verdict').innerHTML = '<b>Incomplete.</b> Missing: <code>' + missing.join(', ') +
+        '</code>. Without these, the offset is a guess.';
+    }
+  });
+
+  el('btnReset').addEventListener('click', function () {
+    el('fname').value = 'prison0';
+    el('fvalue').value = '0xffffffff81234560';
+    el('fbuild').value = '14.23';
+    el('fsource').value = '';
+    el('fverified').checked = false;
+    el('verdict').textContent = 'Fill the fields, then check.';
+  });
+})();
+</script>
+</body>
+</html>

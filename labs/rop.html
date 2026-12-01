@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3.4 — Building a ROP chain</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Lab 3.4 — Building a ROP chain</h1>
+<div class="sub">Chapter 3.4 · three gadgets, one write, and the order that makes them work</div>
+
+<p>A gadget is a short sequence that ends in a return. A chain is a list of gadgets.
+Each gadget prepares the next. The first chain does one thing: write a value to one address.</p>
+
+<div class="panel">
+  <div class="row">
+    <button id="btn1">1 · load a register</button>
+    <button id="btn2">2 · store the register</button>
+    <button id="btn3">3 · transfer control</button>
+    <button id="btnRun" class="sec">Run the chain</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+  <div class="kv">
+    <span>r0</span><b id="kr0">0</b>
+    <span>[target]</span><b id="kmem">0</b>
+  </div>
+</div>
+
+<h2>Gadgets</h2>
+<table class="grid" id="gad">
+  <tr><th>step</th><th>gadget</th><th>effect</th><th>state</th></tr>
+</table>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Add three gadgets in order, then run.</div>
+
+<div class="note">
+<b>What to notice.</b> A gadget does nothing useful alone. The chain works because each one
+leaves the machine in the state the next one needs. Order is the program.
+</div>
+
+<script src="vm.js"></script>
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  var TARGET = 0x00401000;
+  var steps = [];
+  var r0 = 0, mem = 0;
+
+  function render() {
+    var defs = [
+      { id: 1, text: 'pop r0 ; ret', effect: 'r0 = the value on the stack' },
+      { id: 2, text: 'mov [r1], r0 ; ret', effect: 'write r0 to the address in r1' },
+      { id: 3, text: 'jmp r2', effect: 'transfer control to r2' }
+    ];
+    var rows = ['<tr><th>step</th><th>gadget</th><th>effect</th><th>state</th></tr>'];
+    defs.forEach(function (d) {
+      var done = steps.indexOf(d.id) >= 0;
+      rows.push('<tr' + (done ? ' class="hit"' : '') + '><td class="addr">' + d.id + '</td>' +
+        '<td class="val">' + d.text + '</td><td>' + d.effect + '</td>' +
+        '<td>' + (done ? 'added' : 'pending') + '</td></tr>');
+    });
+    el('gad').innerHTML = rows.join('');
+    el('kr0').textContent = '0x' + r0.toString(16);
+    el('kmem').textContent = '0x' + mem.toString(16);
+  }
+
+  el('btn1').addEventListener('click', function () {
+    if (steps.indexOf(1) >= 0) return;
+    steps.push(1); r0 = 0xdeadbeef; render();
+  });
+  el('btn2').addEventListener('click', function () {
+    if (steps.indexOf(2) >= 0) return;
+    steps.push(2);
+    if (steps.indexOf(1) < 0) {
+      el('gate').textContent = 'A store with no loaded value writes 0. Add step 1 first.';
+      mem = 0;
+    } else {
+      mem = r0;
+    }
+    render();
+  });
+  el('btn3').addEventListener('click', function () {
+    if (steps.indexOf(3) >= 0) return;
+    steps.push(3); render();
+  });
+
+  el('btnRun').addEventListener('click', function () {
+    var ok = steps.length === 3 && steps[0] === 1 && steps[1] === 2 && steps[2] === 3;
+    if (ok && mem === 0xdeadbeef) {
+      el('gate').innerHTML = '<b>Gate passed.</b> Three gadgets wrote <code>0xdeadbeef</code> to ' +
+        '0x' + TARGET.toString(16) + '. Order is the program.';
+    } else {
+      el('gate').textContent = 'The chain did not run. Add 1, 2, 3 in that order.';
+    }
+  });
+
+  el('btnReset').addEventListener('click', function () {
+    steps = []; r0 = 0; mem = 0;
+    el('gate').textContent = 'Add three gadgets in order, then run.';
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

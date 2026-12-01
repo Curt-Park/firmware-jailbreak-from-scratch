@@ -68,6 +68,12 @@ Four rules.
 
 A summary is a claim. The raw output is the evidence for the claim.
 
+## Lab
+
+Fill five columns and see what makes an offset a measurement.
+
+[Open the lab](../labs/evidence.html ':ignore')
+
 ## Gate
 
 Complete this chapter when you can:
