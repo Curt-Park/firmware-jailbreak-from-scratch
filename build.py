@@ -956,6 +956,9 @@ PARTS = [
  ("appendix-a-glossary.md",          "Appendices",         "부록"),
 ]
 
+# Chapters with hand-written prose. build.py must not overwrite them.
+WRITTEN = {"ch01-01-privilege.md"}
+
 BYFILE = {c["file"]: c for c in CHAPTERS}
 SIDEBAR_ORDER = (
     [c["file"] for c in CHAPTERS]
@@ -1478,6 +1481,8 @@ def main():
     for lang in (EN, KO):
         os.makedirs(lang, exist_ok=True)
         for ch in CHAPTERS:
+            if ch["file"] in WRITTEN:
+                continue                     # prose is maintained by hand
             with open(os.path.join(lang, ch["file"]), "w", encoding="utf-8") as fh:
                 fh.write(chapter_stub(ch, lang))
         for app in APPENDICES:
