@@ -1304,6 +1304,35 @@ def appendix_stub(app, lang):
     ]
     return "\n".join(lines)
 
+def exercise_index(lang):
+    """Generated from CHAPTERS so the index cannot drift from the book."""
+    lines = [
+        "# %s" % (APPENDICES[2][lang]["title"]), "",
+        {EN: "> Status: generated from the chapter table.", KO: "> 상태: 장 표에서 생성됨."}[lang], "",
+        {EN: "## Purpose", KO: "## 목적"}[lang], "",
+        {EN: "This index lists every practical task in the book.", KO: "이 색인은 책의 모든 실습 과제를 나열한다."}[lang], "",
+        {EN: "## Labs", KO: "## 실습"}[lang], "",
+        {EN: "| Lab | Chapter | What it demonstrates |", KO: "| 실습 | 장 | 보여주는 것 |"}[lang],
+        "|---|---|---|",
+        {EN: "| [1.1 Page walk](../labs/address.html) | 1.1 | Four-level walk, then two routes to one frame |",
+         KO: "| [1.1 페이지 워크](../labs/address.html) | 1.1 | 4단계 워크, 그리고 한 프레임으로 가는 두 경로 |"}[lang],
+        {EN: "| [1.5 Breakpoints](../labs/debugger.html) | 1.5 | Stop before an instruction, step, compare registers |",
+         KO: "| [1.5 브레이크포인트](../labs/debugger.html) | 1.5 | 명령 앞에서 멈추고, 스텝하고, 레지스터 비교 |"}[lang],
+        {EN: "| [3.1 Heap reuse](../labs/heap.html) | 3.1, 3.2 | Free a slot, reclaim it, read through the stale handle |",
+         KO: "| [3.1 힙 재사용](../labs/heap.html) | 3.1, 3.2 | 슬롯 해제, 재할당, 낡은 핸들로 읽기 |"}[lang],
+        {EN: "| [4.2 Escalation](../labs/credentials.html) | 4.2 | Change three fields, confirm with a syscall |",
+         KO: "| [4.2 권한 상승](../labs/credentials.html) | 4.2 | 필드 세 개 변경, syscall로 확인 |"}[lang],
+        "",
+        {EN: "## Gates by chapter", KO: "## 장별 검문소"}[lang], "",
+        {EN: "| Chapter | Lab | Gate items |", KO: "| 장 | 실습 | 검문 항목 |"}[lang],
+        "|---|---|---|",
+    ]
+    for ch in CHAPTERS:
+        lab = {EN: "yes", KO: "있음"}[lang] if ch.get("lab") else ""
+        lines.append("| [%s](%s) | %s | %d |" % (ch[lang]["title"], ch["file"], lab, len(ch[lang]["gate"])))
+    lines += ["", {EN: "Each gate lists the tasks that the chapter expects. Open the chapter to read them.",
+                   KO: "각 검문소가 그 장이 요구하는 과제를 나열한다. 장을 열어 읽는다."}[lang], ""]
+    return "\n".join(lines)
 def sidebar(lang):
     out = [
         '<div class="lang"><a id="lang-en" href="../en/">English</a>'
@@ -1508,7 +1537,10 @@ def main():
             if is_written(path):
                 continue
             with open(path, "w", encoding="utf-8") as fh:
-                fh.write(appendix_stub(app, lang))
+                if app["file"] == "appendix-d-exercises.md":
+                    fh.write(exercise_index(lang))
+                else:
+                    fh.write(appendix_stub(app, lang))
         with open(os.path.join(lang, "appendix-a-glossary.md"), "w", encoding="utf-8") as fh:
             fh.write(glossary(lang))
         with open(os.path.join(lang, "WRITING.md"), "w", encoding="utf-8") as fh:
