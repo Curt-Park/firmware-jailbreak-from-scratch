@@ -956,11 +956,19 @@ PARTS = [
  ("appendix-a-glossary.md",          "Appendices",         "부록"),
 ]
 
-# Chapters with hand-written prose. build.py must not overwrite them.
-WRITTEN = {"ch00-01-what-is-jailbreak.md", "ch00-02-trust-chain.md",
-           "ch00-03-scope-law-ethics.md", "ch01-01-privilege.md",
-           "ch01-02-os-internals.md", "ch01-03-binary-formats.md",
-           "ch01-04-reverse-engineering.md", "ch01-05-dynamic-debugging.md"}
+# A chapter that declares a draft keeps its prose. The generator skips it,
+# so writing a chapter never needs an edit to this file.
+DRAFT_MARKERS = ("> Status: first draft.", "> 상태: 초안 1판.")
+
+
+def is_written(path):
+    if not os.path.exists(path):
+        return False
+    try:
+        head = open(path, encoding="utf-8").read(400)
+    except OSError:
+        return False
+    return any(m in head for m in DRAFT_MARKERS)
 
 BYFILE = {c["file"]: c for c in CHAPTERS}
 SIDEBAR_ORDER = (
@@ -1490,12 +1498,16 @@ def main():
     for lang in (EN, KO):
         os.makedirs(lang, exist_ok=True)
         for ch in CHAPTERS:
-            if ch["file"] in WRITTEN:
+            path = os.path.join(lang, ch["file"])
+            if is_written(path):
                 continue                     # prose is maintained by hand
-            with open(os.path.join(lang, ch["file"]), "w", encoding="utf-8") as fh:
+            with open(path, "w", encoding="utf-8") as fh:
                 fh.write(chapter_stub(ch, lang))
         for app in APPENDICES:
-            with open(os.path.join(lang, app["file"]), "w", encoding="utf-8") as fh:
+            path = os.path.join(lang, app["file"])
+            if is_written(path):
+                continue
+            with open(path, "w", encoding="utf-8") as fh:
                 fh.write(appendix_stub(app, lang))
         with open(os.path.join(lang, "appendix-a-glossary.md"), "w", encoding="utf-8") as fh:
             fh.write(glossary(lang))
