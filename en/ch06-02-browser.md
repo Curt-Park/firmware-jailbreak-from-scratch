@@ -85,6 +85,12 @@ Second, the bridge between script and native code is a permanent source of type 
 
 Third, a mitigation changes the plan, not the goal. The goal stays: read, write, control.
 
+## Lab
+
+Click through renderer, broker, and kernel, and see what each hop needs.
+
+[Open the lab](../labs/browser.html ':ignore')
+
 ## Gate
 
 Complete this chapter when you can:

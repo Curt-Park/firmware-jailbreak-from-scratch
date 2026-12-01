@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 6.2 — Browser process boundaries</title>
+<link rel="stylesheet" href="lab.css">
+<style>
+  .chain { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin: 14px 0; }
+  .stage { flex: 1 1 170px; min-width: 150px; border: 1px solid #1e2530; border-radius: 8px;
+           padding: 12px 14px; background: #0a0e13; }
+  .stage h4 { margin: 0 0 6px; font-size: 13px; color: #9ecbff; }
+  .stage .perm { font: 11px/1.4 ui-monospace, monospace; color: #6c7887; }
+  .stage.broken { border-color: #2c6a44; background: #12281a; }
+  .arrow { align-self: center; color: #5c6673; font-size: 20px; }
+  .steps { font-size: 12.5px; color: #aab6c2; }
+  .steps li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<h1>Lab 6.2 — Browser process boundaries</h1>
+<div class="sub">Chapter 6.2 · one web page, three processes, and what each hop needs</div>
+
+<p>A page loads. Content is parsed in a sandboxed renderer.
+Privileged work goes to a broker. Kernel work goes to the kernel.
+Click a hop to see what it requires.</p>
+
+<div class="chain">
+  <div class="stage" data-s="page">
+    <h4>Web page</h4>
+    <div class="perm">untrusted input</div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="stage" data-s="renderer">
+    <h4>Renderer</h4>
+    <div class="perm">sandboxed · parses HTML and script</div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="stage" data-s="broker">
+    <h4>Broker</h4>
+    <div class="perm">higher privilege · validates requests</div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="stage" data-s="kernel">
+    <h4>Kernel</h4>
+    <div class="perm">ring 0 · owns memory</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="row">
+    <button data-hop="page">Page → renderer</button>
+    <button data-hop="renderer">Renderer → broker</button>
+    <button data-hop="kernel">Broker → kernel</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2 style="margin-top:0">Selected hop</h2>
+  <div id="detail">Choose a hop.</div>
+</div>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Open all three hops.</div>
+
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  var HOPS = {
+    page: {
+      title: 'Web page to renderer',
+      text: 'The renderer parses untrusted bytes inside a sandbox. A bug here gives script execution, not device access. The usual class is memory corruption in the engine.',
+      needs: 'A memory-corruption bug in the engine.'
+    },
+    renderer: {
+      title: 'Renderer to broker',
+      text: 'The renderer asks the broker for privileged work. The broker validates the request. A broker that trusts a field, or a shared buffer, is the usual escape.',
+      needs: 'A broker that trusts a request field, or a shared memory buffer.'
+    },
+    kernel: {
+      title: 'Broker to kernel',
+      text: 'The broker calls into the kernel. A kernel bug or a privileged service gives the final write. This is where the credential block lives.',
+      needs: 'A kernel bug, or a privileged service that writes on request.'
+    }
+  };
+
+  var seen = {};
+
+  document.querySelectorAll('button[data-hop]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var key = b.getAttribute('data-hop');
+      seen[key] = true;
+      var h = HOPS[key];
+      el('detail').innerHTML = '<b>' + h.title + '</b><p>' + h.text + '</p>' +
+        '<p class="mono">requires: ' + h.needs + '</p>';
+
+      document.querySelectorAll('.stage').forEach(function (s) {
+        s.classList.remove('broken');
+      });
+      var order = ['page', 'renderer', 'broker', 'kernel'];
+      for (var i = 0; i <= order.indexOf(key); i++) {
+        var st = document.querySelector('.stage[data-s="' + order[i] + '"]');
+        if (st) st.classList.add('broken');
+      }
+
+      if (Object.keys(seen).length === 3) {
+        el('gate').innerHTML = '<b>Gate passed.</b> Three boundaries, three bugs. A browser chain is not one exploit.';
+      } else {
+        el('gate').textContent = Object.keys(seen).length + ' of 3 hops opened.';
+      }
+    });
+  });
+
+  el('btnReset').addEventListener('click', function () {
+    seen = {};
+    el('detail').textContent = 'Choose a hop.';
+    el('gate').textContent = 'Open all three hops.';
+    document.querySelectorAll('.stage').forEach(function (s) { s.classList.remove('broken'); });
+  });
+})();
+</script>
+</body>
+</html>

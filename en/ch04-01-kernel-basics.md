@@ -75,6 +75,12 @@ A kernel heap that fills does not fail gracefully. It panics.
 
 Each step is a checkpoint. Skip one, and a failure later tells you nothing.
 
+## Lab
+
+Measure three offsets and verify each by reading it again.
+
+[Open the lab](../labs/offsets.html ':ignore')
+
 ## Gate
 
 Complete this chapter when you can:

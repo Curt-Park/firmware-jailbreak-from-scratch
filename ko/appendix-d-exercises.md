@@ -13,7 +13,7 @@
 | [1.1 페이지 워크](../labs/address.html ':ignore') | 1.1 | 4단계 워크, 그리고 한 프레임으로 가는 두 경로 |
 | [1.5 브레이크포인트](../labs/debugger.html ':ignore') | 1.5 | 명령 앞에서 멈추고, 스텝하고, 레지스터 비교 |
 | [3.1 힙 재사용](../labs/heap.html ':ignore') | 3.1, 3.2 | 슬롯 해제, 재할당, 낡은 핸들로 읽기 |
-| [6.3 레이스 창](../labs/race.html ':ignore') | 6.3 | 검사와 사용 사이의 틈을 넓힌다 |
+| [6.2 프로세스 경계](../labs/browser.html ':ignore') | 6.2 | 렌더러, 브로커, 커널과 각 단계의 조건 |
 
 ## 장별 검문소
 
@@ -37,15 +37,15 @@
 | [3.3 정보 유출과 ASLR 무력화](ch03-03-info-leak.md) | 있음 | 3 |
 | [3.4 제어 흐름 탈취와 방어](ch03-04-control-flow.md) |  | 3 |
 | [3.5 샌드박스를 탈출하는 법](ch03-05-sandbox-escape.md) |  | 3 |
-| [4.1 커널 익스플로잇 기초](ch04-01-kernel-basics.md) |  | 3 |
+| [4.1 커널 익스플로잇 기초](ch04-01-kernel-basics.md) | 있음 | 3 |
 | [4.2 권한을 상승시키는 법](ch04-02-privilege-escalation.md) | 있음 | 3 |
 | [4.3 페이로드 전달과 지속성](ch04-03-payload.md) |  | 3 |
-| [4.4 탈옥 후의 도구](ch04-04-post-exploitation.md) |  | 3 |
+| [4.4 탈옥 후의 도구](ch04-04-post-exploitation.md) | 있음 | 3 |
 | [5.1 실험실을 만드는 법](ch05-01-lab.md) |  | 3 |
 | [5.2 재현성과 증거](ch05-02-evidence.md) |  | 3 |
 | [5.3 체인 통합](ch05-03-chain-integration.md) |  | 3 |
 | [6.1 부트로더와 안전 부팅 우회](ch06-01-bootloader.md) |  | 3 |
-| [6.2 브라우저 엔진 익스플로잇](ch06-02-browser.md) |  | 3 |
+| [6.2 브라우저 엔진 익스플로잇](ch06-02-browser.md) | 있음 | 3 |
 | [6.3 커널 use-after-free에서 루트까지](ch06-03-kernel-uaf.md) | 있음 | 3 |
 
 각 검문소가 그 장이 요구하는 과제를 나열한다. 장을 열어 읽는다.

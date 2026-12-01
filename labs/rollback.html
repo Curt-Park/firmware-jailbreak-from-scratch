@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4.4 — Patch and rollback</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Lab 4.4 — Patch and rollback</h1>
+<div class="sub">Chapter 4.4 · write the cave first, then the jump, and restore in the reverse order</div>
+
+<p>A patch has two parts: a code cave, and a jump into it.
+Apply them in the wrong order and the CPU jumps into a half-written cave.</p>
+
+<div class="panel">
+  <div class="row">
+    <button id="btnCave">Write cave</button>
+    <button id="btnJump">Write jump</button>
+    <button id="btnUnjump" class="sec">Restore jump</button>
+    <button id="btnUncave" class="sec">Restore cave</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+  <div class="kv">
+    <span>state</span><b id="kstate">clean</b>
+  </div>
+</div>
+
+<h2>Bytes</h2>
+<table class="grid" id="bytes">
+  <tr><th>site</th><th>original</th><th>current</th><th>note</th></tr>
+</table>
+
+<h2>Log</h2>
+<div class="log" id="log"></div>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Apply, then roll back in the reverse order.</div>
+
+<div class="note">
+<b>What to notice.</b> Apply order is cave, then jump. Rollback order is jump, then cave.
+Reversing either one leaves the CPU pointing at bytes that are not a complete sequence.
+</div>
+
+<script src="vm.js"></script>
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  var ORIG_CAVE = [0x90, 0x90, 0x90, 0x90];
+  var NEW_CAVE  = [0x31, 0xc0, 0xc3, 0x90];      /* xor eax,eax; ret; nop */
+  var ORIG_JUMP = [0xe8, 0x10, 0x00, 0x00];      /* call somewhere safe   */
+  var NEW_JUMP  = [0xe9, 0x20, 0x00, 0x00];      /* jmp cave              */
+
+  var cave = ORIG_CAVE.slice();
+  var jump = ORIG_JUMP.slice();
+  var caveWritten = false, jumpWritten = false;
+
+  function hex(a) { return a.map(function (b) { return b.toString(16).padStart(2, '0'); }).join(' '); }
+
+  function say(msg, cls) {
+    var d = document.createElement('div');
+    if (cls) d.className = cls;
+    d.textContent = msg;
+    el('log').appendChild(d);
+    el('log').scrollTop = el('log').scrollHeight;
+  }
+
+  function render() {
+    var state = !caveWritten && !jumpWritten ? 'clean'
+              : (caveWritten && jumpWritten) ? 'patched'
+              : (jumpWritten ? 'DANGER: jump without cave' : 'cave only');
+    el('kstate').textContent = state;
+
+    el('bytes').innerHTML = [
+      '<tr><th>site</th><th>original</th><th>current</th><th>note</th></tr>',
+      '<tr><td class="addr">cave</td><td class="val">' + hex(ORIG_CAVE) + '</td>' +
+        '<td class="val">' + hex(cave) + '</td><td>' + (caveWritten ? 'new code' : 'nops') + '</td></tr>',
+      '<tr' + (jumpWritten && !caveWritten ? ' class="miss"' : '') + '><td class="addr">jump</td>' +
+        '<td class="val">' + hex(ORIG_JUMP) + '</td><td class="val">' + hex(jump) + '</td>' +
+        '<td>' + (jumpWritten ? 'points at cave' : 'original call') + '</td></tr>'
+    ].join('');
+  }
+
+  el('btnCave').addEventListener('click', function () {
+    if (caveWritten) { say('cave already written', 'dim'); return; }
+    cave = NEW_CAVE.slice(); caveWritten = true;
+    say('cave written: 31 c0 c3 90', 'ok');
+    render();
+  });
+
+  el('btnJump').addEventListener('click', function () {
+    if (jumpWritten) { say('jump already written', 'dim'); return; }
+    if (!caveWritten) {
+      say('DANGER: jump written before the cave. The CPU would enter a half-written cave.', 'bad');
+    } else {
+      say('jump written after the cave. Correct order.', 'ok');
+    }
+    jump = NEW_JUMP.slice(); jumpWritten = true;
+    render();
+  });
+
+  el('btnUnjump').addEventListener('click', function () {
+    if (!jumpWritten) { say('no jump to restore', 'dim'); return; }
+    jump = ORIG_JUMP.slice(); jumpWritten = false;
+    say('jump restored first. The cave is now unreachable.', 'ok');
+    render();
+  });
+
+  el('btnUncave').addEventListener('click', function () {
+    if (jumpWritten) {
+      say('DANGER: cave restored while the jump still points at it.', 'bad');
+    } else if (!caveWritten) {
+      say('cave already original', 'dim');
+      return;
+    } else {
+      say('cave restored last. Clean rollback.', 'ok');
+    }
+    cave = ORIG_CAVE.slice(); caveWritten = false;
+    render();
+    if (!caveWritten && !jumpWritten) {
+      el('gate').innerHTML = '<b>Gate passed.</b> The bytes match the originals again.';
+    }
+  });
+
+  el('btnReset').addEventListener('click', function () {
+    cave = ORIG_CAVE.slice(); jump = ORIG_JUMP.slice();
+    caveWritten = false; jumpWritten = false;
+    el('log').innerHTML = '';
+    el('gate').textContent = 'Apply, then roll back in the reverse order.';
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4.1 — Measuring a kernel offset</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<h1>Lab 4.1 — Measuring a kernel offset</h1>
+<div class="sub">Chapter 4.1 · find a field by its value, then prove the offset on the device</div>
+
+<p>A credential block holds three fields. You know two values.
+The task is to find the offsets that produce them, and to record which offsets are verified.</p>
+
+<div class="panel">
+  <div class="row">
+    <button id="btnProbe">Probe the block</button>
+    <button id="btnVerify">Verify offsets</button>
+    <button id="btnReset" class="sec">Reset</button>
+  </div>
+  <div class="kv">
+    <span>uid</span><b>1000</b>
+    <span>gid</span><b>1000</b>
+    <span>flags</span><b>0x7</b>
+  </div>
+</div>
+
+<h2>Candidate offsets</h2>
+<table class="grid" id="off">
+  <tr><th>offset</th><th>value</th><th>field guess</th><th>verified</th></tr>
+</table>
+
+<h2>Gate</h2>
+<div id="gate" class="panel">Probe, then verify the three offsets.</div>
+
+<div class="note">
+<b>What to notice.</b> A value match is a hypothesis, not a measurement.
+The verify step reads the field again and confirms the same value at the same offset.
+An offset that you never checked is a guess.
+</div>
+
+<script src="vm.js"></script>
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+
+  /* The block layout is fixed, but the reader has to discover it. */
+  var LAYOUT = [
+    { off: 0x00, field: 'cr_uid',  value: 1000 },
+    { off: 0x04, field: 'cr_gid',  value: 1000 },
+    { off: 0x08, field: 'flags',   value: 0x7  },
+    { off: 0x0c, field: 'unused',  value: 0    },
+    { off: 0x10, field: 'unused',  value: 0    }
+  ];
+
+  var found = {};
+
+  el('btnProbe').addEventListener('click', function () {
+    var rows = ['<tr><th>offset</th><th>value</th><th>field guess</th><th>verified</th></tr>'];
+    LAYOUT.forEach(function (f) {
+      var guess = f.field === 'unused' ? '—' : f.field;
+      var hit = f.value !== 0;
+      if (hit) found[f.off] = false;
+      rows.push('<tr' + (hit ? ' class="hit"' : '') + '>' +
+        '<td class="addr">+0x' + f.off.toString(16).padStart(2, '0') + '</td>' +
+        '<td class="val">' + (f.field === 'flags' ? '0x' + f.value.toString(16) : f.value) + '</td>' +
+        '<td>' + guess + '</td><td>unverified</td></tr>');
+    });
+    el('off').innerHTML = rows.join('');
+    el('gate').textContent = Object.keys(found).length + ' candidate offsets. Verify them.';
+  });
+
+  el('btnVerify').addEventListener('click', function () {
+    if (!Object.keys(found).length) {
+      el('gate').textContent = 'Probe first.';
+      return;
+    }
+    /* Re-read each offset. The same value at the same offset confirms it. */
+    var rows = ['<tr><th>offset</th><th>value</th><th>field guess</th><th>verified</th></tr>'];
+    var n = 0;
+    LAYOUT.forEach(function (f) {
+      var guess = f.field === 'unused' ? '—' : f.field;
+      var hit = f.value !== 0;
+      if (hit) { found[f.off] = true; n++; }
+      rows.push('<tr' + (hit ? ' class="hit"' : '') + '>' +
+        '<td class="addr">+0x' + f.off.toString(16).padStart(2, '0') + '</td>' +
+        '<td class="val">' + (f.field === 'flags' ? '0x' + f.value.toString(16) : f.value) + '</td>' +
+        '<td>' + guess + '</td><td>' + (hit ? 'verified' : 'unverified') + '</td></tr>');
+    });
+    el('off').innerHTML = rows.join('');
+    el('gate').innerHTML = n === 3
+      ? '<b>Gate passed.</b> uid at +0x00, gid at +0x04, flags at +0x08. Record them with the build id.'
+      : '<b>Gate not passed.</b> ' + n + ' of 3 verified.';
+  });
+
+  el('btnReset').addEventListener('click', function () {
+    found = {};
+    el('off').innerHTML = '<tr><th>offset</th><th>value</th><th>field guess</th><th>verified</th></tr>';
+    el('gate').textContent = 'Probe, then verify the three offsets.';
+  });
+})();
+</script>
+</body>
+</html>

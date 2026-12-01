@@ -588,7 +588,7 @@ dict(file="ch03-05-sandbox-escape.md",
     "샌드박스 탈출이 주는 권한과 주지 않는 권한을 말한다."])),
 
 # -------------------------------------------------------------- part IV -----
-dict(file="ch04-01-kernel-basics.md",
+dict(file="ch04-01-kernel-basics.md", lab="labs/offsets.html",
  en=dict(title="4.1 Kernel exploitation basics",
   purpose="This chapter moves execution into kernel space and lists the new constraints.",
   sections=[
@@ -678,7 +678,7 @@ dict(file="ch04-03-payload.md",
     "영구 저장소 변경이 갖는 위험 세 가지를 나열한다.",
     "디스크 쓰기보다 메모리 실행을 선택해야 하는 기준을 말한다."])),
 
-dict(file="ch04-04-post-exploitation.md",
+dict(file="ch04-04-post-exploitation.md", lab="labs/rollback.html",
  en=dict(title="4.4 Tools after exploitation",
   purpose="This chapter covers the tools that inspect and patch a live system safely.",
   sections=[
@@ -824,7 +824,7 @@ dict(file="ch06-01-bootloader.md",
     "복구 모드가 부트로더 연구의 표적이 되는 이유를 설명한다.",
     "벤더가 서명 키를 폐기할 때 일어나는 결과를 말한다."])),
 
-dict(file="ch06-02-browser.md",
+dict(file="ch06-02-browser.md", lab="labs/browser.html",
  en=dict(title="6.2 Browser engine exploitation",
   purpose="This chapter traces one browser chain from web input to the kernel.",
   sections=[
@@ -1323,9 +1323,15 @@ def exercise_index(lang):
         {EN: "| [4.2 Escalation](../labs/credentials.html ':ignore') | 4.2 | Change three fields, confirm with a syscall |",
          EN: "| [3.3 Finding a pointer](../labs/leak.html ':ignore') | 3.3 | Scan for denormals and recognise raw addresses |",
          EN: "| [6.3 Race window](../labs/race.html ':ignore') | 6.3 | Widen the gap between check and use |",
+         EN: "| [4.1 Kernel offsets](../labs/offsets.html ':ignore') | 4.1 | Find offsets, then verify each one |",
+         EN: "| [4.4 Patch and rollback](../labs/rollback.html ':ignore') | 4.4 | Cave before jump, restore in reverse |",
+         EN: "| [6.2 Process boundaries](../labs/browser.html ':ignore') | 6.2 | Renderer, broker, kernel, and what each hop needs |",
          KO: "| [4.2 권한 상승](../labs/credentials.html ':ignore') | 4.2 | 필드 세 개 변경, syscall로 확인 |",
          KO: "| [3.3 포인터 찾기](../labs/leak.html ':ignore') | 3.3 | denormal을 찾아 원시 주소를 알아낸다 |",
-         KO: "| [6.3 레이스 창](../labs/race.html ':ignore') | 6.3 | 검사와 사용 사이의 틈을 넓힌다 |"}[lang],
+         KO: "| [6.3 레이스 창](../labs/race.html ':ignore') | 6.3 | 검사와 사용 사이의 틈을 넓힌다 |",
+         KO: "| [4.1 커널 오프셋](../labs/offsets.html ':ignore') | 4.1 | 오프셋을 찾고 각각을 검증한다 |",
+         KO: "| [4.4 패치와 롤백](../labs/rollback.html ':ignore') | 4.4 | 점프보다 케이브, 역순으로 복원 |",
+         KO: "| [6.2 프로세스 경계](../labs/browser.html ':ignore') | 6.2 | 렌더러, 브로커, 커널과 각 단계의 조건 |"}[lang],
         "",
         {EN: "## Gates by chapter", KO: "## 장별 검문소"}[lang], "",
         {EN: "| Chapter | Lab | Gate items |", KO: "| 장 | 실습 | 검문 항목 |"}[lang],
