@@ -2,7 +2,7 @@
 
 - [들어가며](README.md)
 - [집필 규칙](WRITING.md)
-- [실습](labs/index.html)
+- [실습](labs/index.html ':ignore')
 
 <span class="part">0 · 오리엔테이션</span>
 

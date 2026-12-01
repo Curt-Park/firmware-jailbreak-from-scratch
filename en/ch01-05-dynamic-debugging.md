@@ -18,7 +18,7 @@ This chapter shows how to observe a running target with a debugger instead of re
 
 ## Lab
 
-Run this chapter's lab in the browser: [open the lab](labs/debugger.html)
+Run this chapter's lab in the browser: [open the lab](labs/debugger.html ':ignore')
 
 ## Before you read
 

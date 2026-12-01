@@ -2,7 +2,7 @@
 
 - [Introduction](README.md)
 - [Style guide](WRITING.md)
-- [Labs](labs/index.html)
+- [Labs](labs/index.html ':ignore')
 
 <span class="part">0 · Orientation</span>
 

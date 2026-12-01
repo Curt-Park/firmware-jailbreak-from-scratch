@@ -18,7 +18,7 @@ This chapter separates privilege from address and shows how the MMU translates a
 
 ## Lab
 
-Run this chapter's lab in the browser: [open the lab](labs/address.html)
+Run this chapter's lab in the browser: [open the lab](labs/address.html ':ignore')
 
 ## Before you read
 

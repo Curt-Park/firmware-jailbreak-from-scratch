@@ -18,7 +18,7 @@
 
 ## 실습
 
-이 장의 실습을 브라우저에서 실행한다: [실습 열기](labs/debugger.html)
+이 장의 실습을 브라우저에서 실행한다: [실습 열기](labs/debugger.html ':ignore')
 
 ## 먼저 읽을 것
 

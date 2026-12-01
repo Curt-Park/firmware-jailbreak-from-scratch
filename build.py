@@ -1161,8 +1161,8 @@ def chapter_stub(ch, lang):
     ]
     if ch.get("lab"):
         lines += [L["lab"], "",
-                  {EN: "Run this chapter's lab in the browser: [%s](%s)",
-                   KO: "이 장의 실습을 브라우저에서 실행한다: [%s](%s)"}[lang]
+                  {EN: "Run this chapter's lab in the browser: [%s](%s ':ignore')",
+                   KO: "이 장의 실습을 브라우저에서 실행한다: [%s](%s ':ignore')"}[lang]
                   % ({EN: "open the lab", KO: "실습 열기"}[lang], ch["lab"]), ""]
     lines += [
         L["before"], "",
@@ -1200,7 +1200,7 @@ def sidebar(lang):
         '<a id="lang-ko" href="#/ko/README.md">한국어</a></div>', "",
         "- [%s](README.md)" % HOME[lang],
         "- [%s](WRITING.md)" % STYLE[lang],
-        "- [%s](labs/index.html)" % {EN: "Labs", KO: "실습"}[lang],
+        "- [%s](labs/index.html ':ignore')" % {EN: "Labs", KO: "실습"}[lang],
     ]
     for f in SIDEBAR_ORDER:
         for pf, en_part, ko_part in PARTS:
