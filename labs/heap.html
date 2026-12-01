@@ -30,6 +30,9 @@ A free pushes the slot onto the list. The next allocation of the same class pops
 <h2>Size classes</h2>
 <div id="heap"></div>
 
+<h2>Timeline</h2>
+<div class="panel" id="timeline"></div>
+
 <h2>Log</h2>
 <div class="log" id="log"></div>
 
@@ -63,7 +66,20 @@ new object's data. The handle did not change. The memory under it did.
     render();
   }
 
+  var events = [];
   function say(msg, cls) {
+    events.push(msg);
+    if (events.length > 6) events.shift();
+    var tl = document.getElementById('timeline');
+    if (tl) tl.innerHTML = events.map(function (e, i) {
+      return '<div class="mono" style="font-size:12px;color:' +
+             (i === events.length - 1 ? '#9be8b8' : '#6c7887') + '">' +
+             (i + 1) + '. ' + e + '</div>';
+    }).join('');
+    sayLog(msg, cls);
+  }
+
+  function sayLog(msg, cls) {
     var d = document.createElement('div');
     if (cls) d.className = cls;
     d.textContent = msg;

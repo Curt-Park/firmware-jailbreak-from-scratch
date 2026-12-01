@@ -83,6 +83,25 @@ The table has one theme. Each unit narrows the view, and none removes the kernel
 
 A jail is a kernel structure, so it holds pointers and counters. A sandbox is a policy, so it holds a list. The difference matters when an attacker leaves. A jail needs a memory write. A sandbox needs a policy gap.
 
+## A credential check in code
+
+The pattern is short, and it repeats across systems.
+
+```c
+int may_open(struct proc *p, const char *path)
+{
+    struct ucred *cred = p->p_ucred;
+
+    /* the kernel reads the block on every call */
+    if (cred->cr_uid == 0)
+        return 1;                 /* root: the kernel allows every file */
+
+    return check_path_permission(cred, path);
+}
+```
+
+A write to `cr_uid` changes what `may_open` returns, without a restart and without a new process. That is why a 32-bit write is worth more than a file write.
+
 ## Object lifetime
 
 Every kernel object has a lifetime. The kernel allocates it, hands out references, and frees it when the last reference goes away.

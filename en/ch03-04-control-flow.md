@@ -30,6 +30,20 @@ A gadget is a short sequence that ends in a return or a jump. The industry names
 | JOP | An indirect jump | Where returns are checked |
 | SROP | A signal return | Where the kernel frame is writable |
 
+## A chain in bytes
+
+Three gadgets write one value. Each line below is an address of a gadget.
+
+```
+  0x004011a0    pop rax ; ret          ; rax = 0xdeadbeef
+  0xdeadbeef    (the value)
+  0x004023c0    pop rdi ; ret          ; rdi = 0x00402000
+  0x00402000    (the destination)
+  0x00401a10    mov [rdi], rax ; ret   ; write the value
+```
+
+The stack holds the sequence. The CPU walks it, because every gadget ends in a return.
+
 ## Building a chain
 
 A chain is a list of gadgets, each one setting up the next.

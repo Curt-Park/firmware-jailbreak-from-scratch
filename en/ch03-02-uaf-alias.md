@@ -60,6 +60,21 @@ A same-type alias often exposes only logical values. Three moves follow.
 
 If all three fail, the bug may still be real. The shape is wrong, or the allocator isolates types. Chapter 3.1 covers both.
 
+## The same bug in code
+
+```c
+struct canvas *victim = canvas_new();
+use(victim);
+free(victim);                 /* the pointer is still live here */
+
+/* later, in another part of the program */
+struct canvas *filler = canvas_new();
+
+use(victim);                  /* reads the filler, not the old object */
+```
+
+The pointer did not change. The memory under it did. That is the whole mechanism.
+
 ## Lab
 
 The lab frees a slot, reclaims it, and reads through the stale handle.
