@@ -32,6 +32,10 @@ The answer decides the next step. A fault at a fixed address is a nuisance. A fa
 
 A deterministic bug runs the same way every time. A probabilistic bug needs many attempts.
 
+Timing decides the difference. Some bugs fire on the first call. Others need a scheduler to interleave two threads, so the same input may work once in a thousand runs.
+
+Measure the failure rate before you trust a shape. Chapter 6.3 shows how to widen the window.
+
 | Property | Deterministic | Probabilistic |
 |---|---|---|
 | Reproduces on the first try | Yes | Rarely |

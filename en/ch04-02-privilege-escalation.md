@@ -75,6 +75,10 @@ Never assume that a write took effect. Ask the kernel.
 
 A failed check means the write landed somewhere else. Re-read the field before you try again.
 
+A field can also revert. A kernel may rewrite a credential field when a task changes state, or a service may restore a policy flag.
+
+If a value keeps returning, read it at two different times and compare. That distinguishes a missed write from a restored value.
+
 ## Lab
 
 Change three fields and confirm the result with a syscall.

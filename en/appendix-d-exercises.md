@@ -10,10 +10,10 @@ This index lists every practical task in the book.
 
 | Lab | Chapter | What it demonstrates |
 |---|---|---|
-| [1.1 Page walk](../labs/address.html) | 1.1 | Four-level walk, then two routes to one frame |
-| [1.5 Breakpoints](../labs/debugger.html) | 1.5 | Stop before an instruction, step, compare registers |
-| [3.1 Heap reuse](../labs/heap.html) | 3.1, 3.2 | Free a slot, reclaim it, read through the stale handle |
-| [4.2 Escalation](../labs/credentials.html) | 4.2 | Change three fields, confirm with a syscall |
+| [1.1 Page walk](../labs/address.html ':ignore') | 1.1 | Four-level walk, then two routes to one frame |
+| [1.5 Breakpoints](../labs/debugger.html ':ignore') | 1.5 | Stop before an instruction, step, compare registers |
+| [3.1 Heap reuse](../labs/heap.html ':ignore') | 3.1, 3.2 | Free a slot, reclaim it, read through the stale handle |
+| [4.2 Escalation](../labs/credentials.html ':ignore') | 4.2 | Change three fields, confirm with a syscall |
 
 ## Gates by chapter
 

@@ -1314,14 +1314,14 @@ def exercise_index(lang):
         {EN: "## Labs", KO: "## 실습"}[lang], "",
         {EN: "| Lab | Chapter | What it demonstrates |", KO: "| 실습 | 장 | 보여주는 것 |"}[lang],
         "|---|---|---|",
-        {EN: "| [1.1 Page walk](../labs/address.html) | 1.1 | Four-level walk, then two routes to one frame |",
-         KO: "| [1.1 페이지 워크](../labs/address.html) | 1.1 | 4단계 워크, 그리고 한 프레임으로 가는 두 경로 |"}[lang],
-        {EN: "| [1.5 Breakpoints](../labs/debugger.html) | 1.5 | Stop before an instruction, step, compare registers |",
-         KO: "| [1.5 브레이크포인트](../labs/debugger.html) | 1.5 | 명령 앞에서 멈추고, 스텝하고, 레지스터 비교 |"}[lang],
-        {EN: "| [3.1 Heap reuse](../labs/heap.html) | 3.1, 3.2 | Free a slot, reclaim it, read through the stale handle |",
-         KO: "| [3.1 힙 재사용](../labs/heap.html) | 3.1, 3.2 | 슬롯 해제, 재할당, 낡은 핸들로 읽기 |"}[lang],
-        {EN: "| [4.2 Escalation](../labs/credentials.html) | 4.2 | Change three fields, confirm with a syscall |",
-         KO: "| [4.2 권한 상승](../labs/credentials.html) | 4.2 | 필드 세 개 변경, syscall로 확인 |"}[lang],
+        {EN: "| [1.1 Page walk](../labs/address.html ':ignore') | 1.1 | Four-level walk, then two routes to one frame |",
+         KO: "| [1.1 페이지 워크](../labs/address.html ':ignore') | 1.1 | 4단계 워크, 그리고 한 프레임으로 가는 두 경로 |"}[lang],
+        {EN: "| [1.5 Breakpoints](../labs/debugger.html ':ignore') | 1.5 | Stop before an instruction, step, compare registers |",
+         KO: "| [1.5 브레이크포인트](../labs/debugger.html ':ignore') | 1.5 | 명령 앞에서 멈추고, 스텝하고, 레지스터 비교 |"}[lang],
+        {EN: "| [3.1 Heap reuse](../labs/heap.html ':ignore') | 3.1, 3.2 | Free a slot, reclaim it, read through the stale handle |",
+         KO: "| [3.1 힙 재사용](../labs/heap.html ':ignore') | 3.1, 3.2 | 슬롯 해제, 재할당, 낡은 핸들로 읽기 |"}[lang],
+        {EN: "| [4.2 Escalation](../labs/credentials.html ':ignore') | 4.2 | Change three fields, confirm with a syscall |",
+         KO: "| [4.2 권한 상승](../labs/credentials.html ':ignore') | 4.2 | 필드 세 개 변경, syscall로 확인 |"}[lang],
         "",
         {EN: "## Gates by chapter", KO: "## 장별 검문소"}[lang], "",
         {EN: "| Chapter | Lab | Gate items |", KO: "| 장 | 실습 | 검문 항목 |"}[lang],
@@ -1505,7 +1505,17 @@ def lint():
             errors.append(f"duplicate gate: {ch['file']} and {seen[key]}")
         seen[key] = ch["file"]
 
-    # 5. Korean typo guard (ignore Bad: quote lines in WRITING.md)
+    # 5. Korean typo guard and leftover terms in reference material
+    for f in sorted(glob.glob("en/*.md")):
+        if f.endswith("_sidebar.md"):
+            continue
+        for lineno, line in enumerate(open(f, encoding="utf-8"), 1):
+            if f.endswith("WRITING.md"):
+                continue
+            if re.search(r'\bconsole\b', line, re.I):
+                errors.append(f"vendor term console in {f}:{lineno}: {line.strip()}")
+
+    # 6. Korean typo guard (ignore Bad: quote lines in WRITING.md)
     ko_bad = ["새는다", "깨끗히", "닿아야 안", "표현 두", "콘솔"]
     for f in sorted(glob.glob("ko/*.md")):
         for lineno, line in enumerate(open(f, encoding="utf-8"), 1):
@@ -1541,8 +1551,10 @@ def main():
                     fh.write(exercise_index(lang))
                 else:
                     fh.write(appendix_stub(app, lang))
-        with open(os.path.join(lang, "appendix-a-glossary.md"), "w", encoding="utf-8") as fh:
-            fh.write(glossary(lang))
+        gloss_path = os.path.join(lang, "appendix-a-glossary.md")
+        if not is_written(gloss_path):
+            with open(gloss_path, "w", encoding="utf-8") as fh:
+                fh.write(glossary(lang))
         with open(os.path.join(lang, "WRITING.md"), "w", encoding="utf-8") as fh:
             fh.write(writing(lang))
         with open(os.path.join(lang, "_sidebar.md"), "w", encoding="utf-8") as fh:

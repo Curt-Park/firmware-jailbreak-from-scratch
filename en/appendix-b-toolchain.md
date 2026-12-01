@@ -68,7 +68,7 @@ A build that you cannot repeat is a build that you cannot debug.
 | Tool | Use |
 |---|---|
 | Logic analyzer | Bus capture |
-| Serial adapter | UART console |
+| Serial adapter | UART port |
 | Flash programmer | Dump and restore |
 | Bench supply | Glitching, with limits |
 

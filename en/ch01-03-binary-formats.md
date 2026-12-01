@@ -46,6 +46,14 @@ An exploit uses RVAs, not absolute addresses. A payload patches `base + rva`, so
 
 This is why offset tables exist, and why chapter 5.2 insists on recording the source of each one.
 
+## A practical note on writes
+
+A patched page can be private. Some kernels map a module page with copy-on-write, so a write creates a private copy for one process.
+
+The result is a write that looks successful and changes nothing for other processes.
+
+Three checks help. Read the same address from a second process. Compare the page flags before and after. Prefer a write to a shared page when the test allows it.
+
 ## Dynamic linking
 
 A program rarely contains every function that it calls. Shared libraries supply the rest.

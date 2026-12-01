@@ -62,6 +62,7 @@ The second practice is the important one. A refusal is cheaper than a panic.
 | Choice | You get | You pay |
 |---|---|---|
 | Tethered | A device that returns to stock after a reboot | A manual step at each boot |
+| Partial | Only the stages that you built run | You keep the stages, and you repeat them |
 | Persistent | A device that keeps the change | Storage writes, and the risk in chapter 4.3 |
 
 Start tethered. Move to persistent only when the chain runs the same way ten times in a row.
