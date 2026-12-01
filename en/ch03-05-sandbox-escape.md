@@ -1,23 +1,30 @@
-# 3.5 Sandbox Escape Patterns
+# 3.5 How to escape a sandbox
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter crosses from a sandboxed process to the rest of the system.
 
 ## What this chapter covers
 
-- The broker / IPC trust boundary
-- The surface exposed by a privileged process
-- Bridges into the kernel: syscalls, ioctls, shared memory
-- Routes through the filesystem and through services
-- Common mistakes in isolation configuration
-- What escaping buys you, and what constraints remain
+- A broker checks each request from the sandbox.
+- The broker runs with more privilege than the sandbox.
+- Attack the broker, or attack what the broker trusts.
+- The kernel is reachable through syscalls, ioctls, and shared memory.
+- The filesystem and system services are also routes.
+- An escape gives you a process outside the sandbox. It does not give you the kernel.
 
-## Prerequisites
+## Before you read
 
-Chapters 1–2. How a heap and memory layout work
+Read these chapters first:
+
+- 2.2 How to map the attack surface
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Name the two targets of an escape.
+- Say which routes reach the kernel from a sandbox.
+- State what an escape does and does not buy you.

@@ -1,23 +1,32 @@
-# 3.4 Control-Flow Hijack and the Defences Against It
+# 3.4 Control-flow hijack and its defences
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter takes a write primitive and turns it into execution.
 
 ## What this chapter covers
 
-- Stack-based and heap-based control-flow hijack
-- ROP / JOP / SROP
-- Gadget discovery and chain construction
-- CFI, PAC, CET — what each blocks and what it does not
-- Data-oriented attacks in outline
-- How a disabled JIT changes the whole strategy
+- Overwrite a return address, or a function pointer on the heap.
+- ROP chains short instruction sequences that end in return.
+- JOP jumps through pointers instead of returning.
+- A gadget is a short sequence that ends in return.
+- CFI limits indirect calls to allowed targets.
+- PAC signs a pointer. CET tracks the stack.
+- Data-only attacks change behaviour without redirecting control flow.
+- No JIT means no writable code. Use existing code.
 
-## Prerequisites
+## Before you read
 
-Chapters 1–2. How a heap and memory layout work
+Read these chapters first:
+
+- 3.3 Information leaks and ASLR defeat
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Chain three gadgets into one operation.
+- Say what CFI stops and what PAC stops.
+- Explain why a missing JIT removes one whole strategy.

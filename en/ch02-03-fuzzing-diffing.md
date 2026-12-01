@@ -1,23 +1,30 @@
-# 2.3 Fuzzing and Patch Diffing
+# 2.3 Fuzzing and patch diffing
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter shows two ways to find bugs: feed inputs, or read fixes.
 
 ## What this chapter covers
 
-- Coverage-guided fuzzing: AFL++, libFuzzer, honggfuzz
-- Harness design — what exactly is the input
-- Crash triage and deduplication
-- Patch diffing: recovering trigger conditions from a fix
-- Regression-test corpora as a public asset
-- The realistic limits of symbolic execution
+- A coverage-guided fuzzer mutates inputs and keeps the ones that reach new code.
+- AFL++, libFuzzer, and honggfuzz are the usual engines.
+- A harness defines the input: what is fixed and what is random.
+- Triage each crash: unique, reproducible, and reachable.
+- A patch diff describes the bug. Read the test that shipped with the fix.
+- Regression corpora are public. Run them first.
 
-## Prerequisites
+## Before you read
 
-Chapter 1. Hands-on debugger experience
+Read these chapters first:
+
+- 2.2 How to map the attack surface
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Write one harness for one parser you chose.
+- Triage five crashes into unique buckets.
+- Recover a trigger condition from one public fix.

@@ -1,22 +1,29 @@
-# 4.3 Payload Delivery and Persistence
+# 4.3 Payload delivery and persistence
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter moves code onto the device and decides what stays.
 
 ## What this chapter covers
 
-- In-memory execution versus writing to disk
-- Loaders and execute permission
-- The price of persistence: recoverability, detectability, risk
-- Designing automatic re-application at boot
-- Distribution format and transport
+- Run from memory when you can. Writing to disk is more visible.
+- A loader gives you execution. The loader needs a hole.
+- Persistence costs recovery time, detection risk, and brick risk.
+- A tethered chain re-runs at each boot.
+- Transport is a network socket, a USB drive, or a save file.
 
-## Prerequisites
+## Before you read
 
-Chapters 1–3. Page tables and the privilege model
+Read these chapters first:
+
+- 4.2 How to escalate privilege
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Name three transports and their requirements.
+- List the three prices of persistence.
+- Say when you would choose memory over disk.

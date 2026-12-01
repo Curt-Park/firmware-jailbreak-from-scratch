@@ -1,23 +1,31 @@
-# 4.2 Privilege Escalation in Practice
+# 4.2 How to escalate privilege
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter changes what the kernel believes about your process.
 
 ## What this chapter covers
 
-- The general model of a credential structure
-- Leaving the jail: what has to change for the walls to drop
-- Security flags and policy hooks
-- What defeating signature verification actually means
-- The minimum-change principle: designing out side effects
-- Verification: proving the escalation really took effect
+- Credentials live in kernel structures.
+- Set the uid to zero in the structure that the checks read.
+- A jail exit walks the root vnode up to the real root.
+- Security flags gate the operations that the flags name.
+- A signature check dies at its verifier, not at its file.
+- Change the least that achieves the goal.
+- Verify with a syscall. Do not verify with an assumption.
 
-## Prerequisites
+## Before you read
 
-Chapters 1–3. Page tables and the privilege model
+Read these chapters first:
+
+- 4.1 Kernel exploitation basics
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Name the four classic patches of a jailbreak.
+- Say which check each patch defeats.
+- Verify one escalation with one syscall.

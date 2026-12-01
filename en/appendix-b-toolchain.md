@@ -1,23 +1,27 @@
-# B. Tools and Environment
+# B. Tools and environment
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This appendix lists the tools each part assumes.
 
 ## What this chapter covers
 
-- Debuggers: gdb, lldb, kernel debugging
-- Reverse engineering: Ghidra, IDA, Binary Ninja
-- Fuzzing: AFL++, libFuzzer, honggfuzz
-- Emulation: QEMU, Unicorn
-- Exploit development: pwntools, ROPgadget
-- Building: cross toolchains, buildroot
+- Debuggers: gdb, lldb, kernel debugging.
+- Reverse engineering: Ghidra, IDA, Binary Ninja.
+- Fuzzing: AFL++, libFuzzer, honggfuzz.
+- Emulation: QEMU, Unicorn.
+- Exploit writing: pwntools, ROPgadget.
+- Building: cross toolchains, buildroot.
 
-## Prerequisites
+## Before you read
 
-None — reference material
+None. This is an entry point.
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Install one tool per line above.
+- Run each tool once on a file you own.

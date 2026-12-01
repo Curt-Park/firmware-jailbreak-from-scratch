@@ -1,23 +1,30 @@
-# 1.3 Binary Formats and Code Signing
+# 1.3 Binary formats and code signing
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter shows how a loader decides what to run and what it checks.
 
 ## What this chapter covers
 
-- What ELF / Mach-O / PE have in common
-- Relocations, GOT/PLT, dynamic linking
-- The general model of a code-signing container
-- Encrypted firmware packages and update files
-- What the loader verifies, and what it does not
-- Load base and offsets: the relationship between a module and its RVAs
+- ELF, Mach-O, and PE describe segments in a header.
+- Dynamic linking resolves symbols at load time.
+- A signature covers a hash of the signed content.
+- An encrypted update file adds one more key.
+- The loader checks the signature. It checks nothing else.
+- A file offset becomes an address at load time.
 
-## Prerequisites
+## Before you read
 
-Chapter 0. C and pointers; basic assembly
+Read these chapters first:
+
+- 1.1 Privilege levels and address spaces
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Say what a signature proves and what it does not.
+- Name one thing a loader does not verify.
+- Turn a file offset into a loaded address once.

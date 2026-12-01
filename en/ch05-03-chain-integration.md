@@ -1,22 +1,29 @@
-# 5.3 Chain Integration
+# 5.3 Chain integration
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter joins the stages into one working chain.
 
 ## What this chapter covers
 
-- Designing the interface between stages
-- Diagnosing failure: which stage died
-- Version coupling and compatibility
-- The tethered/persistent trade-off
-- Turning a partial success into an asset
+- Define the interface between stages before you build the stages.
+- Diagnose by stage: which one stopped?
+- A chain binds to one firmware build.
+- Tethered buys safety. Persistent buys convenience.
+- Keep the partial results. They are assets.
 
-## Prerequisites
+## Before you read
 
-Chapters 2–4. At least one exploitation primitive
+Read these chapters first:
+
+- 5.2 Reproducibility and evidence
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Write one interface contract between two stages.
+- Name the stage that died, from one log line.
+- Say what binds a chain to one build.

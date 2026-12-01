@@ -1,22 +1,31 @@
-# 6.3 From Kernel UAF to Root
+# 6.3 From kernel use-after-free to root
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter runs one bug all the way to privilege.
 
 ## What this chapter covers
 
-- Designing the race and widening the window
-- Shaping the kernel heap
-- Connecting to privilege escalation
-- Stabilisation and retry strategy
-- Analysing failure
+- A race gives two threads one object.
+- Widen the window with scheduling or with memory pressure.
+- Shape the kernel heap around the free.
+- Land the victim object in the freed slot.
+- Connect the primitive to a credential change.
+- Stabilise. Retry on failure. Keep the log.
 
-## Prerequisites
+## Before you read
 
-Chapters 1–5 in full
+Read these chapters first:
+
+- 4.1 Kernel exploitation basics
+- 4.2 How to escalate privilege
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Draw one race window, before and after widening.
+- Name the object you place and the slot you aim at.
+- Say what you do when the attempt fails.

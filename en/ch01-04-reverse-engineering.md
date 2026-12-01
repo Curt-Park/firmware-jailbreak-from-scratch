@@ -1,23 +1,30 @@
-# 1.4 Reading Assembly and Reverse Engineering
+# 1.4 How to read assembly
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter gives a procedure for reading disassembly.
 
 ## What this chapter covers
 
-- x86-64 and ARM64 calling conventions
-- Stack frames, prologues and epilogues, where locals land
-- How compiler optimisation makes code hard to recognise
-- Ghidra / IDA / Binary Ninja workflows
-- Symbol recovery and signature matching
-- Patch diffing: reading intent out of a fixed binary
+- Registers pass arguments: rdi, rsi, rdx on x86-64; x0 to x7 on ARM64.
+- A call pushes a return address on the stack.
+- A prologue saves registers and makes a frame.
+- Optimisation reorders and deletes code. Do not expect a line-by-line match.
+- Load the binary in Ghidra. Export the functions. Rename as you learn.
+- A patch diff shows intent. Compare before and after.
 
-## Prerequisites
+## Before you read
 
-Chapter 0. C and pointers; basic assembly
+Read these chapters first:
+
+- 1.3 Binary formats and code signing
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Read one function and say what it does.
+- Find the caller of one function.
+- Recover one intent from a patch diff.

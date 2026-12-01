@@ -1,34 +1,64 @@
 # Jailbreak From Scratch
 
-A vendor-neutral textbook on devices, operating systems, and the chain of trust.
-탈옥을 처음부터 — 기기와 운영체제, 신뢰 사슬을 계층별로.
-특정 기기를 겨냥하지 않는, 신뢰 사슬과 계층별 방어를 다루는 교과서입니다.
+> A textbook on devices, operating systems, and the chain of trust
 
-**Read it: https://curt-park.github.io/jailbreak-from-scratch/**
+Vendor-neutral. Read it in [English](en/README.md) or in [한국어](ko/README.md).
 
-| | |
-|---|---|
-| English | [`en/`](en/README.md) |
-| 한국어 | [`ko/`](ko/README.md) |
+**Site: https://curt-park.github.io/jailbreak-from-scratch/**
+
+## What the book is
+
+This book explains how a device stops you from running your own code. It explains where that defence breaks.
+
+It does not target one product. It teaches the layers: boot, kernel, isolation, application, offence, defence.
+
+## Scope
+
+- Every exercise runs on hardware you own or may use.
+- The book gives no legal advice. Chapter 0.3 sets general principles.
+- The book omits procedures for specific products.
+
+## How each chapter works
+
+Each chapter has five blocks:
+
+- **Status** — how much is written.
+- **Purpose** — one sentence.
+- **Covers** — a short list.
+- **Before** — chapters to read first.
+- **Gate** — what you must be able to do.
+
+Read the [style guide](en/WRITING.md) before you write.
 
 ## Repository
 
 ```
-index.html   Docsify config, language bootstrap, chapter-preserving switcher
-build.py     single source of truth for titles and section lists (both languages)
+index.html   Docsify config, language bootstrap
+build.py     single source: titles, purposes, sections, gates, glossary
 en/  ko/     parallel trees, identical filenames
 ```
 
 ```bash
-python3 build.py                # regenerate every stub and both sidebars
-python3 -m http.server 8080     # → http://localhost:8080
+python3 build.py                # regenerate both trees
+python3 -m http.server 8080    # local preview
 ```
 
-## Scope
+## Contribution
 
-No jailbreak procedure or exploit code for any specific device. No content aimed at
-another person's device, account, or service. Chapter 0.3 covers general legal
-principles, not legal advice.
+Open an issue for errors. Open a pull request for expansions.
 
-특정 기기의 탈옥 절차나 익스플로잇 코드는 다루지 않습니다. 0.3장의 내용은 일반 원칙이며
-법률 자문이 아닙니다.
+The most useful report is: "this explanation did not work for me."
+
+---
+
+# Jailbreak From Scratch (한국어)
+
+> 기기와 운영체제, 신뢰 사슬을 다루는 교과서
+
+특정 제품을 겨냥하지 않습니다. 계층별로 가르칩니다: 부팅, 커널, 격리, 응용, 공격, 방어.
+
+- 모든 실습은 소유했거나 사용 허가를 받은 기기에서 진행합니다.
+- 법률 자문이 아닙니다. 0.3장이 일반 원칙을 다룹니다.
+- 특정 제품의 절차는 다루지 않습니다.
+
+저장소 구조와 빌드는 위 영문과 같습니다. `python3 build.py` 한 번이면 두 언어가 같이 갱신됩니다.

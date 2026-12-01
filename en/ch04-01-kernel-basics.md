@@ -1,23 +1,31 @@
-# 4.1 Kernel Exploitation Basics
+# 4.1 Kernel exploitation basics
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter moves the fight into kernel space and shows what changes.
 
 ## What this chapter covers
 
-- Kernel address space and the direct map
-- Routes to kread/kwrite
-- A procedure for finding structure offsets
-- KASLR and recovering the kernel base
-- Kernel heap constraints: why spraying is harder here
-- Experimenting where a mistake is a panic
+- The kernel address space holds the direct map.
+- KASLR randomises the kernel base at each boot.
+- A kernel read needs a leak, then a walk.
+- Structure offsets differ per build. Measure them. Record them.
+- The kernel heap is small. A large spray can panic the system.
+- A mistake can panic the console. Keep one attempt per boot.
 
-## Prerequisites
+## Before you read
 
-Chapters 1–3. Page tables and the privilege model
+Read these chapters first:
+
+- 3.3 Information leaks and ASLR defeat
+- 1.1 Privilege levels and address spaces
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Say what changes when you move into kernel space.
+- Recover one kernel base from one leak.
+- Explain why a kernel spray is smaller than a user spray.

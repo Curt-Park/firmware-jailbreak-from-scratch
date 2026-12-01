@@ -1,22 +1,23 @@
-# D. Exercise Index
+# D. Exercise index
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+Each chapter gate lists its exercises. This index will tabulate them.
 
 ## What this chapter covers
 
-- Exercises by chapter, with difficulty
-- Prerequisites for each
-- Estimated time
-- Gate criteria
-- A recommended order
+- The gate of each chapter holds its exercises.
+- The index will tabulate: chapter, exercise, time.
+- Until the prose is written, use the gates as the index.
 
-## Prerequisites
+## Before you read
 
-None — reference material
+None. This is an entry point.
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Open any chapter. Read its gate. Those are the exercises.

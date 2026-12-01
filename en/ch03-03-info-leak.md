@@ -1,23 +1,30 @@
-# 3.3 Information Leaks and Defeating ASLR
+# 3.3 Information leaks and ASLR defeat
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter shows how to learn an address that the process will not tell you.
 
 ## What this chapter covers
 
-- Ways to read a pointer as a number
-- The signature of a pointer interpreted as a double (denormals)
-- Deriving heap, module and kernel bases
-- Partial overwrites and probabilistic bypass
-- Leak channels: timing, error messages, strings, side effects
-- Alternatives when the leak is closed
+- Read a pointer as an integer, or as a double.
+- A pointer read as a double lands near zero. It is a denormal.
+- The leak gives one base. Compute the rest from known offsets.
+- A partial overwrite changes only some bytes of an address.
+- Timing, error messages, and string residue are leak channels.
+- When the direct leak is closed, use a side channel.
 
-## Prerequisites
+## Before you read
 
-Chapters 1–2. How a heap and memory layout work
+Read these chapters first:
+
+- 3.2 From use-after-free to type confusion
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Say why a pointer looks like a denormal.
+- Turn one leaked pointer into a base and an offset.
+- List three leak channels.

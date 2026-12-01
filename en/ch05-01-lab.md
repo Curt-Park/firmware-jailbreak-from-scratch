@@ -1,22 +1,30 @@
-# 5.1 Building a Lab
+# 5.1 How to build a lab
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter sets up a safe place to be wrong.
 
 ## What this chapter covers
 
-- Choosing hardware and isolating it physically
-- The limits of VMs and emulators, and their correct use
-- Snapshots and recovery procedures
-- Network isolation and a host server
-- A log and evidence collection pipeline
+- Choose hardware you can break without loss.
+- Keep the lab device off any account you value.
+- An emulator teaches structure. It does not teach behaviour.
+- Snapshot before each run.
+- Isolate the network. Serve the pages yourself.
+- Collect logs and evidence from the first day.
 
-## Prerequisites
+## Before you read
 
-Chapters 2–4. At least one exploitation primitive
+Read these chapters first:
+
+- 0.3 Scope, law, and ethics
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- List what the lab device must never touch.
+- State one thing an emulator cannot teach you.
+- Write one recovery procedure for one mistake.

@@ -1,22 +1,30 @@
-# 6.1 Bootloaders and Secure Boot Bypass
+# 6.1 Bootloaders and secure boot bypass
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter studies the first trust boundary.
 
 ## What this chapter covers
 
-- The general flow of secure boot
-- Classic signing-bypass mistakes
-- Recovery modes and downgrade paths
-- Rollback prevention and key retirement
-- Vendor-neutral case patterns
+- Secure boot verifies each stage from ROM to the OS.
+- Most bypasses start in an implementation mistake, not in the design.
+- Recovery modes often load with fewer checks.
+- Downgrade protection keeps old images out.
+- Retire a key and every image it signed dies.
 
-## Prerequisites
+## Before you read
 
-Chapters 1–5 in full
+Read these chapters first:
+
+- 0.2 The trust chain and the defence layers
+- 4.2 How to escalate privilege
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Draw one secure boot chain and mark one weak stage.
+- Say why a recovery mode is a favourite target.
+- Name what a key retirement destroys.

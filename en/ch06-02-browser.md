@@ -1,22 +1,31 @@
-# 6.2 Browser Engine Exploitation
+# 6.2 Browser engine exploitation
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter follows one input from a page to the kernel.
 
 ## What this chapter covers
 
-- Engine structure and process isolation
-- How the presence or absence of a JIT changes strategy
-- The renderer → broker → kernel chain
-- The cumulative effect of mitigations
-- Design lessons from public cases
+- The renderer parses untrusted content in its own process.
+- A JIT turns trusted bytecode into code. No JIT changes the plan.
+- The renderer asks a broker for anything privileged.
+- The chain runs renderer, broker, then kernel.
+- Mitigations stack. Each one shrinks the window.
+- A public case teaches design, not only technique.
 
-## Prerequisites
+## Before you read
 
-Chapters 1–5 in full
+Read these chapters first:
+
+- 3.4 Control-flow hijack and its defences
+- 3.5 How to escape a sandbox
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Draw the process chain for one page load.
+- Say how a missing JIT changes the strategy.
+- Name the broker in one public engine.

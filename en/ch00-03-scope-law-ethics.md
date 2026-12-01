@@ -1,23 +1,28 @@
-# 0.3 Scope, Law, and Ethics
+# 0.3 Scope, law, and ethics
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter sets the boundaries of the book and of your work.
 
 ## What this chapter covers
 
-- General principles for research on hardware you own
-- Law and contract are different — warranty and terms of service vs. criminal law
-- How to reason about jurisdictional differences (this book is not legal advice)
-- Responsible disclosure: coordination, CVE, embargo
-- The boundary at other people's devices, accounts and services
-- What this book deliberately leaves out
+- Do research only on devices that you own or may use.
+- Law and contract are different things. A warranty is not a crime.
+- Rules differ by country. This book gives no legal advice.
+- Coordinate a disclosure before you publish a finding.
+- Never touch another person's device, account, or service.
+- This book omits procedures for specific products.
 
-## Prerequisites
+## Before you read
 
-None — this is where the book starts
+None. This is an entry point.
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- State the one assumption the whole book makes.
+- List three things this book will not help you do.
+- Say who you must contact before you publish a finding.

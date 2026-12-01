@@ -1,23 +1,31 @@
-# 3.2 UAF → Alias → Type Confusion
+# 3.2 From use-after-free to type confusion
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter turns a dangling reference into a read-write primitive.
 
 ## What this chapter covers
 
-- The conditions under which a reference outlives its object
-- Reclaim strategies and timing
-- Same-type versus cross-type reallocation
-- Promoting an alias into a read/write primitive
-- Structure mapping: finding which property sits at which offset
-- What to do when the alias only exposes logical values
+- A dangling reference points at freed memory.
+- A spray reclaims the freed slot.
+- A same-type spray gives logical values.
+- A cross-type spray can give addresses.
+- Promote an alias: read one field, then write one field.
+- Map each property to its offset in the reclaimed object.
+- If the alias gives only logical values, look for a cross-type reclaim.
 
-## Prerequisites
+## Before you read
 
-Chapters 1–2. How a heap and memory layout work
+Read these chapters first:
+
+- 3.1 Heap layout and shaping
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Name the two reclaim strategies.
+- Explain why a same-type alias cannot expose an address.
+- Turn one alias into a read-only primitive.

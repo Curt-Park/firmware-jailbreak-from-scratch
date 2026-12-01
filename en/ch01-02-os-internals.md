@@ -1,23 +1,30 @@
-# 1.2 OS Internals: Processes, Credentials, Isolation
+# 1.2 Processes, credentials, and isolation
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter shows what the kernel records about a process and where the boundaries sit.
 
 ## What this chapter covers
 
-- Processes and threads; what actually lives in a PCB/TCB
-- Credentials: uid/gid, tokens, capabilities, privilege bits
-- Isolation units: chroot, jail, namespace, sandbox profile
-- Syscall entry and return; where arguments are validated
-- File descriptors and the lifetime of kernel objects
-- Synchronisation, and the places races are born
+- A process is one task with its own address space.
+- The kernel keeps credentials: uid, gid, and capability bits.
+- chroot, jails, and sandbox profiles are isolation units.
+- A syscall is the door from user code to kernel code.
+- The kernel validates syscall arguments at entry.
+- A kernel object dies when its last reference dies.
 
-## Prerequisites
+## Before you read
 
-Chapter 0. C and pointers; basic assembly
+Read these chapters first:
+
+- 1.1 Privilege levels and address spaces
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Name the credential fields that decide what a process may do.
+- Say where a syscall argument is checked.
+- Tell a jail from a sandbox in one sentence each.

@@ -1,22 +1,29 @@
-# 5.2 Reproducibility and Evidence
+# 5.2 Reproducibility and evidence
 
-> **Status**: draft pending — only the table of contents is settled.
+> Status: outline. The prose is not written.
+
+## Purpose
+
+This chapter makes results that other people can check.
 
 ## What this chapter covers
 
-- Offset tables and verification flags
-- A format for experiment records
-- Distinguishing 'inconclusive' from 'failed'
-- Using regression tests to prevent regressions
-- Retaining evidence and documenting reproduction
+- Record each offset with its source and a verification flag.
+- Write each run as: what you did, what happened, what you conclude.
+- Keep inconclusive and failed apart.
+- A regression test guards a fixed bug.
+- Keep the raw output. Summarise later.
 
-## Prerequisites
+## Before you read
 
-Chapters 2–4. At least one exploitation primitive
+Read these chapters first:
+
+- 5.1 How to build a lab
 
 ## Gate
 
-By the end of this chapter you should be able to answer:
+Close the chapter when you can:
 
-- Explain this chapter's core idea <b>in your own words</b>, in three sentences.
-- Reproduce the exercise, and if it failed, explain <b>why</b> it failed.
+- Record one offset with its source.
+- Write one run in the three-part format.
+- Name one experiment that can never conclude, and say why.
